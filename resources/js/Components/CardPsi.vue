@@ -1,29 +1,30 @@
 <script setup>
-function clicked() {
-    alert("você clicou no card do psi")
+import { router } from '@inertiajs/vue3'
+
+const { psy } = defineProps(['psy']);
+
+function getPsy(route) {
+    return router.visit(route)
 }
 </script>
 
 <template>
-    <div v-on:click="clicked" class="w-full bg-white shadow-md rounded-xl p-3 hover:shadow-none hover:cursor-pointer transition duration-200">
+    <div v-on:click="getPsy(route('web.getPsi', {id: psy.id}))" class="w-full p-3 bg-white shadow-md rounded-xl hover:shadow-none hover:cursor-pointer transition duration-200">
         <div class="w-full flex items-center">
-            <img src="../../../public/storage/default_no_gender.jpg" alt="users" class="h-16 w-16 rounded-full inline-block object-cover flex-shrink-0">
+            <img src="../../../public/storage/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full inline-block object-cover flex-shrink-0">
             <div class="w-full flex flex-col mx-2">
-                <p class="font-bold text-md text-black">Fulana</p>
-                <span class="text-sm text-gray-500 mb-1">(Descrição da metodologia)</span>
-                <div class="w-full flex items-center grid grid-cols-2">
-                    <!-- Avaliação -->
-                    <div class="flex flex-row space-x-2">
-                        <div class="bg-blue-500 rounded-full w-4 h-4"></div>
-                        <div class="bg-blue-500 rounded-full w-4 h-4"></div>
-                        <div class="bg-blue-500 rounded-full w-4 h-4"></div>
-                        <div class="bg-gray-200 rounded-full w-4 h-4"></div>
-                        <div class="bg-gray-200 rounded-full w-4 h-4"></div>
-                    </div>
-                    <div >
-                        <p class="text-md text-gray-500 text-right">R$ XXX,XX</p>
+                <div class="flex flex-row items-center justify-between">
+                    <!-- Nome -->
+                    <p class="font-bold text-md text-black">{{ psy.name }}</p>
+
+                    <!-- Approach -->
+                    <div class="flex flex-row items-center space-x-1">
+                        <p class="text-sm text-gray-500">{{ psy.approach }}</p>
                     </div>
                 </div>
+
+                <!-- Descrição -->
+                <span class="text-sm text-gray-500">{{ psy.service_description }}</span>
             </div>
         </div>
     </div>
