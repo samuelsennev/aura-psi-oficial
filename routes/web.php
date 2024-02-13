@@ -17,4 +17,4 @@ use App\Http\Controllers\Web\PageController;
 */
 
 Route::get('/', [PageController::class, 'home'])->name('web.home');
-Route::get('/psi/{psy}', [PageController::class, 'psychologistPage'])->name('web.getPsi');
+Route::get('/psi/{crp}', [PageController::class, 'psychologistPage'])->name('web.getPsi');

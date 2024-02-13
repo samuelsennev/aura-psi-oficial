@@ -48,7 +48,6 @@ const handleResetSearch = () => {
     searchResults.value = []; // Clear search results
 
     psys = getPsys; // Update computed property
-
 };
 </script>
 
@@ -67,7 +66,7 @@ const handleResetSearch = () => {
         </div>
         <div class="max-w-xl w-full lg:p-8">
             <div class="mx-2 p-3 lg:p-0 space-y-6">
-                <p class="w-full text-center text-lg mt-14">Profissionais de <strong>Psicologia</strong> em <strong>Londrina - PR</strong></p>
+                <p class="w-full text-center text-md sm:text-lg mt-10">Profissionais de <strong>Psicologia</strong> em <strong>Londrina - PR</strong></p>
                 <div class="w-full flex flex-row justify-center">
                     <SearchBar @search="handleSearchEvent" @reset:search="handleResetSearch" :modelValue="searchText"/>
                 </div>

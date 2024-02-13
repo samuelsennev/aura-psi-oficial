@@ -19,6 +19,7 @@ class PsychologistFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'service_description' => 'Teste teste teste teste teste teste teste',
+            'crp' => '00/'.rand(11111, 99999),
             'approach' => ['Comportamental', 'Psicanálise', 'Cognitivo'][random_int(0, 2)],
             'address' => 'Rua Teste, 123. 12345678. Londrina - Paraná, Brasil',
             'phone' => '4312345678',

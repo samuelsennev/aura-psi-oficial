@@ -9,9 +9,9 @@ function getPsy(route) {
 </script>
 
 <template>
-    <div v-on:click="getPsy(route('web.getPsi', {id: psy.id}))" class="w-full p-3 bg-white shadow-md rounded-xl hover:shadow-none hover:cursor-pointer transition duration-200">
-        <div class="w-full flex items-center">
-            <img src="../../../public/storage/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full inline-block object-cover flex-shrink-0">
+    <div v-on:click="getPsy(route('web.getPsi', {id: psy.crp}))" class="w-full p-3 bg-white shadow-md rounded-xl hover:shadow-none hover:cursor-pointer transition duration-200">
+        <div class="w-full flex items-center space-x-2">
+            <img src="../../../public/storage/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-lg inline-block object-cover flex-shrink-0">
             <div class="w-full flex flex-col mx-2">
                 <div class="flex flex-row items-center justify-between">
                     <!-- Nome -->
@@ -23,8 +23,7 @@ function getPsy(route) {
                     </div>
                 </div>
 
-                <!-- Descrição -->
-                <span class="text-sm text-gray-500">{{ psy.service_description }}</span>
+                <span class="text-sm text-gray-500">CRP: {{ psy.crp }}</span>
             </div>
         </div>
     </div>

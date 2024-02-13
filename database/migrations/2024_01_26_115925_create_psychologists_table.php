@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name', 30);
             $table->string('service_description', 255);
+            $table->string('crp', 6);
             $table->string('approach');
             $table->string('address');
             $table->string('profile_photo_path', 2048)->nullable();

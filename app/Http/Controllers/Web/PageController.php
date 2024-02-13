@@ -13,10 +13,6 @@ class PageController extends Controller
     static function home(){
         $psychologists = Psychologist::all();
 
-        foreach ($psychologists as $psychologist) {
-            $psychologist->approach = $psychologist->approach_formatted();
-        }
-
         return Inertia::render('Welcome', [
             // 'canLogin' => Route::has('login'),
             // 'canRegister' => Route::has('register'),
@@ -26,22 +22,13 @@ class PageController extends Controller
         ]);
     }
 
-    public function psychologistPage(Psychologist $psy){
-        if ($psy->exists) {
-            switch ($psy->approach) {
-                case 1:
-                    $psy->approach = 'Comportamental';
-                    break;
-                case 2:
-                    $psy->approach = 'Psicanálise';
-                    break;
-                case 3:
-                    $psy->approach = 'Cognitivo';
-            }
+    public function psychologistPage($crp){
+        $psy = Psychologist::where('crp', '=', $crp)->first();
 
+        if ($psy) {
             return Inertia::render('PsychologistPage', [
-                'canLogin' => false,
-                'canRegister' => false,
+                // 'canLogin' => false,
+                // 'canRegister' => false,
                 'psy' => $psy
             ]);
         } else {

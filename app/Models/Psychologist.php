@@ -19,16 +19,11 @@ class Psychologist extends Model
     protected $fillable = [
         'name',
         'service_description',
+        'crp',
         'approach',
         'address',
+        'profile_photo_path',
         'phone',
-        'view_count',
-    ];
-
-    protected $approachMapping = [
-        1 => 'Comportamental',
-        2 => 'Psicanálise',
-        3 => 'Cognitivo',
     ];
 
     /**
@@ -39,14 +34,4 @@ class Psychologist extends Model
     protected $appends = [
         'profile_photo_url',
     ];
-
-    // Função para formatar a abordagem
-    public function approach_formatted()
-    {
-        if (array_key_exists($this->approach, $this->approachMapping)) {
-            return $this->approachMapping[$this->approach];
-        } else {
-            return $this->approach;
-        }
-    }
 }
