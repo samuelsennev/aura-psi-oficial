@@ -16,5 +16,18 @@ use App\Http\Controllers\Web\PageController;
 |
 */
 
-Route::get('/', [PageController::class, 'home'])->name('web.home');
+Route::get('/', [PageController::class, 'psychologistListPage'])->name('web.listaPsi');
 Route::get('/psi/{crp}', [PageController::class, 'psychologistPage'])->name('web.getPsi');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/', [PageController::class, 'home'])->name('web.home');
+    Route::get('/agenda', [PageController::class, 'agenda'])->name('web.agenda');
+
+    Route::prefix('pacientes')->group(function() {
+        Route::get('/', [PageController::class, 'pacientes'])->name('web.pacientes');
+        Route::get('/paciente/{id}', [PageController::class, 'paciente'])->name('web.paciente');
+    });
+
+    Route::get('/financeiro', [PageController::class, 'financeiro'])->name('web.financeiro');
+});
+

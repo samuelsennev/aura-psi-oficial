@@ -1,20 +1,19 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
-import Welcome from '@/Components/Welcome.vue';
 </script>
 
 <template>
-    <AppLayout title="Dashboard">
+    <AppLayout title="Home">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Dashboard
+                Olá, {{ $page.props.auth.user.name }}!
             </h2>
         </template>
 
-        <div class="py-12">
+        <div class="sm:py-8 py-4">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
-                    <Welcome />
+                <div class="bg-white overflow-hidden shadow-md rounded-2xl sm:mx-0 mx-3">
+                    Teste
                 </div>
             </div>
         </div>

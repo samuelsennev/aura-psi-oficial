@@ -17,6 +17,11 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                // 'aura': '#3f3fbf',
+                'aura': '#4a4ad0',
+                'aura-light': '#6c6cff'
+            }
         },
     },
 

@@ -23,17 +23,20 @@ function showCard(card_name){
                 card.classList.add('hidden')
             }, 300)
 
-            button.classList.remove('text-white', 'bg-indigo-400', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('text-white', 'text-gray-500')
+            button.classList.remove('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
             button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
         } else if(card.id == 'card_'+card_name){
             setTimeout(() => {
                 card.classList.remove('hidden')
             }, 300)
 
-            button.classList.add('text-white', 'bg-indigo-400', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('text-gray-500', 'text-white')
+            button.classList.add('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
             button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-500')
         } else {
             card.classList.add('hidden')
+            button.classList.replace('text-white', 'text-gray-500')
             button.classList.remove('text-white', 'bg-indigo-400', 'shadow-md', 'hover:shadow-none')
             button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
         }
@@ -59,13 +62,13 @@ onBeforeUnmount(() => {
                         </svg>
                     </Link>
                 </div>
-                <div class="w-full p-6 bg-white rounded-2xl shadow-md space-y-6">
+                <div class="w-full p-6 bg-white rounded-2xl shadow-md space-y-6 transition duration-300">
                     <div class="w-full flex inline-block items-center justify-start space-x-4">
                         <img src="../../../public/storage/default_no_gender.jpg"
                             alt="users"
                             class="h-20 w-20 rounded-lg inline-block object-cover flex-shrink-0">
                         <div class="w-full">
-                            <p class="w-full font-bold text-md text-black">{{ psy.name }}</p>
+                            <p class="w-full font-bold text-lg text-black">{{ psy.name }}</p>
                             <p class="w-full text-sm text-gray-500">CRP: {{ psy.crp }}</p>
                             <p class="w-full text-sm text-gray-500">{{ psy.approach }}</p>
                         </div>
@@ -73,13 +76,16 @@ onBeforeUnmount(() => {
 
                     <!-- Carrossel botões -->
                     <div class="w-full grid grid-cols-3 gap-2 pt-2" id="info_buttons">
-                        <button @click="showCard('sobre_mim_' + psy.id)" id="button_sobre_mim" class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
+                        <button @click="showCard('sobre_mim_' + psy.id)" id="button_sobre_mim"
+                            class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
                             <p class="w-full text-sm sm:text-md">Sobre mim</p>
                         </button>
-                        <button @click="showCard('metodologia_' + psy.id)" id="button_metodologia" class="w-full rounded-2xl p-2 hover:bg-gray-200 transition duration-300">
+                        <button @click="showCard('metodologia_' + psy.id)" id="button_metodologia"
+                            class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
                             <p class="w-full text-sm sm:text-md">Metodologia</p>
                         </button>
-                        <button @click="showCard('sessoes_' + psy.id)" id="button_sessoes" class="w-full rounded-2xl p-2 hover:bg-gray-200 transition duration-300">
+                        <button @click="showCard('sessoes_' + psy.id)" id="button_sessoes"
+                            class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
                             <p class="w-full text-sm sm:text-md">Sessões</p>
                         </button>
                     </div>
