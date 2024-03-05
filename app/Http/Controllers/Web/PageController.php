@@ -39,28 +39,4 @@ class PageController extends Controller
             'psychologists' => $psychologists,
         ]);
     }
-
-    // static function pys(){
-    //     $psychologists = Psychologist::all();
-
-    //     return Inertia::render('Welcome', [
-    //         'canLogin' => Route::has('login'),
-    //         'canRegister' => Route::has('register'),
-    //         'psychologists' => $psychologists,
-    //     ]);
-    // }
-
-    // public function psychologistPage($crp){
-    //     $psy = Psychologist::where('crp', '=', $crp)->first();
-
-    //     if ($psy) {
-    //         return Inertia::render('PsychologistPage', [
-    //             // 'canLogin' => false,
-    //             // 'canRegister' => false,
-    //             'psy' => $psy
-    //         ]);
-    //     } else {
-    //         return PageController::home();
-    //     }
-    // }
 }
