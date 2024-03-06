@@ -2,30 +2,29 @@
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticationCard from '@/Components/AuthenticationCard.vue';
 import AuthenticationCardLogo from '@/Components/AuthenticationCardLogo.vue';
-import Checkbox from '@/Components/Checkbox.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
+import Checkbox from '@/Components/Checkbox.vue';
+import PrimaryButton from '@/Components/PrimaryButton.vue';
 
 const form = useForm({
-    name: '',
+    nome: '',
+    nascimento: '',
     email: '',
-    birthdate: '',
-    phone: '',
-    city: '',
-    country: '',
     cpf: '',
     crp: '',
+    telefone: '',
+    cidade: '',
+    estado: '',
     password: '',
-    password_confirmation: '',
     terms: false,
 });
 
 const submit = () => {
     form.post(route('register'), {
-        onFinish: () => form.reset('password', 'password_confirmation'),
+        onFinish: () => form.reset('senha', 'confirmar_senha'),
     });
 };
 </script>
@@ -40,74 +39,33 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="name" value="Nome" />
+                <InputLabel for="nome" value="Nome" />
                 <TextInput
-                    id="name"
-                    v-model="form.name"
+                    id="nome"
+                    v-model="form.nome"
                     type="text"
                     class="mt-1 block w-full"
                     required
                     autofocus
-                    autocomplete="name"
+                    autocomplete="nome"
                 />
-                <InputError class="mt-2" :message="form.errors.name" />
+                <InputError class="mt-2" :message="form.errors.nome" />
             </div>
 
             <div class="mt-4">
-                <InputLabel for="birthdate" value="Data de Nascimento" />
+                <InputLabel for="nascimento" value="Data de Nascimento" />
                 <TextInput
-                    id="birthdate"
-                    v-model="form.name"
+                    id="nascimento"
+                    v-model="form.nascimento"
+                    v-mask-date.br
                     type="text"
                     class="mt-1 block w-full"
                     required
                     autofocus
-                    autocomplete="birthdate"
+                    autocomplete="nascimento"
                 />
-                <InputError class="mt-2" :message="form.errors.birthdate" />
+                <InputError class="mt-2" :message="form.errors.nascimento" />
             </div>
-
-            <!-- <div class="mt-4">
-                <InputLabel for="phone" value="Telefone/Celular" />
-                <TextInput
-                    id="phone"
-                    v-model="form.name"
-                    type="text"
-                    class="mt-1 block w-full"
-                    required
-                    autofocus
-                    autocomplete="phone"
-                />
-                <InputError class="mt-2" :message="form.errors.phone" />
-            </div>
-
-            <div class="mt-4">
-                <InputLabel for="city" value="Cidade" />
-                <TextInput
-                    id="city"
-                    v-model="form.name"
-                    type="text"
-                    class="mt-1 block w-full"
-                    required
-                    autofocus
-                    autocomplete="city"
-                />
-                <InputError class="mt-2" :message="form.errors.city" />
-            </div>
-
-            <div class="mt-4">
-                <InputLabel for="country" value="Estado" />
-                <TextInput
-                    id="country"
-                    v-model="form.name"
-                    type="text"
-                    class="mt-1 block w-full"
-                    required
-                    autofocus
-                    autocomplete="country"
-                />
-                <InputError class="mt-2" :message="form.errors.country" />
-            </div> -->
 
             <div class="mt-4">
                 <InputLabel for="email" value="Email" />
@@ -126,7 +84,8 @@ const submit = () => {
                 <InputLabel for="cpf" value="CPF" />
                 <TextInput
                     id="cpf"
-                    v-model="form.name"
+                    v-model="form.cpf"
+                    v-mask-cpf
                     type="text"
                     class="mt-1 block w-full"
                     required
@@ -137,17 +96,62 @@ const submit = () => {
             </div>
 
             <div class="mt-4">
-                <InputLabel for="crp" value="CRP" />
+                <InputLabel for="crp" value="CRP (Somente os números)" />
                 <TextInput
                     id="crp"
-                    v-model="form.name"
+                    v-model="form.crp"
                     type="text"
                     class="mt-1 block w-full"
                     required
                     autofocus
+                    maxlength="7"
                     autocomplete="crp"
                 />
                 <InputError class="mt-2" :message="form.errors.crp" />
+            </div>
+
+            <div class="mt-4">
+                <InputLabel for="telefone" value="Telefone/Celular" />
+                <TextInput
+                    id="telefone"
+                    v-model="form.telefone"
+                    v-mask-phone.br
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autofocus
+                    autocomplete="telefone"
+                />
+                <InputError class="mt-2" :message="form.errors.telefone" />
+            </div>
+
+            <div class="w-full flex flex-row items-center mt-4 space-x-3">
+                <div>
+                    <InputLabel for="cidade" value="Cidade" />
+                    <TextInput
+                        id="cidade"
+                        v-model="form.cidade"
+                        type="text"
+                        class="mt-1 block w-full"
+                        required
+                        autofocus
+                        autocomplete="cidade"
+                    />
+                    <InputError class="mt-2" :message="form.errors.cidade" />
+                </div>
+                <div>
+                    <InputLabel for="estado" value="Estado" />
+                    <TextInput
+                        id="estado"
+                        v-model="form.estado"
+                        type="text"
+                        class="mt-1 block w-full"
+                        required
+                        autofocus
+                        autocomplete="estado"
+                    />
+                    <InputError class="mt-2" :message="form.errors.estado" />
+                </div>
             </div>
 
             <div class="mt-4">
@@ -163,20 +167,20 @@ const submit = () => {
                 <InputError class="mt-2" :message="form.errors.password" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password_confirmation" value="Confirmar Senha" />
+            <!-- <div class="mt-4">
+                <InputLabel for="confirm_password" value="Confirmar Senha" />
                 <TextInput
-                    id="password_confirmation"
-                    v-model="form.password_confirmation"
+                    id="confirm_password"
+                    v-model="form.confirm_password"
                     type="password"
                     class="mt-1 block w-full"
                     required
                     autocomplete="new-password"
                 />
-                <InputError class="mt-2" :message="form.errors.password_confirmation" />
-            </div>
+                <InputError class="mt-2" :message="form.errors.confirm_password" />
+            </div> -->
 
-            <div v-if="$page.props.jetstream.hasTermsAndPrivacyPolicyFeature" class="mt-4">
+            <!-- <div v-if="$page.props.jetstream.hasTermsAndPrivacyPolicyFeature" class="mt-4">
                 <InputLabel for="terms">
                     <div class="flex items-center">
                         <Checkbox id="terms" v-model:checked="form.terms" name="terms" required />
@@ -187,14 +191,14 @@ const submit = () => {
                     </div>
                     <InputError class="mt-2" :message="form.errors.terms" />
                 </InputLabel>
-            </div>
+            </div> -->
 
             <div class="flex items-center justify-end mt-4">
                 <Link :href="route('login')" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-none focus:ring-offset-none focus:ring-transparent">
                     Já tem conta?
                 </Link>
 
-                <AuraRegularButton class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                <AuraRegularButton type="submit" class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     Cadastrar
                 </AuraRegularButton>
             </div>

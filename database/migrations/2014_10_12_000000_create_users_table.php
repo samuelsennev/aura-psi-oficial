@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->string('birthdate');
-            $table->string('phone');
+            $table->string('birthdate', 10);
+            $table->string('phone', 16);
             $table->string('city');
             $table->string('country');
-            $table->string('cpf');
-            $table->string('crp');
+            $table->string('cpf', 14);
+            $table->string('crp', 7);
             $table->string('password');
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();

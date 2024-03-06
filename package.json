@@ -19,6 +19,7 @@
         "vue": "^3.2.31"
     },
     "dependencies": {
+        "@devindex/vue-mask": "^2.0.3",
         "@heroicons/vue": "^2.1.1",
         "dayjs": "^1.11.10"
     }
