@@ -82,7 +82,7 @@ const submit = () => {
                     Esqueceu sua senha?
                 </Link>
 
-                <AuraRegularButton class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                <AuraRegularButton type="submit" class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     Entrar
                 </AuraRegularButton>
             </div>

@@ -7,6 +7,7 @@ import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
+import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 
 const passwordInput = ref(null);
 const currentPasswordInput = ref(null);
@@ -40,16 +41,16 @@ const updatePassword = () => {
 <template>
     <FormSection @submitted="updatePassword">
         <template #title>
-            Update Password
+            Atualizar senha
         </template>
 
         <template #description>
-            Ensure your account is using a long, random password to stay secure.
+            Para garantir a sua segurança, sugiro usar uma senha longa e com bastante caractéres aleatórios.
         </template>
 
         <template #form>
-            <div class="col-span-6 sm:col-span-4">
-                <InputLabel for="current_password" value="Current Password" />
+            <div class="col-span-6">
+                <InputLabel for="current_password" value="Senha Atual" />
                 <TextInput
                     id="current_password"
                     ref="currentPasswordInput"
@@ -61,8 +62,8 @@ const updatePassword = () => {
                 <InputError :message="form.errors.current_password" class="mt-2" />
             </div>
 
-            <div class="col-span-6 sm:col-span-4">
-                <InputLabel for="password" value="New Password" />
+            <div class="col-span-6">
+                <InputLabel for="password" value="Nova Senha" />
                 <TextInput
                     id="password"
                     ref="passwordInput"
@@ -74,8 +75,8 @@ const updatePassword = () => {
                 <InputError :message="form.errors.password" class="mt-2" />
             </div>
 
-            <div class="col-span-6 sm:col-span-4">
-                <InputLabel for="password_confirmation" value="Confirm Password" />
+            <div class="col-span-6">
+                <InputLabel for="password_confirmation" value="Confirmar Nova Senha" />
                 <TextInput
                     id="password_confirmation"
                     v-model="form.password_confirmation"
@@ -89,12 +90,12 @@ const updatePassword = () => {
 
         <template #actions>
             <ActionMessage :on="form.recentlySuccessful" class="me-3">
-                Saved.
+                Salvei.
             </ActionMessage>
 
-            <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                Save
-            </PrimaryButton>
+            <AuraRegularButton type="submit" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                Salvar
+            </AuraRegularButton>
         </template>
     </FormSection>
 </template>
