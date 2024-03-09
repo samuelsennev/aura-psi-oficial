@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Http\Controllers\Api\PacienteController;
 use App\Http\Controllers\Controller;
+use App\Models\Paciente;
 use App\Models\Psychologist;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,11 +21,23 @@ class PageController extends Controller
     }
 
     public function pacientes(){
-        return Inertia::render('Ferramentas/Pacientes/Index');
+        $pacientes = Paciente::all();
+
+        return Inertia::render('Ferramentas/Pacientes/Index', [
+            'pacientes' => $pacientes
+        ]);
     }
 
     public function paciente($id){
-        return Inertia::render('Ferramentas/Pacientes/Paciente');
+        $paciente = Paciente::all()->where('id', '=', $id)->first();
+
+        if(!$paciente){
+            return redirect()->route('web.pacientes');
+        }
+
+        return Inertia::render('Ferramentas/Pacientes/Paciente', [
+            'paciente' => $paciente
+        ]);
     }
 
     public function financeiro(){

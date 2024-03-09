@@ -24,12 +24,12 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'nome',
         'email',
-        'birthdate',
-        'phone',
-        'city',
-        'country',
+        'data_nascimento',
+        'celular',
+        'cidade',
+        'estado',
         'cpf',
         'crp',
         'password',

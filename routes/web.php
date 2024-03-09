@@ -25,7 +25,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::prefix('pacientes')->group(function() {
         Route::get('/', [PageController::class, 'pacientes'])->name('web.pacientes');
-        Route::get('/paciente/{id}', [PageController::class, 'paciente'])->name('web.paciente');
+        Route::get('/{id}', [PageController::class, 'paciente'])->name('web.paciente');
     });
 
     Route::get('/financeiro', [PageController::class, 'financeiro'])->name('web.financeiro');

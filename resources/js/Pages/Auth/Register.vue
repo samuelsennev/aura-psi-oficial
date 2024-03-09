@@ -6,12 +6,10 @@ import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
-import Checkbox from '@/Components/Checkbox.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
 
 const form = useForm({
     nome: '',
-    nascimento: '',
+    data_nascimento: '',
     email: '',
     cpf: '',
     crp: '',
@@ -53,18 +51,18 @@ const submit = () => {
             </div>
 
             <div class="mt-4">
-                <InputLabel for="nascimento" value="Data de Nascimento" />
+                <InputLabel for="data_nascimento" value="Data de Nascimento" />
                 <TextInput
-                    id="nascimento"
-                    v-model="form.nascimento"
+                    id="data_nascimento"
+                    v-model="form.data_nascimento"
                     v-mask-date.br
                     type="text"
                     class="mt-1 block w-full"
                     required
                     autofocus
-                    autocomplete="nascimento"
+                    autocomplete="data_nascimento"
                 />
-                <InputError class="mt-2" :message="form.errors.nascimento" />
+                <InputError class="mt-2" :message="form.errors.data_nascimento" />
             </div>
 
             <div class="mt-4">

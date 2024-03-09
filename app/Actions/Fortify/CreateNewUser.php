@@ -21,7 +21,7 @@ class CreateNewUser implements CreatesNewUsers
     {
         Validator::make($input, [
             'nome' => ['required', 'string', 'max:255'],
-            'nascimento' => ['required', 'string', 'max:10'],
+            'data_nascimento' => ['required', 'string', 'max:10'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'cpf' => ['required', 'string', 'max:14'],
             'crp' => ['required', 'string', 'max:7'],
@@ -33,14 +33,14 @@ class CreateNewUser implements CreatesNewUsers
         ])->validate();
 
         return User::create([
-            'name' => $input['nome'],
-            'birthdate' => $input['nascimento'],
+            'nome' => $input['nome'],
+            'data_nascimento' => $input['data_nascimento'],
             'email' => $input['email'],
             'cpf' => $input['cpf'],
             'crp' => $input['crp'],
-            'phone' => $input['telefone'],
-            'city' => $input['cidade'],
-            'country' => $input['estado'],
+            'celular' => $input['telefone'],
+            'cidade' => $input['cidade'],
+            'estado' => $input['estado'],
             'password' => Hash::make($input['password']),
         ]);
     }

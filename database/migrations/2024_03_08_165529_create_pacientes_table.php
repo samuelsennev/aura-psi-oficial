@@ -11,15 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('psychologists', function (Blueprint $table) {
+        Schema::create('pacientes', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 30);
-            $table->string('service_description', 255);
-            $table->string('crp', 6);
-            $table->string('approach');
-            $table->string('address');
+            $table->string('nome');
+            $table->string('data_nascimento');
+            $table->string('cpf');
+            $table->string('estado_civil');
+            $table->string('cidade');
+            $table->string('estado');
+            $table->string('celular');
+            $table->string('profissao');
+            $table->string('nivel_escolaridade');
             $table->string('profile_photo_path', 2048)->nullable();
-            $table->string('phone', 10);
             $table->timestamps();
         });
     }
@@ -29,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('psychologists');
+        Schema::dropIfExists('pacientes');
     }
 };

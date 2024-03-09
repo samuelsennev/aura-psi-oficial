@@ -4,6 +4,10 @@ import { Head, Link } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue'
 
+const pageProps = defineProps({
+    paciente: Object
+});
+
 const prontuarios = [
     {titulo: 'Prontuário 1', data: '12/02/2024'},
     {titulo: 'Prontuário 2', data: '19/03/2024'},
@@ -71,7 +75,7 @@ onBeforeUnmount(() => {
     <AppLayout title="Paciente">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Paciente 1
+                {{ pageProps.paciente.nome }}
             </h2>
         </template>
 
@@ -92,14 +96,14 @@ onBeforeUnmount(() => {
                                 alt="users"
                                 class="h-20 w-20 rounded-lg inline-block object-cover flex-shrink-0">
                             <div class="w-full">
-                                <p class="w-full font-bold text-lg text-black">Paciente 1</p>
+                                <p class="w-full font-bold text-lg text-black">{{ pageProps.paciente.nome }}</p>
                             </div>
                         </div>
 
                         <div class="w-full grid grid-cols-3 gap-2 pt-2" id="info_buttons">
-                            <button id="button_informacoes" @click="showCard('informacoes')"
+                            <button id="button_informacoes" @click="showCard('resumo')"
                                 class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
-                                <p class="w-full text-sm sm:text-md">Informações</p>
+                                <p class="w-full text-sm sm:text-md">Resumo</p>
                             </button>
                             <button id="button_prontuarios" @click="showCard('prontuarios')"
                                 class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
@@ -113,80 +117,53 @@ onBeforeUnmount(() => {
 
                         <div class="w-full flex flex-col" id="cards">
                             <!-- Informações -->
-                            <div class="space-y-4 transition duration-300" id="card_informacoes">
-                                <p class="w-full text-lg font-bold text-black">Anamnese</p>
-
-                                <!-- Tópico 1 -->
-                                <p class="font-bold text-black">I. IDENTIFICAÇÃO</p>
-                                <div class="w-full text-gray-600">
-                                    <p><strong>Nome:</strong> Paciente 1</p>
-                                    <p><strong>Data de Nascimento:</strong> 12/08/1995</p>
-                                    <p><strong>Idade:</strong> 27 anos</p>
-                                    <p><strong>Estado Civil:</strong> Solteira</p>
-                                    <p><strong>Profissão:</strong> Advogada</p>
-                                    <p><strong>Escolaridade:</strong> Superior Completo</p>
-                                    <p><strong>Data da Entrevista:</strong> 14/11/2023</p>
-                                </div>
-
-                                <!-- Tópico 2 -->
-                                <p class="font-bold text-black">II. QUEIXA PRINCIPAL</p>
-                                <div class="w-full text-gray-600">
-                                    <p>A paciente relata sentir-se ansiosa e deprimida há cerca de 6 meses.
-                                        Refere ter dificuldade para dormir, concentrar-se e se sentir motivada.
-                                        Afirma que tem pensamentos negativos frequentes e que se sente pessimista em relação ao futuro.
-                                    </p>
-                                </div>
-
-                                <!-- Tópico 3 -->
-                                <p class="font-bold text-black">III. HISTÓRIA DA DOENÇA ATUAL</p>
-                                <div class="w-full text-gray-600">
-                                    <p>A paciente relata que os sintomas iniciaram após um período de grande estresse no trabalho.
-                                        Ela passou a trabalhar longas horas e a ter responsabilidades cada vez maiores.
-                                        Começou a ter dificuldade para dormir e se concentrar, e a se sentir cada vez mais ansiosa e desanimada.
-                                    </p>
-                                </div>
-
-                                <!-- Tópico 4 -->
-                                <p class="font-bold text-black">IV. HISTÓRIA PESSOAL</p>
-                                <div class="w-full text-gray-600">
-                                    <p>A paciente relata ter tido uma infância feliz.
-                                        Seus pais são casados e ela tem um irmão mais velho.
-                                        Ela sempre foi uma boa aluna e se dedicou aos estudos.
-                                    </p>
-                                </div>
-
-                                <!-- Tópico 5 -->
-                                <p class="font-bold text-black">V. HISTÓRIA FAMILIAR</p>
-                                <div class="w-full text-gray-600">
-                                    <p>A paciente relata que sua mãe tem histórico de depressão.</p>
-                                </div>
-
-                                <!-- Tópico 6 -->
-                                <p class="font-bold text-black">VI. EXAME DO ESTADO MENTAL</p>
-                                <div class="w-full text-gray-600">
-                                    <p>A paciente apresenta-se lúcida, orientada no tempo e no espaço.
-                                        Sua afetividade é congruente com o discurso. Seu pensamento é claro e coerente.
-                                    </p>
-                                </div>
-
-                                <!-- Tópico 7 -->
-                                <p class="font-bold text-black">VII. DIAGNÓSTICO</p>
-                                <div class="w-full text-gray-600">
-                                    <p>Transtorno de Ansiedade Generalizada e Transtorno Depressivo Leve</p>
-                                </div>
-
-                                <!-- Tópico 8 -->
-                                <p class="font-bold text-black">VIII. PLANO DE TRATAMENTO</p>
-                                <div class="w-full text-gray-600">
-                                    <p>- Psicoterapia</p>
-                                    <p>- Medicação</p>
-                                </div>
-
-                                <!-- Tópico 9 -->
-                                <p class="font-bold text-black">IX. EVOLUÇÃO</p>
-                                <div class="w-full">
-                                    <p>A paciente está em acompanhamento psicológico há 3 meses. Apresentou melhora significativa dos sintomas.</p>
-                                </div>
+                            <div class="space-y-4 transition duration-300 mx-1" id="card_resumo">
+                                <p class="w-full text-lg font-bold text-black">Resumo do caso</p>
+                                <!-- <p>
+                                    G, sexo masculino, 19 anos, com diagnóstico de esquizofrenia e deficiência
+                                    cognitiva moderada. Mora em bairro de alta vulnerabilidade no território oeste de
+                                    Londrina/PR. Mora com a mãe L, 42 anos, diagnosticada com deficiência cognitiva
+                                    moderada, com o irmão A, 17 anos, com diagnostico de esquizofrenia e deficiência
+                                    cognitiva moderada e com a irmã GI, 14 anos, sem diagnóstico, apenas com dificuldade
+                                    escolar. A única renda da família é o BPC- benefício de prestação continuada no valor de
+                                    1 salário-mínimo de G.
+                                </p>
+                                <p>
+                                    O pai dos três adolescentes abandou a família há 4 anos, mudou-se para a casa de
+                                    uma mulher que mantinha uma relação extra conjugal. Não visita os filhos, não paga
+                                    pensão. Anteriormente, quando ele morava com os filhos e esposa, praticava estupro
+                                    marital com L, como na casa só havia 1 cômodo, era no mesmo espaço que os 3 filhos.
+                                </p>
+                                <p>
+                                    G frequenta o COL- Colégio Ocupacional de Londrina junto com seu irmão A,
+                                    porém, com frequência sofre violência física no ônibus ou na rua, porque fica olhando
+                                    fixo para as pessoas e falando frases “desconexas”, situação que acaba desencadeando
+                                    brigas e violências. No território G está jurado de morte, pois, em seus momentos de
+                                    explosão entra na casa dos vizinhos, quebra móveis, espelhos e já soltou passarinhos das
+                                    gaiolas, essa situação é gravíssima, pois, há risco real de morte.
+                                </p>
+                                <p>
+                                    G está atualmente fazendo uso de álcool e outras drogas, pois, pessoas do território
+                                    acabam fornecendo para ele gratuitamente, para “tirar um barato”. O uso dessas drogas
+                                    associado aos medicamentos torna tudo mais nebuloso, pois, verificou-se que ele está
+                                    agindo de forma violenta com a família, quebrou janelas de sua casa, quebrou o “muro”
+                                    da casa feito de pequenos restos de madeira, também tenta espiar a irmã tomar banho
+                                    pelas frestas das portas ou janelas.
+                                </p>
+                                <p>
+                                    G tem um longo histórico de internações em hospitais psiquiátricos de Londrina e
+                                    região, sempre fica em torno de 3 meses e recebe alta, geralmente os próprios vizinhos
+                                    ligam para o SAMU e solicitam a internação. Certa vez, durante a internação G foi
+                                    estuprado por um senhor com HIV, G teve que fazer uso dos medicamentos
+                                    disponibilizados pela saúde para esses casos. Em outra ocasião G perdeu alguns dentes
+                                    dentro do hospital, segundo funcionários ele se envolveu em uma briga com outro interno
+                                    e não conseguiram separar a tempo.
+                                </p>
+                                <p>
+                                    L se mostra muito protetiva com todos os filhos, porém, não tem tempo de se
+                                    cuidar, sempre está com problemas de saúde e muito vulnerável emocionalmente, sente-
+                                    se sobrecarregada e triste.
+                                </p> -->
                             </div>
 
                             <!-- Prontuários -->

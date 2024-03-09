@@ -6,7 +6,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
     <AppLayout title="Home">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Olá, {{ $page.props.auth.user.name }}!
+                Olá, {{ $page.props.auth.user.nome.split(' ')[0] }}!
             </h2>
         </template>
 
