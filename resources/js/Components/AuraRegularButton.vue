@@ -4,11 +4,15 @@ defineProps({
         type: String,
         default: 'button',
     },
+    disabled: {
+        type: Boolean,
+        default: false
+    }
 });
 </script>
 
 <template>
-    <button :type="type"
+    <button :type="type" :disabled="disabled"
         class="
             inline-flex items-center justify-center
             bg-indigo-400 hover:bg-aura active:bg-aura-light

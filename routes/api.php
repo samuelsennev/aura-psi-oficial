@@ -22,7 +22,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
     Route::prefix('/paciente')->group(function () {
-        Route::post('/adicionar', [PacienteController::class, 'store'])->name('api.add.paciente');
+        Route::post('/adicionar', [PacienteController::class, 'storePaciente'])->name('api.add.paciente');
+        Route::put('/{id_paciente}/atualizar', [PacienteController::class, 'updatePaciente'])->name('api.update.paciente');
+        Route::delete('/{id_paciente}/excluir', [PacienteController::class, 'deletePaciente'])->name('api.delete.paciente');
 
         // Rotas - Anotação
         Route::post('/{id_paciente}/adicionar/anotacao', [PacienteController::class, 'storeAnotacao'])->name('api.add.anotacao');

@@ -1,8 +1,9 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue';
-import { Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm, router } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
+import DangerButton from '@/Components/DangerButton.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
@@ -114,6 +115,17 @@ function closeForm(form_sufix){
 
 // Forms
 const formAnotacao = useForm({conteudo_anotacao: ''})
+const formUpdatePaciente = useForm({
+    nome: paciente.nome,
+    data_nascimento: paciente.data_nascimento,
+    cpf: paciente.cpf,
+    estado_civil: paciente.estado_civil,
+    cidade: paciente.cidade,
+    estado: paciente.estado,
+    celular: paciente.celular,
+    profissao: paciente.profissao,
+    nivel_escolaridade: paciente.nivel_escolaridade,
+})
 
 // Forms Submition Actions
 const submitAnotacoes = () => {
@@ -132,12 +144,52 @@ const submitAnotacoes = () => {
 }
 
 function anotacaoUpdatedHandler(anotacao_atualizada){
-    // Encontrar a anotação atualizada dentro da lista anotacoes e alterar o valor do texto dela
     for(var i = 0; i < anotacoes.length; i++){
         if(anotacoes[i].id == anotacao_atualizada.id){
             anotacoes[i].conteudo_anotacao = anotacao_atualizada.conteudo_anotacao
         }
     }
+}
+
+const updatePaciente = () => {
+    formUpdatePaciente.processing = true
+
+    axios.put(route('api.update.paciente', paciente.id), {
+        nome: formUpdatePaciente.nome,
+        data_nascimento: formUpdatePaciente.data_nascimento,
+        cpf: formUpdatePaciente.cpf,
+        estado_civil: formUpdatePaciente.estado_civil,
+        cidade: formUpdatePaciente.cidade,
+        estado: formUpdatePaciente.estado,
+        celular: formUpdatePaciente.celular,
+        profissao: formUpdatePaciente.profissao,
+        nivel_escolaridade: formUpdatePaciente.nivel_escolaridade,
+    }).then(response => {
+        if(response.data.status == 'success'){
+            formUpdatePaciente.errors = []
+            formUpdatePaciente.nome = response.data.paciente_atualizado.nome
+            formUpdatePaciente.data_nascimento = response.data.paciente_atualizado.data_nascimento
+            formUpdatePaciente.cpf = response.data.paciente_atualizado.cpf
+            formUpdatePaciente.estado_civil = response.data.paciente_atualizado.estado_civil
+            formUpdatePaciente.cidade = response.data.paciente_atualizado.cidade
+            formUpdatePaciente.estado = response.data.paciente_atualizado.estado
+            formUpdatePaciente.celular = response.data.paciente_atualizado.celular
+            formUpdatePaciente.profissao = response.data.paciente_atualizado.profissao
+            formUpdatePaciente.nivel_escolaridade = response.data.paciente_atualizado.nivel_escolaridade
+
+            formUpdatePaciente.processing = false
+        } else {
+            formUpdatePaciente.errors = response.data.errors
+        }
+    })
+}
+
+const deletePaciente = () => {
+    axios.delete(route('api.delete.paciente', paciente.id)).then(response => {
+        if(response.data.status == 'success'){
+            router.get(route('web.pacientes'))
+        }
+    })
 }
 
 // Form's Error Formatter
@@ -187,7 +239,7 @@ onBeforeUnmount(() => {
 
                         <!-- Botôes dos cards -->
                         <div class="w-full grid grid-cols-3 gap-2 pt-2" id="info_buttons">
-                            <button id="button_informacoes" @click="showCard('resumo')"
+                            <button id="button_informacoes" @click="showCard('detalhes')"
                                 class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
                                 <p class="w-full text-sm sm:text-md">Detalhes</p>
                             </button>
@@ -203,16 +255,161 @@ onBeforeUnmount(() => {
 
                         <div class="w-full flex flex-col" id="cards">
                             <!-- Card Detalhes -->
-                            <div class="w-full space-y-2 transition duration-300 p-1" id="card_resumo">
-                                <p class="w-full text-lg font-bold text-black">Detalhes do paciente</p>
-                                <ul class="list-disc w-full space-y-1 p-2 bg-gray-200 rounded-2xl">
-                                    <li class="mx-6">Data de nascimento: {{ paciente.data_nascimento }}</li>
-                                    <li class="mx-6">Estado Civil: {{ paciente.estado_civil }}</li>
-                                    <li class="mx-6">Cidade: {{ paciente.cidade }}</li>
-                                    <li class="mx-6">Estado: {{ paciente.estado }}</li>
-                                    <li class="mx-6">Profissão: {{ paciente.profissao }}</li>
-                                    <li class="mx-6">Nível de escolaridade: {{ paciente.nivel_escolaridade }}</li>
-                                </ul>
+                            <div class="w-full space-y-3 transition duration-300 p-1" id="card_detalhes">
+                                <!-- Form Update Paciente -->
+                                <form @submit.prevent="updatePaciente" class="space-y-4">
+                                    <!-- Nome -->
+                                    <div>
+                                        <InputLabel for="nome" value="Nome do Paciente" />
+                                        <TextInput
+                                            id="nome"
+                                            v-model="formUpdatePaciente.nome"
+                                            type="text"
+                                            class="mt-1 block w-full"
+                                            required
+                                            autocomplete="name"
+                                        />
+                                        <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.nome)" />
+                                    </div>
+
+                                    <!-- Data de nascimento -->
+                                    <div class="mt-4">
+                                        <InputLabel for="data_nascimento" value="Data de nascimento" />
+                                        <TextInput
+                                            id="data_nascimento"
+                                            v-model="formUpdatePaciente.data_nascimento"
+                                            type="text"
+                                            class="mt-1 block w-full"
+                                            v-mask-date.br
+                                            required
+                                        />
+                                        <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.data_nascimento)" />
+                                    </div>
+
+                                    <!-- CPF -->
+                                    <div class="mt-4">
+                                        <InputLabel for="cpf" value="CPF" />
+                                        <TextInput
+                                            id="cpf"
+                                            v-model="formUpdatePaciente.cpf"
+                                            v-mask-cpf
+                                            type="text"
+                                            class="mt-1 block w-full"
+                                            required
+                                            autocomplete="cpf"
+                                        />
+                                        <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.cpf)" />
+                                    </div>
+
+                                    <!-- Estado Civil -->
+                                    <div class="mt-4">
+                                        <InputLabel for="estado_civil" value="Estado Civil" />
+                                        <TextInput
+                                            id="estado_civil"
+                                            v-model="formUpdatePaciente.estado_civil"
+                                            type="text"
+                                            class="mt-1 block w-full"
+                                            required
+                                            autocomplete="estado_civil"
+                                        />
+                                        <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.estado_civil)" />
+                                    </div>
+
+                                    <div class="mt-4 w-full grid grid-cols-2 items-center gap-4">
+                                        <!-- Cidade -->
+                                        <div class="w-full">
+                                            <InputLabel for="cidade" value="Cidade" />
+                                            <TextInput
+                                                id="cidade"
+                                                v-model="formUpdatePaciente.cidade"
+                                                type="text"
+                                                class="mt-1 block w-full"
+                                                required
+                                                autocomplete="cidade"
+                                            />
+                                            <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.cidade)" />
+                                        </div>
+
+                                        <!-- Estado -->
+                                        <div class="w-full">
+                                            <InputLabel for="estado" value="Estado" />
+                                            <TextInput
+                                                id="estado"
+                                                v-model="formUpdatePaciente.estado"
+                                                type="text"
+                                                class="mt-1 block w-full"
+                                                required
+                                                autocomplete="estado"
+                                            />
+                                            <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.estado)" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Celular -->
+                                    <div class="mt-4">
+                                        <InputLabel for="celular" value="Telefone/Celular" />
+                                        <TextInput
+                                            id="celular"
+                                            v-model="formUpdatePaciente.celular"
+                                            v-mask-phone.br
+                                            type="text"
+                                            class="mt-1 block w-full"
+                                            required
+                                            autocomplete="celular"
+                                        />
+                                        <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.celular)" />
+                                    </div>
+
+                                    <div class="mt-4 w-full grid grid-cols-1 sm:grid-cols-2 items-center gap-4">
+                                        <!-- Profissão -->
+                                        <div class="w-full">
+                                            <InputLabel for="profissao" value="Profissão" />
+                                            <TextInput
+                                                id="profissao"
+                                                v-model="formUpdatePaciente.profissao"
+                                                type="text"
+                                                class="mt-1 block w-full"
+                                                required
+                                                autocomplete="profissao"
+                                            />
+                                            <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.profissao)" />
+                                        </div>
+
+                                        <!-- Nível escolaridade -->
+                                        <div class="w-full">
+                                            <InputLabel for="nivel_escolaridade" value="Nível de escolaridade" />
+                                            <TextInput
+                                                id="nivel_escolaridade"
+                                                v-model="formUpdatePaciente.nivel_escolaridade"
+                                                type="text"
+                                                class="mt-1 block w-full"
+                                                required
+                                                autocomplete="nivel_escolaridade"
+                                            />
+                                            <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.nivel_escolaridade)" />
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-end mt-4">
+                                        <AuraRegularButton :type="'submit'" class="ms-4" :class="{ 'opacity-25': formUpdatePaciente.processing }" :disabled="formUpdatePaciente.processing">
+                                            Atualizar
+                                        </AuraRegularButton>
+                                    </div>
+                                </form>
+                                <hr>
+                                <!-- Section Excluir Paciente -->
+                                <div class="w-full space-y-4">
+                                    <p class="w-full font-bold text-black">Excluir paciente</p>
+                                    <p class="w-full text-gray-500">
+                                        Antes de excluir {{ paciente.nome.split(' ')[0] }},
+                                        gostaríamos que soubesse que todas as outras informações vinculadas à essa pessoa também serão excluídas.
+                                        Portanto, certifique-se de que este(a) paciente está elegível para a remoção ou não.
+                                    </p>
+                                    <div class="flex items-center justify-end">
+                                        <DangerButton @click="deletePaciente">
+                                            Excluir paciente
+                                        </DangerButton>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Prontuários -->
@@ -286,7 +483,7 @@ onBeforeUnmount(() => {
                                         <Anotacao @updated="anotacaoUpdatedHandler" v-for="nota in anotacoes" :key="nota" :anotacao="nota"/>
                                     </ul>
                                     <div v-else>
-                                        <p class="w-full text-center text-gray-600">Você ainda não tem nenhuma anotação para {{ paciente.nome }} :(</p>
+                                        <p class="w-full text-center text-gray-600">Você ainda não tem nenhuma anotação para {{ paciente.nome.split(' ')[0] }} :(</p>
                                     </div>
                                 </div>
                             </div>

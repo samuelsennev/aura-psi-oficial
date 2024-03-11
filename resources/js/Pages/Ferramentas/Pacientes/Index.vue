@@ -265,7 +265,7 @@ const submit = () => {
                                 <InputError class="mt-2" :message="errorFormat(form.errors.celular)" />
                             </div>
 
-                            <div class="mt-4 w-full grid grid-cols-2 items-center gap-4">
+                            <div class="mt-4 w-full grid grid-cols-1 sm:grid-cols-2 items-center gap-4">
                                 <!-- Profissão -->
                                 <div class="w-full">
                                     <InputLabel for="profissao" value="Profissão" />
