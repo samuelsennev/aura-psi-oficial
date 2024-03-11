@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Paciente;
 use App\Models\Psychologist;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -21,7 +22,7 @@ class PageController extends Controller
     }
 
     public function pacientes(){
-        $pacientes = Paciente::all();
+        $pacientes = Paciente::all()->where('user_id', '=', Auth::id());
 
         return Inertia::render('Ferramentas/Pacientes/Index', [
             'pacientes' => $pacientes
@@ -29,7 +30,7 @@ class PageController extends Controller
     }
 
     public function paciente($id){
-        $paciente = Paciente::all()->where('id', '=', $id)->first();
+        $paciente = Paciente::with('anotacoes')->where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
 
         if(!$paciente){
             return redirect()->route('web.pacientes');

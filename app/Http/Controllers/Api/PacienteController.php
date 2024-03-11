@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Nota;
 use App\Models\Paciente;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PacienteController extends Controller
 {
@@ -24,6 +26,7 @@ class PacienteController extends Controller
 
         if(!count($errors) > 0){
             $paciente = new Paciente();
+            $paciente->user_id = Auth::id();
             $paciente->nome = $request->input('nome');
             $paciente->data_nascimento = $request->input('data_nascimento');
             $paciente->cpf = $request->input('cpf');
@@ -45,5 +48,90 @@ class PacienteController extends Controller
                 'errors' => $errors
             ], 200);
         }
+    }
+
+    public function storeAnotacao(Request $request, $id){
+        $errors = Validator::make($request->all(), [
+            'conteudo_anotacao' => ['required', 'string'],
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'errors' => $errors
+            ], 200);
+        }
+
+        // Verifica se o paciente em questão existe E é um paciente de Auth::id()
+        $paciente = Paciente::all()->where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
+
+        if(!$paciente){
+            return response()->json([
+                'message' => 'Esse paciente não existe ou não é seu...',
+                'status' => 'error',
+            ]);
+        }
+
+        $anotacao = new Nota();
+        $anotacao->paciente_id = $id;
+        $anotacao->conteudo_anotacao = $request->input('conteudo_anotacao');
+        $anotacao->save();
+
+        return response()->json([
+            'message' => 'Anotação adicionada com sucesso!',
+            'status' => 'success',
+            'anotacao_adicionada' => $anotacao
+        ], 200);
+    }
+
+    public function updateAnotacao(Request $request, $id_anotacao){
+        $errors = Validator::make($request->all(), [
+            'conteudo_anotacao' => ['required', 'string'],
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'errors' => $errors
+            ], 200);
+        }
+
+        // Verifica se a anotação em questão existe e é de um paciente de Auth::id()
+        $anotacao = Nota::with('paciente')->where('id', '=', $id_anotacao)->first();
+        $psicologo_responsavel = $anotacao->paciente->user_id;
+
+        if(!$anotacao || $psicologo_responsavel != Auth::id()){
+            return response()->json([
+                'message' => 'Essa anotação não existe ou não é sua...',
+                'status' => 'error',
+            ]);
+        }
+
+        $anotacao->conteudo_anotacao = $request->input('conteudo_anotacao');
+        $anotacao->update();
+
+        return response()->json([
+            'message' => 'Anotação atualizada com sucesso!',
+            'status' => 'success',
+            'anotacao_atualizada' => $anotacao
+        ], 200);
+    }
+
+    public function destroyAnotacao($id_anotacao){
+        // Verifica se a anotação em questão existe e é de um paciente de Auth::id()
+        $anotacao = Nota::with('paciente')->where('id', '=', $id_anotacao)->first();
+        $psicologo_responsavel = $anotacao->paciente->user_id;
+
+        if(!$anotacao || $psicologo_responsavel != Auth::id()){
+            return response()->json([
+                'message' => 'Essa anotação não existe ou não é sua...',
+                'status' => 'error',
+            ]);
+        }
+
+        $anotacao->delete();
+
+        return response()->json([
+            'message' => 'Anotação excluída com sucesso!',
+            'status' => 'success'
+        ], 200);
     }
 }

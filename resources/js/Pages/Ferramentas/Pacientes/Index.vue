@@ -204,7 +204,7 @@ const submit = () => {
 
                             <!-- Estado Civil -->
                             <div class="mt-4">
-                                <InputLabel for="estado_civil" value="Estado-civil" />
+                                <InputLabel for="estado_civil" value="Estado Civil" />
                                 <TextInput
                                     id="estado_civil"
                                     v-model="form.estado_civil"

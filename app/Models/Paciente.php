@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Paciente extends Model
 {
@@ -26,4 +28,20 @@ class Paciente extends Model
         'nivel_escolaridade',
         'profile_photo_url'
     ];
+
+    /**
+     * Get the psicologo of this paciente.
+    */
+    public function psicologo(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    /**
+     * Get the anotações assigned to this paciente. (Comes from the psicólogo)
+    */
+    public function anotacoes(): HasMany
+    {
+        return $this->hasMany(Nota::class, 'paciente_id', 'id');
+    }
 }

@@ -1,13 +1,15 @@
 <script setup>
-import { onBeforeUnmount } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { onBeforeUnmount, ref } from 'vue';
+import { Link, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
-import AuraRegularButton from '@/Components/AuraRegularButton.vue'
+import AuraRegularButton from '@/Components/AuraRegularButton.vue';
+import InputError from '@/Components/InputError.vue';
+import InputLabel from '@/Components/InputLabel.vue';
+import TextInput from '@/Components/TextInput.vue';
+import Anotacao from '@/Components/Anotacao.vue';
 
-const pageProps = defineProps({
-    paciente: Object
-});
-
+const pageProps = defineProps({paciente: Object});
+const paciente = pageProps.paciente
 const prontuarios = [
     {titulo: 'Prontuário 1', data: '12/02/2024'},
     {titulo: 'Prontuário 2', data: '19/03/2024'},
@@ -26,7 +28,9 @@ const prontuarios = [
     {titulo: 'Prontuário 7', data: '26/03/2024'},
     {titulo: 'Prontuário 8', data: '03/03/2024'},
 ]
+var anotacoes = paciente.anotacoes
 
+// General Functions
 function showCard(card_name){
     const cards = document.getElementById('cards').children
     const buttons = document.getElementById('info_buttons').children
@@ -66,8 +70,88 @@ function showCard(card_name){
     }
 }
 
+function showForm(form_sufix){
+    let form = document.getElementById('form_' + form_sufix)
+    let area_informacoes_adicionadas = document.getElementById(form_sufix + '_adicionadas')
+    let botao_abrir = document.getElementById('botao_abrir_' + form_sufix)
+    let botao_fechar = document.getElementById('botao_fechar_' + form_sufix)
+
+    botao_abrir.classList.add('opacity-0')
+    area_informacoes_adicionadas.classList.add('opacity-0', 'transition', 'duration-300')
+
+    setTimeout(() => {
+        area_informacoes_adicionadas.classList.add('hidden')
+        area_informacoes_adicionadas.classList.remove('opacity-0', 'transition', 'duration-300')
+
+        botao_abrir.classList.add('hidden')
+        botao_abrir.classList.remove('opacity-0')
+
+        botao_fechar.classList.remove('hidden')
+        form.classList.remove('hidden')
+    }, 301)
+}
+
+function closeForm(form_sufix){
+    let form = document.getElementById('form_' + form_sufix)
+    let area_informacoes_adicionadas = document.getElementById(form_sufix + '_adicionadas')
+    let botao_abrir = document.getElementById('botao_abrir_' + form_sufix)
+    let botao_fechar = document.getElementById('botao_fechar_' + form_sufix)
+
+    form.classList.add('opacity-0', 'transition', 'duration-300')
+    botao_fechar.classList.add('opacity-0')
+
+    setTimeout(() => {
+        form.classList.add('hidden')
+        botao_fechar.classList.add('hidden')
+
+        form.classList.remove('opacity-0', 'transition', 'duration-300')
+        botao_fechar.classList.remove('opacity-0')
+
+        botao_abrir.classList.remove('hidden')
+        area_informacoes_adicionadas.classList.remove('hidden')
+    }, 301)
+}
+
+// Forms
+const formAnotacao = useForm({conteudo_anotacao: ''})
+
+// Forms Submition Actions
+const submitAnotacoes = () => {
+    axios.post(route('api.add.anotacao', paciente.id), {
+        conteudo_anotacao: formAnotacao.conteudo_anotacao
+    }).then(response => {
+        if(response.data.status == 'success'){
+            anotacoes.push(response.data.anotacao_adicionada)
+            closeForm('anotacoes')
+            formAnotacao.errors = []
+            formAnotacao.reset()
+        } else {
+            formAnotacao.errors = repsonse.data.errors
+        }
+    })
+}
+
+function anotacaoUpdatedHandler(anotacao_atualizada){
+    // Encontrar a anotação atualizada dentro da lista anotacoes e alterar o valor do texto dela
+    for(var i = 0; i < anotacoes.length; i++){
+        if(anotacoes[i].id == anotacao_atualizada.id){
+            anotacoes[i].conteudo_anotacao = anotacao_atualizada.conteudo_anotacao
+        }
+    }
+}
+
+// Form's Error Formatter
+function errorFormat(errors) {
+    let error = ""
+    for (const message in errors) {
+        error += errors[message];
+    }
+
+    return error
+}
+
 onBeforeUnmount(() => {
-    showCard('informacoes')
+    showCard('detalhes')
 })
 </script>
 
@@ -75,7 +159,7 @@ onBeforeUnmount(() => {
     <AppLayout title="Paciente">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ pageProps.paciente.nome }}
+                {{ paciente.nome }}
             </h2>
         </template>
 
@@ -90,20 +174,22 @@ onBeforeUnmount(() => {
                             </svg>
                         </Link>
                     </div>
-                    <div class="w-full p-6 bg-white rounded-2xl shadow-md space-y-6 transition duration-300">
+
+                    <div class="w-full p-4 bg-white rounded-2xl shadow-md space-y-6 transition duration-300">
                         <div class="w-full flex inline-block items-center justify-start space-x-4">
                             <img src="../../../../../public/storage/default_no_gender.jpg"
                                 alt="users"
                                 class="h-20 w-20 rounded-lg inline-block object-cover flex-shrink-0">
                             <div class="w-full">
-                                <p class="w-full font-bold text-lg text-black">{{ pageProps.paciente.nome }}</p>
+                                <p class="w-full font-bold text-lg text-black">{{ paciente.nome }}</p>
                             </div>
                         </div>
 
+                        <!-- Botôes dos cards -->
                         <div class="w-full grid grid-cols-3 gap-2 pt-2" id="info_buttons">
                             <button id="button_informacoes" @click="showCard('resumo')"
                                 class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
-                                <p class="w-full text-sm sm:text-md">Resumo</p>
+                                <p class="w-full text-sm sm:text-md">Detalhes</p>
                             </button>
                             <button id="button_prontuarios" @click="showCard('prontuarios')"
                                 class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
@@ -116,54 +202,17 @@ onBeforeUnmount(() => {
                         </div>
 
                         <div class="w-full flex flex-col" id="cards">
-                            <!-- Informações -->
-                            <div class="space-y-4 transition duration-300 mx-1" id="card_resumo">
-                                <p class="w-full text-lg font-bold text-black">Resumo do caso</p>
-                                <!-- <p>
-                                    G, sexo masculino, 19 anos, com diagnóstico de esquizofrenia e deficiência
-                                    cognitiva moderada. Mora em bairro de alta vulnerabilidade no território oeste de
-                                    Londrina/PR. Mora com a mãe L, 42 anos, diagnosticada com deficiência cognitiva
-                                    moderada, com o irmão A, 17 anos, com diagnostico de esquizofrenia e deficiência
-                                    cognitiva moderada e com a irmã GI, 14 anos, sem diagnóstico, apenas com dificuldade
-                                    escolar. A única renda da família é o BPC- benefício de prestação continuada no valor de
-                                    1 salário-mínimo de G.
-                                </p>
-                                <p>
-                                    O pai dos três adolescentes abandou a família há 4 anos, mudou-se para a casa de
-                                    uma mulher que mantinha uma relação extra conjugal. Não visita os filhos, não paga
-                                    pensão. Anteriormente, quando ele morava com os filhos e esposa, praticava estupro
-                                    marital com L, como na casa só havia 1 cômodo, era no mesmo espaço que os 3 filhos.
-                                </p>
-                                <p>
-                                    G frequenta o COL- Colégio Ocupacional de Londrina junto com seu irmão A,
-                                    porém, com frequência sofre violência física no ônibus ou na rua, porque fica olhando
-                                    fixo para as pessoas e falando frases “desconexas”, situação que acaba desencadeando
-                                    brigas e violências. No território G está jurado de morte, pois, em seus momentos de
-                                    explosão entra na casa dos vizinhos, quebra móveis, espelhos e já soltou passarinhos das
-                                    gaiolas, essa situação é gravíssima, pois, há risco real de morte.
-                                </p>
-                                <p>
-                                    G está atualmente fazendo uso de álcool e outras drogas, pois, pessoas do território
-                                    acabam fornecendo para ele gratuitamente, para “tirar um barato”. O uso dessas drogas
-                                    associado aos medicamentos torna tudo mais nebuloso, pois, verificou-se que ele está
-                                    agindo de forma violenta com a família, quebrou janelas de sua casa, quebrou o “muro”
-                                    da casa feito de pequenos restos de madeira, também tenta espiar a irmã tomar banho
-                                    pelas frestas das portas ou janelas.
-                                </p>
-                                <p>
-                                    G tem um longo histórico de internações em hospitais psiquiátricos de Londrina e
-                                    região, sempre fica em torno de 3 meses e recebe alta, geralmente os próprios vizinhos
-                                    ligam para o SAMU e solicitam a internação. Certa vez, durante a internação G foi
-                                    estuprado por um senhor com HIV, G teve que fazer uso dos medicamentos
-                                    disponibilizados pela saúde para esses casos. Em outra ocasião G perdeu alguns dentes
-                                    dentro do hospital, segundo funcionários ele se envolveu em uma briga com outro interno
-                                    e não conseguiram separar a tempo.
-                                </p>
-                                <p>
-                                    L se mostra muito protetiva com todos os filhos, porém, não tem tempo de se
-                                    cuidar, sempre está com problemas de saúde e muito vulnerável emocionalmente, sente-
-                                    se sobrecarregada e triste.
-                                </p> -->
+                            <!-- Card Detalhes -->
+                            <div class="w-full space-y-2 transition duration-300 p-1" id="card_resumo">
+                                <p class="w-full text-lg font-bold text-black">Detalhes do paciente</p>
+                                <ul class="list-disc w-full space-y-1 p-2 bg-gray-200 rounded-2xl">
+                                    <li class="mx-6">Data de nascimento: {{ paciente.data_nascimento }}</li>
+                                    <li class="mx-6">Estado Civil: {{ paciente.estado_civil }}</li>
+                                    <li class="mx-6">Cidade: {{ paciente.cidade }}</li>
+                                    <li class="mx-6">Estado: {{ paciente.estado }}</li>
+                                    <li class="mx-6">Profissão: {{ paciente.profissao }}</li>
+                                    <li class="mx-6">Nível de escolaridade: {{ paciente.nivel_escolaridade }}</li>
+                                </ul>
                             </div>
 
                             <!-- Prontuários -->
@@ -186,49 +235,60 @@ onBeforeUnmount(() => {
                             <!-- Anotações -->
                             <div class="space-y-4 hidden transition duration-300" id="card_anotacoes">
                                 <div class="w-full flex justify-end">
-                                    <AuraRegularButton>
+                                    <AuraRegularButton @click="showForm('anotacoes')" id="botao_abrir_anotacoes">
                                         <p>Nova Anotação</p>
                                     </AuraRegularButton>
-                                </div>
-                                <p class="font-bold text-black">Insights e Práticas para o Tratamento de Paciente 1</p>
 
-                                <!-- Tópico 1 -->
-                                <p class="font-bold text-black">1. Insights:</p>
-                                <div class="w-full">
-                                    <p class="text-gray-600">A ansiedade e a depressão de Ana Clara estão relacionadas ao estresse no trabalho.
-                                        Ela tem dificuldade em lidar com o estresse e isso impacta negativamente sua saúde mental.
-                                        Ela precisa aprender estratégias para manejar o estresse e promover seu bem-estar.
-                                    </p>
+                                    <button @click="closeForm('anotacoes')"
+                                        class="hidden rounded-full p-1 bg-gray-200 text-gray-500 hover:bg-gray-400 hover:text-gray-600 transition duration-300"
+                                        id="botao_fechar_anotacoes">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke-width="1.5"
+                                            stroke="currentColor"
+                                            class="w-5 h-5">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
                                 </div>
 
-                                <!-- Tópico 2 -->
-                                <p class="font-bold text-black">2. Práticas e Exercícios Mentais:</p>
-                                <div class="w-full">
-                                    <ul class="list-inside list-disc mx-1">
-                                        <li class="text-md text-gray-600">Técnicas de Relaxamento: Respiração diafragmática, meditação, yoga.</li>
-                                        <li class="text-md text-gray-600">Terapia Cognitivo-Comportamental (TCC): Identificação e modificação de pensamentos negativos, reestruturação cognitiva.</li>
-                                        <li class="text-md text-gray-600">Mindfulness: Consciência plena do momento presente, atenção aos pensamentos e sentimentos sem julgamento.</li>
-                                        <li class="text-md text-gray-600">Terapia de Exposição: Exposição gradual a situações que causam ansiedade, de forma controlada e segura.</li>
-                                        <li class="text-md text-gray-600">Atividade Física: Prática regular de exercícios físicos para reduzir o estresse e melhorar o humor.</li>
+                                <!-- Form Anotações -->
+                                <div class="w-full hidden" id="form_anotacoes">
+                                    <form @submit.prevent="submitAnotacoes" class="w-full space-y-4">
+                                        <div>
+                                            <InputLabel for="anotacao" value="Nova anotação"/>
+                                            <TextInput
+                                                id="anotacao"
+                                                class="mt-1 block w-full"
+                                                type="text"
+                                                required
+                                                autofocus
+                                                v-model="formAnotacao.conteudo_anotacao"
+                                            />
+
+                                            <InputError class="mt-2" :message="errorFormat(formAnotacao.errors.conteudo_anotacao)" />
+                                        </div>
+                                        <div class="w-full flex justify-end">
+                                            <AuraRegularButton type="submit" class="ms-4" :class="{ 'opacity-25': formAnotacao.processing }" :disabled="formAnotacao.processing">
+                                                <p>Salvar Anotação</p>
+                                            </AuraRegularButton>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Stored Anotações -->
+                                <div class="w-full space-y-2" id="anotacoes_adicionadas">
+                                    <p class="font-bold text-black">Suas Anotações</p>
+
+                                    <ul v-if="anotacoes.length > 0" class="w-full space-y-1">
+                                        <Anotacao @updated="anotacaoUpdatedHandler" v-for="nota in anotacoes" :key="nota" :anotacao="nota"/>
                                     </ul>
+                                    <div v-else>
+                                        <p class="w-full text-center text-gray-600">Você ainda não tem nenhuma anotação para {{ paciente.nome }} :(</p>
+                                    </div>
                                 </div>
-
-                                <!-- Tópico 3 -->
-                                <p class="font-bold text-black">3. Anotações Gerais:</p>
-                                <div class="w-full">
-                                    <p class="text-gray-600">Ana Clara é uma paciente inteligente e motivada.
-                                        Ela tem um bom relacionamento com seus familiares e amigos.
-                                        Ela está disposta a trabalhar para melhorar sua saúde mental.</p>
-                                </div>
-                                <!-- <div class="w-full">
-                                    <p class="w-full text-lg font-bold text-black">Público-alvo</p>
-                                    <ul class="list-inside list-disc mx-1">
-                                        <li class="text-md text-gray-500">Adultos</li>
-                                        <li class="text-md text-gray-500">Adolescentes</li>
-                                        <li class="text-md text-gray-500">Famílias</li>
-                                        <li class="text-md text-gray-500">Casais</li>
-                                    </ul>
-                                </div> -->
                             </div>
                         </div>
                     </div>

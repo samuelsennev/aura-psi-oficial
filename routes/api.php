@@ -20,4 +20,13 @@ use Illuminate\Support\Facades\Route;
 // Route::get('/psychologists', [PsychologistController::class, 'me'])->name('api.getPsy');
 // Route::get('/search-psy', [PsychologistController::class, 'searchPsy'])->name('api.search');
 
-Route::post('/adicionar-paciente', [PacienteController::class, 'store'])->name('api.add.paciente');
+Route::middleware(['auth'])->group(function () {
+    Route::prefix('/paciente')->group(function () {
+        Route::post('/adicionar', [PacienteController::class, 'store'])->name('api.add.paciente');
+
+        // Rotas - Anotação
+        Route::post('/{id_paciente}/adicionar/anotacao', [PacienteController::class, 'storeAnotacao'])->name('api.add.anotacao');
+        Route::put('/atualizar/anotacao/{id_anotacao}', [PacienteController::class, 'updateAnotacao'])->name('api.update.anotacao');
+        Route::delete('/excluir/anotacao/{id_anotacao}', [PacienteController::class, 'destroyAnotacao'])->name('api.destroy.anotacao');
+    });
+});

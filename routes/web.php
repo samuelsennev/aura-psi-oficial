@@ -19,7 +19,7 @@ use App\Http\Controllers\Web\PageController;
 Route::get('/', [PageController::class, 'psychologistListPage'])->name('web.listaPsi');
 Route::get('/psi/{crp}', [PageController::class, 'psychologistPage'])->name('web.getPsi');
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('web.home');
     Route::get('/agenda', [PageController::class, 'agenda'])->name('web.agenda');
 
