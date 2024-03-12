@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
                         <div class="w-full bg-white rounded-2xl shadow-md p-3 space-y-3">
                             <div class="flex justify-end space-x-2">
                                 <AuraRegularButton>
-                                    <p>Adicionar Saída</p>
+                                    <p>Adicionar Entrada</p>
                                 </AuraRegularButton>
                                 <AuraRegularButton>
                                     <p>Extrato</p>
