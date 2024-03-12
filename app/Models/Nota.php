@@ -20,6 +20,11 @@ class Nota extends Model
         'conteudo_anotacao',
     ];
 
+    /**
+     * Get the paciente this Nota is assigned to
+     *
+     * @return BelongsTo
+     */
     public function paciente(): BelongsTo
     {
         return $this->belongsTo(Paciente::class, 'paciente_id', 'id');

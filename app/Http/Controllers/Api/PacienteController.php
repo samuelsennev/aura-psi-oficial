@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\HistoricoPaciente;
 use App\Models\Nota;
 use App\Models\Paciente;
 use Illuminate\Support\Facades\Validator;
@@ -97,7 +98,7 @@ class PacienteController extends Controller
         ], 200);
     }
 
-    public function deletePaciente($id_paciente){
+    public function deletePaciente(Request $request, $id_paciente){
         $paciente = Paciente::all()->where('id', '=', $id_paciente)->where('user_id', '=', Auth::id())->first();
 
         if(!$paciente){
@@ -106,6 +107,13 @@ class PacienteController extends Controller
                 'status' => 'error'
             ], 200);
         }
+
+        // Adicionar esta ação no histórico
+        $historico = new HistoricoPaciente();
+        $historico->user_id = Auth::id();
+        $historico->acao = 2;
+        $historico->motivo = $request->input('motivo_exclusao');
+        $historico->save();
 
         // Delete everything related to this paciente
         $paciente->anotacoes()->delete();

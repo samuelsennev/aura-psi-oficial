@@ -126,6 +126,9 @@ const formUpdatePaciente = useForm({
     profissao: paciente.profissao,
     nivel_escolaridade: paciente.nivel_escolaridade,
 })
+const formDeletePaciente = useForm({
+    motivo_exclusao: '',
+})
 
 // Forms Submition Actions
 const submitAnotacoes = () => {
@@ -184,8 +187,38 @@ const updatePaciente = () => {
     })
 }
 
+const showDeleteForm = () => {
+    var sessao_excluir = document.getElementById('sessao_excluir_paciente');
+    var form_excluir = document.getElementById('card_deletar_paciente');
+
+    sessao_excluir.classList.add('transition', 'duration-300', 'opacity-0')
+
+    setTimeout(() => {
+        sessao_excluir.classList.add('hidden')
+
+        sessao_excluir.classList.remove('transition', 'duration-300', 'opacity-0')
+        form_excluir.classList.remove('hidden')
+    }, 301)
+}
+
+const closeDeleteForm = () => {
+    var sessao_excluir = document.getElementById('sessao_excluir_paciente');
+    var form_excluir = document.getElementById('card_deletar_paciente');
+
+    form_excluir.classList.add('transition', 'duration-300', 'opacity-0')
+
+    setTimeout(() => {
+        form_excluir.classList.add('hidden')
+
+        form_excluir.classList.remove('transition', 'duration-300', 'opacity-0')
+        sessao_excluir.classList.remove('hidden')
+    }, 301)
+}
+
 const deletePaciente = () => {
-    axios.delete(route('api.delete.paciente', paciente.id)).then(response => {
+    axios.post(route('api.delete.paciente', paciente.id), {
+        motivo_exclusao: formDeletePaciente.motivo_exclusao
+    }).then(response => {
         if(response.data.status == 'success'){
             router.get(route('web.pacientes'))
         }
@@ -396,8 +429,9 @@ onBeforeUnmount(() => {
                                     </div>
                                 </form>
                                 <hr>
+
                                 <!-- Section Excluir Paciente -->
-                                <div class="w-full space-y-4">
+                                <div class="w-full space-y-4" id="sessao_excluir_paciente">
                                     <p class="w-full font-bold text-black">Excluir paciente</p>
                                     <p class="w-full text-gray-500">
                                         Antes de excluir {{ paciente.nome.split(' ')[0] }},
@@ -405,10 +439,46 @@ onBeforeUnmount(() => {
                                         Portanto, certifique-se de que este(a) paciente está elegível para a remoção ou não.
                                     </p>
                                     <div class="flex items-center justify-end">
-                                        <DangerButton @click="deletePaciente">
+                                        <DangerButton @click="showDeleteForm">
                                             Excluir paciente
                                         </DangerButton>
                                     </div>
+                                </div>
+                                <div class="hidden w-full" id="card_deletar_paciente">
+                                    <div class="w-full flex justify-end">
+                                        <button @click="closeDeleteForm"
+                                            class="rounded-full p-1 bg-gray-200 text-gray-500 hover:bg-gray-400 hover:text-gray-600 transition duration-300"
+                                            id="botao_fechar_anotacoes">
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke-width="1.5"
+                                                stroke="currentColor"
+                                                class="w-5 h-5">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <form @submit.prevent="deletePaciente" class="space-y-4">
+                                        <div>
+                                            <InputLabel for="motivo_exclusao" value="Qual o motivo da exclusão?" />
+                                            <TextInput
+                                                id="motivo_exclusao"
+                                                v-model="formDeletePaciente.motivo_exclusao"
+                                                type="text"
+                                                class="mt-1 block w-full"
+                                                required
+                                                autocomplete="name"
+                                            />
+                                            <InputError class="mt-2" :message="errorFormat(formDeletePaciente.errors.motivo_exclusao)" />
+                                        </div>
+                                        <div class="flex items-center justify-end">
+                                            <DangerButton :type="'submit'">
+                                                Excluir paciente
+                                            </DangerButton>
+                                        </div>
+                                    </form>
                                 </div>
                             </div>
 

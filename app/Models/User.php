@@ -68,9 +68,17 @@ class User extends Authenticatable
 
     /**
      * Get the pacientes this user is responsible of.
-    */
+     */
     public function pacientes(): HasMany
     {
         return $this->hasMany(Paciente::class, 'user_id', 'id');
+    }
+
+    /**
+     * Get the histórico of this user's pacientes.
+     */
+    public function historicoPacientes(): HasMany
+    {
+        return $this->hasMany(HistoricoPaciente::class, 'user_id', 'id');
     }
 }
