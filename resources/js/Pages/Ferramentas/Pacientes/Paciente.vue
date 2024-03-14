@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
 
                     <div class="w-full p-4 bg-white rounded-2xl shadow-md space-y-6 transition duration-300">
                         <div class="w-full flex inline-block items-center justify-start space-x-4">
-                            <img src="../../../../../public/storage/default_no_gender.jpg"
+                            <img src="../../../../../public/icons/default_no_gender.jpg"
                                 alt="users"
                                 class="h-20 w-20 rounded-lg inline-block object-cover flex-shrink-0">
                             <div class="w-full">

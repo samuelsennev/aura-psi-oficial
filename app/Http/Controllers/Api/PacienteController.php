@@ -39,6 +39,12 @@ class PacienteController extends Controller
             $paciente->nivel_escolaridade = $request->input('nivel_escolaridade');
             $paciente->save();
 
+            // Salvar em histórico_pacientes
+            $historico = new HistoricoPaciente();
+            $historico->user_id = Auth::id();
+            $historico->acao = 1;
+            $historico->save();
+
             return response()->json([
                 'message' => 'Paciente adicionado com sucesso!',
                 'status' => 'success',

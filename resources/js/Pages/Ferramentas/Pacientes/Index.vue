@@ -137,7 +137,7 @@ const submit = () => {
                         <a v-for="paciente in loadedPacientes" :key="paciente" :href="route('web.paciente', paciente.id)"
                         class="bg-white shadow-md rounded-2xl sm:mx-0 p-2 hover:bg-gray-200 hover:shadow-none transition duration-300">
                             <div class="w-full flex flex-row justify-start items-center space-x-4">
-                                <img src="../../../../../public/storage/default_no_gender.jpg" alt="pacientes"
+                                <img src="../../../../../public/icons/default_no_gender.jpg" alt="pacientes"
                                 class="h-12 w-12 rounded-xl inline-block object-cover flex-shrink-0">
                                 <p>{{ paciente.nome }}</p>
                             </div>

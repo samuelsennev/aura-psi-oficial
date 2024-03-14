@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('historico_pacientes', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            // (ação) 1: adicionado; 2: excluído; 3: encaminhado; 4: alta; 6: outro.
+            // (ação) 1: adicionado; 2: excluído; 3: outro.
             $table->integer('acao');
             $table->string('motivo')->nullable();
             $table->timestamps();

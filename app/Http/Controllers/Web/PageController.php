@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Api\PacienteController;
 use App\Http\Controllers\Controller;
+use App\Models\FinanceiroEntrada;
+use App\Models\FinanceiroSaida;
 use App\Models\Paciente;
 use App\Models\Psychologist;
 use Illuminate\Http\Request;
@@ -16,6 +18,14 @@ class PageController extends Controller
     public function home(){
         return Inertia::render('Home');
     }
+
+    // public function store(){
+    //     return Inertia::render('Ferramentas/Store');
+    // }
+
+    // public function minhasFerramentas(){
+    //     return Inertia::render('Ferramentas/MinhasFerramentas');
+    // }
 
     public function agenda(){
         return Inertia::render('Ferramentas/Agenda/Index');
@@ -42,7 +52,13 @@ class PageController extends Controller
     }
 
     public function financeiro(){
-        return Inertia::render('Ferramentas/Financeiro/Index');
+        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id());
+        $saidas = FinanceiroSaida::all()->where('user_id', '=', Auth::id());
+
+        return Inertia::render('Ferramentas/Financeiro/Index', [
+            'entradas' => $entradas,
+            'saidas' => $saidas,
+        ]);
     }
 
     public function psychologists(){

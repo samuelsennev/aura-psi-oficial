@@ -81,4 +81,20 @@ class User extends Authenticatable
     {
         return $this->hasMany(HistoricoPaciente::class, 'user_id', 'id');
     }
+
+    /**
+     * Get the entradas of this user
+     */
+    public function entradasFinanceiras(): HasMany
+    {
+        return $this->hasMany(FinanceiroEntrada::class, 'user_id', 'id');
+    }
+
+    /**
+     * Get the entradas of this user
+     */
+    public function saidasFinanceiras(): HasMany
+    {
+        return $this->hasMany(FinanceiroSaida::class, 'user_id', 'id');
+    }
 }

@@ -60,6 +60,12 @@ const logout = () => {
                                 <NavLink :href="route('web.financeiro')" :active="route().current('web.financeiro')">
                                     Financeiro
                                 </NavLink>
+                                <!-- <NavLink :href="route('web.store')" :active="route().current('web.store')">
+                                    Loja
+                                </NavLink>
+                                <NavLink :href="route('web.minhasFerramentas')" :active="route().current('web.minhasFerramentas')">
+                                    Minhas Ferramentas
+                                </NavLink> -->
                             </div>
                         </div>
 
@@ -212,6 +218,12 @@ const logout = () => {
                         <ResponsiveNavLink :href="route('web.financeiro')" :active="route().current('web.financeiro')">
                             Financeiro
                         </ResponsiveNavLink>
+                        <!-- <ResponsiveNavLink :href="route('web.store')" :active="route().current('web.store')">
+                            Loja
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('web.minhasFerramentas')" :active="route().current('web.minhasFerramentas')">
+                            Minhas Ferramentas
+                        </ResponsiveNavLink> -->
                     </div>
 
                     <!-- Responsive Settings Options -->

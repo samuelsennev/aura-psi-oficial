@@ -21,13 +21,19 @@ Route::get('/psi/{crp}', [PageController::class, 'psychologistPage'])->name('web
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('web.home');
-    Route::get('/agenda', [PageController::class, 'agenda'])->name('web.agenda');
 
-    Route::prefix('pacientes')->group(function() {
-        Route::get('/', [PageController::class, 'pacientes'])->name('web.pacientes');
-        Route::get('/{id}', [PageController::class, 'paciente'])->name('web.paciente');
+    Route::prefix('/ferramentas')->group(function () {
+        Route::get('/', [PageController::class, 'store'])->name('web.store');
+        Route::get('/minhas', [PageController::class, 'minhasFerramentas'])->name('web.minhasFerramentas');
+
+        Route::get('/agenda', [PageController::class, 'agenda'])->name('web.agenda');
+
+        Route::prefix('pacientes')->group(function() {
+            Route::get('/', [PageController::class, 'pacientes'])->name('web.pacientes');
+            Route::get('/{id}', [PageController::class, 'paciente'])->name('web.paciente');
+        });
+
+        Route::get('/financeiro', [PageController::class, 'financeiro'])->name('web.financeiro');
     });
-
-    Route::get('/financeiro', [PageController::class, 'financeiro'])->name('web.financeiro');
 });
 

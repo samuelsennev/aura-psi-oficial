@@ -68,7 +68,7 @@ function errorFormat(errors) {
 }
 
 function deleteAnotacao(id_anotacao){
-    axios.delete(route('api.destroy.anotacao', id_anotacao)).then(response => {
+    axios.delete(route('api.delete.anotacao', id_anotacao)).then(response => {
         if(response.data.status == 'success'){
             closeOpcoesAnotacao(id_anotacao)
             setTimeout(() => {

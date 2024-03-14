@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\FinanceiroController;
 use App\Http\Controllers\Api\PacienteController;
 use App\Http\Controllers\Api\PsychologistController;
 use App\Models\Psychologist;
@@ -26,9 +27,21 @@ Route::middleware(['auth'])->group(function () {
         Route::put('/{id_paciente}/atualizar', [PacienteController::class, 'updatePaciente'])->name('api.update.paciente');
         Route::post('/{id_paciente}/excluir', [PacienteController::class, 'deletePaciente'])->name('api.delete.paciente');
 
-        // Rotas - Anotação
+        // Anotação
         Route::post('/{id_paciente}/adicionar/anotacao', [PacienteController::class, 'storeAnotacao'])->name('api.add.anotacao');
         Route::put('/atualizar/anotacao/{id_anotacao}', [PacienteController::class, 'updateAnotacao'])->name('api.update.anotacao');
-        Route::delete('/excluir/anotacao/{id_anotacao}', [PacienteController::class, 'destroyAnotacao'])->name('api.destroy.anotacao');
+        Route::delete('/excluir/anotacao/{id_anotacao}', [PacienteController::class, 'destroyAnotacao'])->name('api.delete.anotacao');
+    });
+
+    Route::prefix('/financeiro')->group(function () {
+        // Entradas
+        Route::post('/entrada/adicionar', [FinanceiroController::class, 'storeEntrada'])->name('api.add.entrada');
+        Route::put('/entrada/{id_entrada}/atualizar', [FinanceiroController::class, 'updateEntrada'])->name('api.update.entrada');
+        Route::delete('/entrada/{id_entrada}/excluir', [FinanceiroController::class, 'deleteEntrada'])->name('api.delete.entrada');
+
+        // Saídas
+        Route::post('/saida/adicionar', [FinanceiroController::class, 'storeSaida'])->name('api.add.saida');
+        Route::put('/saida/{id_saida}/atualizar', [FinanceiroController::class, 'updateSaida'])->name('api.update.saida');
+        Route::delete('/saida/{id_saida}/excluir', [FinanceiroController::class, 'deleteSaida'])->name('api.delete.saida');
     });
 });
