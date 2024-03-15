@@ -19,7 +19,7 @@ class PageController extends Controller
         return Inertia::render('Home');
     }
 
-    // public function store(){
+    // public function lojaDeFerramentas(){
     //     return Inertia::render('Ferramentas/Store');
     // }
 
@@ -52,25 +52,27 @@ class PageController extends Controller
     }
 
     public function financeiro(){
+        $current_month = date('m', time());
+
         $total_entrada = 0;
-        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id());
+        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id())->where('month', '=', $current_month);
+
         foreach($entradas as $entrada){
             $total_entrada += $entrada->valor;
         }
 
         $total_saida = 0;
-        $saidas = FinanceiroSaida::all()->where('user_id', '=', Auth::id());
+        $saidas = FinanceiroSaida::all()->where('user_id', '=', Auth::id())->where('month', '=', $current_month);
         foreach($saidas as $saida){
             $total_saida += $saida->valor;
         }
-
-
 
         return Inertia::render('Ferramentas/Financeiro/Index', [
             'entradas' => $entradas,
             'saidas' => $saidas,
             'total_entrada' => $total_entrada,
-            'total_saida' => $total_saida
+            'total_saida' => $total_saida,
+            'mes_definido' => $current_month, // Visualização inicial para o card VisaoGeral será a do mês atual
         ]);
     }
 

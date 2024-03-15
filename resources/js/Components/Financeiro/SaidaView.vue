@@ -1,5 +1,7 @@
 <script setup>
+import { ref } from 'vue';
 import { useForm } from '@inertiajs/vue3';
+import axios from 'axios';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue'
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
@@ -8,7 +10,7 @@ import CardSaida from '@/Components/Financeiro/CardSaida.vue'
 
 const saidaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ saidas: Object })
-let loaded_saidas = props.saidas
+const loaded_saidas = ref(Object.values(props.saidas))
 
 const formAddSaida = useForm({
     titulo: '',
@@ -64,15 +66,21 @@ const submitFormSaida = () => {
         status: formAddSaida.status
     }).then(response => {
         if(response.data.status == 'success'){
-            loaded_saidas.push(response.data.nova_saida);
-            closeAddForm('saida');
+            loaded_saidas.value.push(response.data.nova_saida);
             formAddSaida.reset();
+            closeAddForm('saida');
 
-            saidaViewEmit('stored', {origin: 'saida', value: response.data.nova_saida.valor})
+            saidaViewEmit('stored', {
+                origin: 'saida',
+                value: response.data.nova_saida.valor,
+                date: response.data.nova_saida.date
+            })
         } else {
             formAddSaida.errors = response.data.errors;
         }
-    })
+    }).finally(() => {
+        formAddSaida.processing = false;
+    });
 };
 
 // Form's Error Formatter
@@ -85,15 +93,16 @@ function errorFormat(errors) {
     return error
 }
 
-function handleDelete(val){
-    const index = loaded_saidas.findIndex(saida => saida.id == val.id)
-    saidaViewEmit('deleted', {origin: 'saida', value: loaded_saidas[index].valor})
-
-    loaded_saidas.splice(index, 1)
+function handleUpdate(val){
+    saidaViewEmit('updated', {origin: 'saida', value: val[0], date: val[1]})
 }
 
-function handleUpdate(val){
-    saidaViewEmit('updated', {origin: 'saida', value: val})
+function handleDelete(val){
+    const saida_excluida = loaded_saidas.value.find(entrada => entrada.id == val.id)
+    saidaViewEmit('deleted', {origin: 'entrada', value: saida_excluida.valor, date: saida_excluida.date})
+
+    const index = loaded_saidas.value.indexOf(saida_excluida);
+    loaded_saidas.value.splice(index, 1);
 }
 </script>
 

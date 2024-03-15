@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\Auth;
 class FinanceiroController extends Controller
 {
     public function getDadosVisaoGeral($start, $end){
-        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id());
+        // dd(date('d', time()));
+        // $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id());
     }
 
     public function storeEntrada(Request $request){

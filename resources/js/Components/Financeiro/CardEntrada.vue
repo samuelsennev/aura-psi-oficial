@@ -57,7 +57,7 @@ const updateEntrada = () => {
             const valorAntigo = loaded_entrada.valor
             const valorNovo = response.data.entrada_atualizada.valor
 
-            entradaEmit('updated', valorNovo - valorAntigo)
+            entradaEmit('updated', [valorNovo - valorAntigo, response.data.entrada_atualizada.date])
 
             formEditEntrada.errors = []
             loaded_entrada.titulo = response.data.entrada_atualizada.titulo

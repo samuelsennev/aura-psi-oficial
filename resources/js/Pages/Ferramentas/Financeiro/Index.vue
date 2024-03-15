@@ -1,14 +1,25 @@
 <script setup>
-import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeUnmount, ref, computed } from 'vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import EntradaView from '@/Components/Financeiro/EntradaView.vue'
 import SaidaView from '@/Components/Financeiro/SaidaView.vue'
 import VisaoGeralView from '@/Components/Financeiro/VisaoGeralView.vue'
 
-const props = defineProps({ entradas: Object, saidas: Object, total_entrada: Number, total_saida: Number });
-
+const props = defineProps({ entradas: Object, saidas: Object, total_entrada: Number, total_saida: Number, mes_definido: String });
 var total_entradas = ref(props.total_entrada)
 var total_saidas = ref(props.total_saida)
+var mes_definido = ref(props.mes_definido)
+
+const meses = 'Janeiro_Fevereiro_Março_Abril_Maio_Junho_Julho_Agosto_Setembro_Outubro_Novembro_Dezembro'.split('_')
+const mesComputado = computed(() => {
+    let index = mes_definido.value % 12
+
+    if (index < 0){
+        index += 12
+    }
+
+    return meses[index - 1]
+})
 
 function showCard(card_name){
     const cards = document.getElementById('cards').children
@@ -52,11 +63,15 @@ function showCard(card_name){
 function handleEmit(ev){
     switch (ev.origin) {
         case 'entrada':
-            total_entradas.value += ev.value
+            if(ev.date.split('/')[1] == mes_definido.value){
+                total_entradas.value += ev.value
+            }
             break;
 
         case 'saida':
-            total_saidas.value += ev.value
+            if(ev.date.split('/')[1] == mes_definido.value){
+                total_saidas.value += ev.value
+            }
             break;
     }
 }
@@ -64,11 +79,15 @@ function handleEmit(ev){
 function handleDelete(ev){
     switch (ev.origin) {
         case 'entrada':
-            total_entradas.value -= ev.value
+            if(ev.date.split('/')[1] == mes_definido.value){
+                total_entradas.value -= ev.value
+            }
             break;
 
         case 'saida':
-            total_saidas.value -= ev.value
+            if(ev.date.split('/')[1] == mes_definido.value){
+                total_saidas.value -= ev.value
+            }
             break;
     }
 }
@@ -88,6 +107,9 @@ onBeforeUnmount(() => {
 
         <div class="sm:py-8 py-4 mx-3">
             <div class="max-w-2xl mx-auto sm:px-6 lg:px-8 space-y-4">
+
+                <p class="w-full text-center font-bold text-3xl">{{ mesComputado }}</p>
+
                 <div class="w-full grid grid-cols-3 justify-between gap-x-2 pt-2" id="info_buttons">
                     <button id="button_informacoes" @click="showCard('entradas')"
                         class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
