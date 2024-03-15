@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Auth;
 
 class FinanceiroController extends Controller
 {
+    public function getDadosVisaoGeral($start, $end){
+        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id());
+    }
+
     public function storeEntrada(Request $request){
         $errors = Validator::make($request->all(), [
             'titulo' => ['required', 'string', 'max:25'],
@@ -28,11 +32,15 @@ class FinanceiroController extends Controller
         $exploded_valor = explode(',', $request->input('valor'));
         $valor_formatted = intval($exploded_valor[0]) + (intval($exploded_valor[1]) * 0.01);
 
+        $exploded_date = explode('/', $request->input('date'));
+
         $entrada = new FinanceiroEntrada();
         $entrada->user_id = Auth::id();
         $entrada->titulo = $request->input('titulo');
         $entrada->valor = $valor_formatted;
-        $entrada->date = $request->input('date');
+        $entrada->day = $exploded_date[0];
+        $entrada->month = $exploded_date[1];
+        $entrada->year = $exploded_date[2];
         $entrada->status = $request->input('status');
         $entrada->save();
 
@@ -60,10 +68,14 @@ class FinanceiroController extends Controller
         $exploded_valor = explode(',', $request->input('valor'));
         $valor_formatted = intval($exploded_valor[0]) + (intval($exploded_valor[1]) * 0.01);
 
+        $exploded_date = explode('/', $request->input('date'));
+
         $saida = new FinanceiroSaida();
         $saida->user_id = Auth::id();
         $saida->titulo = $request->input('titulo');
-        $saida->date = $request->input('date');
+        $saida->day = $exploded_date[0];
+        $saida->month = $exploded_date[1];
+        $saida->year = $exploded_date[2];
         $saida->valor = $valor_formatted;
         $saida->status = $request->input('status');
         $saida->save();
@@ -101,8 +113,12 @@ class FinanceiroController extends Controller
         $exploded_valor = explode(',', $request->input('valor'));
         $valor_formatted = intval($exploded_valor[0]) + (intval($exploded_valor[1]) * 0.01);
 
+        $exploded_date = explode('/', $request->input('date'));
+
         $entrada->titulo = $request->input('titulo');
-        $entrada->date = $request->input('date');
+        $entrada->day = $exploded_date[0];
+        $entrada->month = $exploded_date[1];
+        $entrada->year = $exploded_date[2];
         $entrada->valor = $valor_formatted;
         $entrada->status = $request->input('status');
         $entrada->update();
@@ -140,8 +156,12 @@ class FinanceiroController extends Controller
         $exploded_valor = explode(',', $request->input('valor'));
         $valor_formatted = intval($exploded_valor[0]) + (intval($exploded_valor[1]) * 0.01);
 
+        $exploded_date = explode('/', $request->input('date'));
+
         $saida->titulo = $request->input('titulo');
-        $saida->date = $request->input('date');
+        $saida->day = $exploded_date[0];
+        $saida->month = $exploded_date[1];
+        $saida->year = $exploded_date[2];
         $saida->valor = $valor_formatted;
         $saida->status = $request->input('status');
         $saida->update();

@@ -7,7 +7,7 @@ import InputError from '@/Components/InputError.vue';
 import CardEntrada from '@/Components/Financeiro/CardEntrada.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 
-const entradaViewEmit = defineEmits(['updated'])
+const entradaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ entradas: Object })
 var loaded_entradas = props.entradas
 
@@ -68,6 +68,8 @@ const submitFormEntrada = () => {
             loaded_entradas.push(response.data.nova_entrada)
             formAddEntrada.reset()
             closeAddForm('entrada')
+
+            entradaViewEmit('stored', {origin: 'entrada', value: response.data.nova_entrada.valor})
         } else {
             formAddEntrada.errors = response.data.errors
         }
@@ -83,13 +85,15 @@ function errorFormat(errors) {
     return error
 }
 
-function handleDelete(val){
-    const index = loaded_entradas.findIndex(entrada => entrada.id == val.id)
-    loaded_entradas.splice(index, 1)
-}
-
 function handleUpdate(val){
     entradaViewEmit('updated', {origin: 'entrada', value: val})
+}
+
+function handleDelete(val){
+    const index = loaded_entradas.findIndex(entrada => entrada.id == val.id)
+    entradaViewEmit('deleted', {origin: 'entrada', value: loaded_entradas[index].valor})
+
+    loaded_entradas.splice(index, 1)
 }
 </script>
 

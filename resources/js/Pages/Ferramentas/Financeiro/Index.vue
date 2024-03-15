@@ -5,30 +5,10 @@ import EntradaView from '@/Components/Financeiro/EntradaView.vue'
 import SaidaView from '@/Components/Financeiro/SaidaView.vue'
 import VisaoGeralView from '@/Components/Financeiro/VisaoGeralView.vue'
 
-const props = defineProps({ entradas: Object, saidas: Object });
+const props = defineProps({ entradas: Object, saidas: Object, total_entrada: Number, total_saida: Number });
 
-var loaded_entradas = props.entradas
-var loaded_saidas = props.saidas
-
-var total_entrada = ref(0)
-var total_saida = ref(0)
-
-loaded_entradas.forEach(entrada => {
-    total_entrada.value += entrada.valor
-});
-
-loaded_saidas.forEach(saida => {
-    total_saida.value += saida.valor
-})
-
-// function calculateTotal(valores){
-//     var total = 0
-//     valores.forEach(valor => {
-//         total += valor
-//     })
-
-//     return total
-// }
+var total_entradas = ref(props.total_entrada)
+var total_saidas = ref(props.total_saida)
 
 function showCard(card_name){
     const cards = document.getElementById('cards').children
@@ -69,14 +49,26 @@ function showCard(card_name){
     }
 }
 
-function handleUpdate(ev){
+function handleEmit(ev){
     switch (ev.origin) {
         case 'entrada':
-            total_entrada.value += ev.value
+            total_entradas.value += ev.value
             break;
 
         case 'saida':
-            total_saida.value += ev.value
+            total_saidas.value += ev.value
+            break;
+    }
+}
+
+function handleDelete(ev){
+    switch (ev.origin) {
+        case 'entrada':
+            total_entradas.value -= ev.value
+            break;
+
+        case 'saida':
+            total_saidas.value -= ev.value
             break;
     }
 }
@@ -114,18 +106,27 @@ onBeforeUnmount(() => {
                 <div class="w-full flex flex-col" id="cards">
                     <!-- Card Entradas -->
                     <div class="space-y-4 transition duration-300" id="card_entradas">
-                        <EntradaView :entradas="entradas" @updated="handleUpdate"/>
+                        <EntradaView
+                            :entradas="entradas"
+                            @stored="handleEmit"
+                            @updated="handleEmit"
+                            @deleted="handleDelete"
+                        />
                     </div>
 
                     <!-- Card Saídas -->
                     <div class="space-y-4 hidden transition duration-300" id="card_saidas">
-                        <SaidaView :saidas="saidas" @updated="handleUpdate"/>
+                        <SaidaView
+                            :saidas="saidas"
+                            @stored="handleEmit"
+                            @updated="handleEmit"
+                            @deleted="handleDelete"
+                        />
                     </div>
 
                     <!-- Card Visão Geral -->
                     <div class="space-y-4 transition duration-300 hidden" id="card_visao_geral">
-                        <!-- <VisaoGeralView :entradas="total_entrada" :saidas="total_saida"/> -->
-                        <VisaoGeralView />
+                        <VisaoGeralView :total_entradas="total_entradas" :total_saidas="total_saidas"/>
                     </div>
                 </div>
             </div>

@@ -6,7 +6,7 @@ import TextInput from '@/Components/TextInput.vue';
 import InputError from '@/Components/InputError.vue';
 import CardSaida from '@/Components/Financeiro/CardSaida.vue'
 
-const saidaViewEmit = defineEmits(['updated'])
+const saidaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ saidas: Object })
 let loaded_saidas = props.saidas
 
@@ -67,6 +67,8 @@ const submitFormSaida = () => {
             loaded_saidas.push(response.data.nova_saida);
             closeAddForm('saida');
             formAddSaida.reset();
+
+            saidaViewEmit('stored', {origin: 'saida', value: response.data.nova_saida.valor})
         } else {
             formAddSaida.errors = response.data.errors;
         }
@@ -85,6 +87,8 @@ function errorFormat(errors) {
 
 function handleDelete(val){
     const index = loaded_saidas.findIndex(saida => saida.id == val.id)
+    saidaViewEmit('deleted', {origin: 'saida', value: loaded_saidas[index].valor})
+
     loaded_saidas.splice(index, 1)
 }
 

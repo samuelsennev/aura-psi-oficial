@@ -43,5 +43,8 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/saida/adicionar', [FinanceiroController::class, 'storeSaida'])->name('api.add.saida');
         Route::put('/saida/{id_saida}/atualizar', [FinanceiroController::class, 'updateSaida'])->name('api.update.saida');
         Route::delete('/saida/{id_saida}/excluir', [FinanceiroController::class, 'deleteSaida'])->name('api.delete.saida');
+
+        // Visão Geral
+        Route::get('/visao-geral/{start}-{end}', [FinanceiroController::class, 'getDadosVisaoGeral'])->name('api.get.visaoGeral');
     });
 });

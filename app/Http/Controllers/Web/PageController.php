@@ -52,12 +52,25 @@ class PageController extends Controller
     }
 
     public function financeiro(){
+        $total_entrada = 0;
         $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id());
+        foreach($entradas as $entrada){
+            $total_entrada += $entrada->valor;
+        }
+
+        $total_saida = 0;
         $saidas = FinanceiroSaida::all()->where('user_id', '=', Auth::id());
+        foreach($saidas as $saida){
+            $total_saida += $saida->valor;
+        }
+
+
 
         return Inertia::render('Ferramentas/Financeiro/Index', [
             'entradas' => $entradas,
             'saidas' => $saidas,
+            'total_entrada' => $total_entrada,
+            'total_saida' => $total_saida
         ]);
     }
 

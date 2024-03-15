@@ -16,7 +16,9 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->string('titulo');
             $table->float('valor');
-            $table->string('date');
+            $table->string('day');
+            $table->string('month');
+            $table->string('year');
             $table->integer('status');
             $table->timestamps();
 

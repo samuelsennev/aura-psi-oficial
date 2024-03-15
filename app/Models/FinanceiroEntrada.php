@@ -18,9 +18,20 @@ class FinanceiroEntrada extends Model
     protected $fillable = [
         'user_id',
         'titulo',
-        'date',
+        'day',
+        'month',
+        'year',
         'valor',
         'status',
+    ];
+
+    /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array<int, string>
+     */
+    protected $appends = [
+        'date',
     ];
 
     /**
@@ -31,5 +42,21 @@ class FinanceiroEntrada extends Model
     public function psicologo(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    /**
+     * Get the date formatted
+     *
+     * @return string
+     */
+    public function fullDate() : string
+    {
+        $dataCompleta = $this->day . '/' . $this->month . '/' . $this->year;
+        return $dataCompleta;
+    }
+
+    public function getDateAttribute()
+    {
+        return $this->fullDate();
     }
 }
