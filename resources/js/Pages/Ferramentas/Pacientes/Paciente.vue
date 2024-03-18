@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeUnmount } from 'vue';
 import { Link, useForm, router } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
@@ -8,26 +8,27 @@ import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import Anotacao from '@/Components/Anotacao.vue';
+import SessaoView from '@/Components/Sessoes/SessaoView.vue'
 
 const pageProps = defineProps({paciente: Object});
 const paciente = pageProps.paciente
-const prontuarios = [
-    {titulo: 'Prontuário 1', data: '12/02/2024'},
-    {titulo: 'Prontuário 2', data: '19/03/2024'},
-    {titulo: 'Prontuário 3', data: '26/03/2024'},
-    {titulo: 'Prontuário 4', data: '03/03/2024'},
-    {titulo: 'Prontuário 5', data: '12/02/2024'},
-    {titulo: 'Prontuário 6', data: '19/03/2024'},
-    {titulo: 'Prontuário 7', data: '26/03/2024'},
-    {titulo: 'Prontuário 8', data: '03/03/2024'},
-    {titulo: 'Prontuário 1', data: '12/02/2024'},
-    {titulo: 'Prontuário 2', data: '19/03/2024'},
-    {titulo: 'Prontuário 3', data: '26/03/2024'},
-    {titulo: 'Prontuário 4', data: '03/03/2024'},
-    {titulo: 'Prontuário 5', data: '12/02/2024'},
-    {titulo: 'Prontuário 6', data: '19/03/2024'},
-    {titulo: 'Prontuário 7', data: '26/03/2024'},
-    {titulo: 'Prontuário 8', data: '03/03/2024'},
+const sessoes = [
+    {id: 1, titulo: 'Sessão 1', data: '12/02/2024'},
+    {id: 1, titulo: 'Sessão 2', data: '19/03/2024'},
+    {id: 1, titulo: 'Sessão 3', data: '26/03/2024'},
+    {id: 1, titulo: 'Sessão 4', data: '03/03/2024'},
+    {id: 1, titulo: 'Sessão 5', data: '12/02/2024'},
+    {id: 1, titulo: 'Sessão 6', data: '19/03/2024'},
+    {id: 1, titulo: 'Sessão 7', data: '26/03/2024'},
+    {id: 1, titulo: 'Sessão 8', data: '03/03/2024'},
+    {id: 1, titulo: 'Sessão 1', data: '12/02/2024'},
+    {id: 1, titulo: 'Sessão 2', data: '19/03/2024'},
+    {id: 1, titulo: 'Sessão 3', data: '26/03/2024'},
+    {id: 1, titulo: 'Sessão 4', data: '03/03/2024'},
+    {id: 1, titulo: 'Sessão 5', data: '12/02/2024'},
+    {id: 1, titulo: 'Sessão 6', data: '19/03/2024'},
+    {id: 1, titulo: 'Sessão 7', data: '26/03/2024'},
+    {id: 1, titulo: 'Sessão 8', data: '03/03/2024'},
 ]
 var anotacoes = paciente.anotacoes
 
@@ -276,9 +277,9 @@ onBeforeUnmount(() => {
                                 class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
                                 <p class="w-full text-sm sm:text-md">Detalhes</p>
                             </button>
-                            <button id="button_prontuarios" @click="showCard('prontuarios')"
+                            <button id="button_sessoes" @click="showCard('sessoes')"
                                 class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
-                                <p class="w-full text-sm sm:text-md">Prontuários</p>
+                                <p class="w-full text-sm sm:text-md">Sessões</p>
                             </button>
                             <button id="button_anotacoes" @click="showCard('anotacoes')"
                                 class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
@@ -482,22 +483,8 @@ onBeforeUnmount(() => {
                                 </div>
                             </div>
 
-                            <!-- Prontuários -->
-                            <div class="space-y-4 hidden transition duration-300" id="card_prontuarios">
-                                <div class="w-full space-y-4">
-                                    <div class="w-full flex justify-end">
-                                        <AuraRegularButton>
-                                            <p>Novo Prontuário</p>
-                                        </AuraRegularButton>
-                                    </div>
-                                    <div v-for="prontuario in prontuarios" :key="prontuario" class="w-full bg-gray-200 rounded-xl p-3">
-                                        <div class="w-full flex items-center justify-between">
-                                            <p class="text-sm">{{ prontuario.titulo }}</p>
-                                            <p class="text-gray-500 text-sm">{{ prontuario.data }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <!-- Sessões -->
+                            <SessaoView :sessoes="sessoes" />
 
                             <!-- Anotações -->
                             <div class="space-y-4 hidden transition duration-300" id="card_anotacoes">
