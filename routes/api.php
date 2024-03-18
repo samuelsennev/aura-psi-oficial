@@ -48,6 +48,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/visao-geral/{start}-{end}', [FinanceiroController::class, 'getDadosVisaoGeral'])->name('api.financeiro.get.visaoGeral');
 
         // Filtrar dados
-        Route::get('filtrar/{values}', [FinanceiroController::class, 'filtrarDados'])->name('api.financeiro.filtrarRegistros');
+        Route::get('filtrar/{data_inicial}/{data_final}', [FinanceiroController::class, 'filtrarDados'])->name('api.financeiro.filtrarRegistros');
     });
 });

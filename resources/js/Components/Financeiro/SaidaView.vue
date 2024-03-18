@@ -9,7 +9,7 @@ import InputError from '@/Components/InputError.vue';
 import CardSaida from '@/Components/Financeiro/CardSaida.vue'
 
 const saidaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
-const props = defineProps({ saidas: Object })
+const props = defineProps({ saidas: Object, filtered_saidas: Object, show_filtered: Boolean })
 var data_saidas = ref(props.saidas)
 
 const formAddSaida = useForm({
@@ -186,13 +186,26 @@ function handleDelete(val){
             </form>
         </div>
 
-        <div v-if="data_saidas.length > 0" class="grid grid-cols-1 gap-3">
-            <div v-for="saida in data_saidas" :key="saida">
-                <CardSaida :saida="saida" @deleted="handleDelete" @updated="handleUpdate"/>
+        <div v-if="show_filtered == true">
+            <div v-if="Object.values(filtered_saidas).length > 0" class="grid grid-cols-1 gap-3">
+                <div v-for="saida in filtered_saidas" :key="saida">
+                    <CardSaida :saida="saida" @deleted="handleDelete" @updated="handleUpdate"/>
+                </div>
+            </div>
+            <div v-else class="mx-3">
+                <p class="w-full mt-8 text-center">Nenhum registro foi encontrado entre as datas escolhidas...</p>
             </div>
         </div>
-        <div v-else class="mx-3">
-            <p class="w-full mt-8 text-center">Você ainda não possui saidas adicionadas :(</p>
+
+        <div v-else>
+            <div v-if="data_saidas.length > 0" class="grid grid-cols-1 gap-3">
+                <div v-for="saida in data_saidas" :key="saida">
+                    <CardSaida :saida="saida" @deleted="handleDelete" @updated="handleUpdate"/>
+                </div>
+            </div>
+            <div v-else class="mx-3">
+                <p class="w-full mt-8 text-center">Você ainda não possui saidas adicionadas :(</p>
+            </div>
         </div>
     </div>
 </template>

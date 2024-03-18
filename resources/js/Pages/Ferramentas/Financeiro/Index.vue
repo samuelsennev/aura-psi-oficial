@@ -10,6 +10,7 @@ import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 import dayjs from 'dayjs';
+import axios from 'axios';
 
 const props = defineProps({
     entradas: Object,
@@ -26,6 +27,10 @@ var total_entradas = ref(props.total_entrada)
 var total_saidas = ref(props.total_saida)
 var intervalo_definido = ref(props.intervalo_datas)
 var dias_do_intervalo = ref(props.intervalo_dias)
+
+let filtered_entradas = ref([])
+let filtered_saidas = ref([])
+var show_filtered = ref(false)
 
 const formFiltroData = useForm({
     data_inicial: intervalo_definido.value[0],
@@ -101,7 +106,42 @@ function estaContidoNoIntervalo(date){
     return false
 }
 
-const filtrarRegistros = () => {}
+const filtrarRegistros = () => {
+    formFiltroData.processing = true
+
+    const data_inicial = formFiltroData.data_inicial.split('/')
+    var mask_inicial = data_inicial[0] + '-' + data_inicial[1] + '-' + data_inicial[2]
+
+    const data_final = formFiltroData.data_final.split('/')
+    var mask_final = data_final[0] + '-' + data_final[1] + '-' + data_final[2]
+
+    axios.get(route('api.financeiro.filtrarRegistros', {
+        data_inicial: mask_inicial,
+        data_final: mask_final,
+    })).then(response => {
+        const entradas_pos_filtro = response.data.entradas_filtradas
+        const saidas_pos_filtro = response.data.saidas_filtradas
+
+        filtered_entradas.value = Object.values(entradas_pos_filtro)
+        filtered_saidas.value = Object.values(saidas_pos_filtro)
+        show_filtered.value = true
+
+        var total_entradas_pos_filtro = 0
+        for(var i = 0; i < filtered_entradas.value.length; i++){
+            total_entradas_pos_filtro += filtered_entradas.value[i].valor
+        }
+
+        var total_saidas_pos_filtro = 0
+        for(var i = 0; i < filtered_saidas.value.length; i++){
+            total_saidas_pos_filtro += filtered_saidas.value[i].valor
+        }
+
+        total_entradas = total_entradas_pos_filtro
+        total_saidas = total_saidas_pos_filtro
+    }).finally(() => {
+        formFiltroData.processing = false
+    })
+}
 
 // Form's Error Formatter
 function errorFormat(errors) {
@@ -243,6 +283,8 @@ onBeforeUnmount(() => {
                     <div class="space-y-4 transition duration-300" id="card_entradas">
                         <EntradaView
                             :entradas="loaded_entradas"
+                            :show_filtered="show_filtered"
+                            :filtered_entradas="filtered_entradas"
                             @stored="handleStore"
                             @updated="handleUpdate"
                             @deleted="handleDelete"
@@ -253,6 +295,8 @@ onBeforeUnmount(() => {
                     <div class="space-y-4 hidden transition duration-300" id="card_saidas">
                         <SaidaView
                             :saidas="loaded_saidas"
+                            :show_filtered="show_filtered"
+                            :filtered_saidas="filtered_saidas"
                             @stored="handleStore"
                             @updated="handleUpdate"
                             @deleted="handleDelete"

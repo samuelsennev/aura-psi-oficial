@@ -200,7 +200,40 @@ class FinanceiroController extends Controller
         $saida->delete();
     }
 
-    public function filtrarDados($values){
-        dd($values);
+    public function filtrarDados($data_inicial, $data_final){
+        $exploded_inicial = explode('-', $data_inicial);
+        $exploded_final = explode('-', $data_final);
+
+        $days = [];
+        for($i = intval($exploded_inicial[0]); $i <= intval($exploded_final[0]); $i++){
+            array_push($days, $i);
+        }
+
+        $months = [];
+        for($i = intval($exploded_inicial[1]); $i <= intval($exploded_final[1]); $i++){
+            array_push($months, $i);
+        }
+
+        $years = [];
+        for($i = intval($exploded_inicial[2]); $i <= intval($exploded_final[2]); $i++){
+            array_push($years, $i);
+        }
+
+        // Pegar todas as entradas registradas entre $data_inicial e $data_final
+        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id())
+                                            ->whereIn('day', $days)
+                                            ->whereIn('month', $months)
+                                            ->whereIn('year', $years);
+
+        $saidas = FinanceiroSaida::all()->where('user_id', '=', Auth::id())
+                                        ->whereIn('day', $days)
+                                        ->whereIn('month', $months)
+                                        ->whereIn('year', $years);
+
+        return response()->json([
+            'entradas_filtradas' => $entradas,
+            'saidas_filtradas' => $saidas
+        ], 200);
+
     }
 }

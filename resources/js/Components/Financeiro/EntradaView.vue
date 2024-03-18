@@ -9,7 +9,7 @@ import InputError from '@/Components/InputError.vue';
 import CardEntrada from '@/Components/Financeiro/CardEntrada.vue';
 
 const entradaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
-const props = defineProps({ entradas: Object })
+const props = defineProps({ entradas: Object, filtered_entradas: Object, show_filtered: Boolean })
 var data_entradas = ref(props.entradas)
 
 const formAddEntrada = useForm({
@@ -181,13 +181,26 @@ function handleDelete(val){
             </form>
         </div>
 
-        <div v-if="data_entradas.length > 0" class="grid grid-cols-1 gap-3">
-            <div v-for="entrada in data_entradas" :key="entrada">
-                <CardEntrada :entrada="entrada" @deleted="handleDelete" @updated="handleUpdate"/>
+        <div v-if="show_filtered == true">
+            <div v-if="Object.values(filtered_entradas).length > 0" class="grid grid-cols-1 gap-3">
+                <div v-for="entrada in filtered_entradas" :key="entrada">
+                    <CardEntrada :entrada="entrada" @deleted="handleDelete" @updated="handleUpdate"/>
+                </div>
+            </div>
+            <div v-else class="mx-3">
+                <p class="w-full mt-8 text-center">Nenhum registro foi encontrado entre as datas escolhidas...</p>
             </div>
         </div>
-        <div v-else class="mx-3">
-            <p class="w-full mt-8 text-center">Você ainda não possui entradas adicionados :(</p>
+
+        <div v-else>
+            <div v-if="data_entradas.length > 0" class="grid grid-cols-1 gap-3">
+                <div v-for="entrada in data_entradas" :key="entrada">
+                    <CardEntrada :entrada="entrada" @deleted="handleDelete" @updated="handleUpdate"/>
+                </div>
+            </div>
+            <div v-else class="mx-3">
+                <p class="w-full mt-8 text-center">Você ainda não possui entradas adicionadas :(</p>
+            </div>
         </div>
     </div>
 </template>
