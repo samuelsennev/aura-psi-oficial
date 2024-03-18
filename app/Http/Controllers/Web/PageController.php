@@ -52,27 +52,49 @@ class PageController extends Controller
     }
 
     public function financeiro(){
-        $current_month = date('m', time());
+        $now = time();
+        $current_day = date('d', $now);
+        $current_month = date('m', $now);
+        $current_year = '20' . date('y', $now);
+
+        $days = [];
+
+        for($i = 1; $i <= intval($current_day); $i++){
+            array_push($days, $i);
+        }
 
         $total_entrada = 0;
-        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id())->where('month', '=', $current_month);
+        $entradas = FinanceiroEntrada::all()->where('user_id', '=', Auth::id())
+                                            ->whereIn('day', $days)
+                                            ->where('month', '=', $current_month)
+                                            ->where('year', '=', $current_year);
 
         foreach($entradas as $entrada){
             $total_entrada += $entrada->valor;
         }
 
         $total_saida = 0;
-        $saidas = FinanceiroSaida::all()->where('user_id', '=', Auth::id())->where('month', '=', $current_month);
+        $saidas = FinanceiroSaida::all()->where('user_id', '=', Auth::id())
+                                        ->whereIn('day', $days)
+                                        ->where('month', '=', $current_month)
+                                        ->where('year', '=', $current_year);
+
         foreach($saidas as $saida){
             $total_saida += $saida->valor;
         }
+
+        $data_inicial =  '01/' . $current_month . '/' . $current_year;
+        $data_final = $current_day . '/' . $current_month . '/' . $current_year;
+
+        $intervalo_definido = [$data_inicial, $data_final];
 
         return Inertia::render('Ferramentas/Financeiro/Index', [
             'entradas' => $entradas,
             'saidas' => $saidas,
             'total_entrada' => $total_entrada,
             'total_saida' => $total_saida,
-            'mes_definido' => $current_month, // Visualização inicial para o card VisaoGeral será a do mês atual
+            'intervalo_datas' => $intervalo_definido, // Intervalo inicial de visualização para o financeiro
+            'intervalo_dias' => $days,
         ]);
     }
 

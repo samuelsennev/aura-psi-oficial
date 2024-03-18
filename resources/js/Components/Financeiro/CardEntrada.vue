@@ -47,7 +47,7 @@ function closeEditEntrada(){
 }
 
 const updateEntrada = () => {
-    axios.put(route('api.update.entrada', props.entrada.id), {
+    axios.put(route('api.financeiro.update.entrada', props.entrada.id), {
         titulo: formEditEntrada.titulo,
         date: formEditEntrada.date,
         valor: formEditEntrada.valor,
@@ -57,7 +57,11 @@ const updateEntrada = () => {
             const valorAntigo = loaded_entrada.valor
             const valorNovo = response.data.entrada_atualizada.valor
 
-            entradaEmit('updated', [valorNovo - valorAntigo, response.data.entrada_atualizada.date])
+            entradaEmit('updated', {
+                origin: 'entrada',
+                diff_value: valorNovo - valorAntigo,
+                data: response.data.entrada_atualizada
+            })
 
             formEditEntrada.errors = []
             loaded_entrada.titulo = response.data.entrada_atualizada.titulo
@@ -83,7 +87,7 @@ const hideDeletedEntrada = () => {
 }
 
 function deleteEntrada(){
-    axios.delete(route('api.delete.entrada', props.entrada.id)).then(() => {
+    axios.delete(route('api.financeiro.delete.entrada', props.entrada.id)).then(() => {
         closeEditEntrada()
 
         setTimeout(() => {

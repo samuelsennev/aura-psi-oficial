@@ -18,7 +18,7 @@ function valorFormatted(valor){
 }
 
 function getDados(){
-    axios.get(route('api.get.visaoGeral', {start: 1, end: dayjs().date()})).then(response => {
+    axios.get(route('api.financeiro.get.visaoGeral', {start: 1, end: dayjs().date()})).then(response => {
         console.log(response.data)
     })
 }

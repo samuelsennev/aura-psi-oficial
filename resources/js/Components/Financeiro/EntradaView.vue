@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { onUpdated, ref } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import axios from 'axios'
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
@@ -10,7 +10,7 @@ import CardEntrada from '@/Components/Financeiro/CardEntrada.vue';
 
 const entradaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ entradas: Object })
-const loaded_entradas = ref(Object.values(props.entradas))
+var data_entradas = ref(props.entradas)
 
 const formAddEntrada = useForm({
     titulo: '',
@@ -59,22 +59,16 @@ function closeAddForm(form_sufix){
 const submitFormEntrada = () => {
     formAddEntrada.processing = true
 
-    axios.post(route('api.add.entrada'), {
+    axios.post(route('api.financeiro.add.entrada'), {
         titulo: formAddEntrada.titulo,
         valor: formAddEntrada.valor,
         date: formAddEntrada.date,
         status: formAddEntrada.status
     }).then(response => {
         if(response.data.status == 'success'){
-            loaded_entradas.value.push(response.data.nova_entrada);
             formAddEntrada.reset()
             closeAddForm('entrada')
-
-            entradaViewEmit('stored', {
-                origin: 'entrada',
-                value: response.data.nova_entrada.valor,
-                date: response.data.nova_entrada.date
-            })
+            entradaViewEmit('stored', {origin: 'entrada', data: response.data.nova_entrada})
         } else {
             formAddEntrada.errors = response.data.errors
         }
@@ -92,16 +86,13 @@ function errorFormat(errors) {
     return error
 }
 
-function handleUpdate(val){
-    entradaViewEmit('updated', {origin: 'entrada', value: val[0], date: val[1]})
+function handleUpdate(ev){
+    entradaViewEmit('updated', {origin: 'entrada', data: ev.data, diff_value: ev.diff_value})
 }
 
 function handleDelete(val){
-    const entrada_excluida = loaded_entradas.value.find(entrada => entrada.id == val.id)
-    entradaViewEmit('deleted', {origin: 'entrada', value: entrada_excluida.valor, date: entrada_excluida.date})
-
-    const index = loaded_entradas.value.indexOf(entrada_excluida);
-    loaded_entradas.value.splice(index, 1);
+    const entrada_excluida = data_entradas.value.find(entrada => entrada.id == val.id)
+    entradaViewEmit('deleted', {origin: 'entrada', data: entrada_excluida})
 }
 </script>
 
@@ -190,8 +181,8 @@ function handleDelete(val){
             </form>
         </div>
 
-        <div v-if="loaded_entradas.length > 0" class="grid grid-cols-1 gap-3">
-            <div v-for="entrada in loaded_entradas" :key="entrada">
+        <div v-if="data_entradas.length > 0" class="grid grid-cols-1 gap-3">
+            <div v-for="entrada in data_entradas" :key="entrada">
                 <CardEntrada :entrada="entrada" @deleted="handleDelete" @updated="handleUpdate"/>
             </div>
         </div>

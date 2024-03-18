@@ -35,16 +35,19 @@ Route::middleware(['auth'])->group(function () {
 
     Route::prefix('/financeiro')->group(function () {
         // Entradas
-        Route::post('/entrada/adicionar', [FinanceiroController::class, 'storeEntrada'])->name('api.add.entrada');
-        Route::put('/entrada/{id_entrada}/atualizar', [FinanceiroController::class, 'updateEntrada'])->name('api.update.entrada');
-        Route::delete('/entrada/{id_entrada}/excluir', [FinanceiroController::class, 'deleteEntrada'])->name('api.delete.entrada');
+        Route::post('/entrada/adicionar', [FinanceiroController::class, 'storeEntrada'])->name('api.financeiro.add.entrada');
+        Route::put('/entrada/{id_entrada}/atualizar', [FinanceiroController::class, 'updateEntrada'])->name('api.financeiro.update.entrada');
+        Route::delete('/entrada/{id_entrada}/excluir', [FinanceiroController::class, 'deleteEntrada'])->name('api.financeiro.delete.entrada');
 
         // Saídas
-        Route::post('/saida/adicionar', [FinanceiroController::class, 'storeSaida'])->name('api.add.saida');
-        Route::put('/saida/{id_saida}/atualizar', [FinanceiroController::class, 'updateSaida'])->name('api.update.saida');
-        Route::delete('/saida/{id_saida}/excluir', [FinanceiroController::class, 'deleteSaida'])->name('api.delete.saida');
+        Route::post('/saida/adicionar', [FinanceiroController::class, 'storeSaida'])->name('api.financeiro.add.saida');
+        Route::put('/saida/{id_saida}/atualizar', [FinanceiroController::class, 'updateSaida'])->name('api.financeiro.update.saida');
+        Route::delete('/saida/{id_saida}/excluir', [FinanceiroController::class, 'deleteSaida'])->name('api.financeiro.delete.saida');
 
         // Visão Geral
-        Route::get('/visao-geral/{start}-{end}', [FinanceiroController::class, 'getDadosVisaoGeral'])->name('api.get.visaoGeral');
+        Route::get('/visao-geral/{start}-{end}', [FinanceiroController::class, 'getDadosVisaoGeral'])->name('api.financeiro.get.visaoGeral');
+
+        // Filtrar dados
+        Route::get('filtrar/{values}', [FinanceiroController::class, 'filtrarDados'])->name('api.financeiro.filtrarRegistros');
     });
 });

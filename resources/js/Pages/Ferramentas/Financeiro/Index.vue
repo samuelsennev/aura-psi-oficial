@@ -1,24 +1,51 @@
 <script setup>
-import { onBeforeUnmount, ref, computed } from 'vue';
+import { onBeforeUnmount, ref, computed, onUpdated } from 'vue';
+import { useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
-import EntradaView from '@/Components/Financeiro/EntradaView.vue'
-import SaidaView from '@/Components/Financeiro/SaidaView.vue'
-import VisaoGeralView from '@/Components/Financeiro/VisaoGeralView.vue'
+import EntradaView from '@/Components/Financeiro/EntradaView.vue';
+import SaidaView from '@/Components/Financeiro/SaidaView.vue';
+import VisaoGeralView from '@/Components/Financeiro/VisaoGeralView.vue';
+import InputError from '@/Components/InputError.vue';
+import InputLabel from '@/Components/InputLabel.vue';
+import TextInput from '@/Components/TextInput.vue';
+import AuraRegularButton from '@/Components/AuraRegularButton.vue';
+import dayjs from 'dayjs';
 
-const props = defineProps({ entradas: Object, saidas: Object, total_entrada: Number, total_saida: Number, mes_definido: String });
+const props = defineProps({
+    entradas: Object,
+    saidas: Object,
+    total_entrada: Number,
+    total_saida: Number,
+    intervalo_datas: Array,
+    intervalo_dias: Array
+});
+
+let loaded_entradas = ref(Object.values(props.entradas))
+let loaded_saidas = ref(Object.values(props.saidas))
 var total_entradas = ref(props.total_entrada)
 var total_saidas = ref(props.total_saida)
-var mes_definido = ref(props.mes_definido)
+var intervalo_definido = ref(props.intervalo_datas)
+var dias_do_intervalo = ref(props.intervalo_dias)
 
-const meses = 'Janeiro_Fevereiro_Março_Abril_Maio_Junho_Julho_Agosto_Setembro_Outubro_Novembro_Dezembro'.split('_')
+const formFiltroData = useForm({
+    data_inicial: intervalo_definido.value[0],
+    data_final: intervalo_definido.value[1],
+    processing: false
+})
+
 const mesComputado = computed(() => {
-    let index = mes_definido.value % 12
+    var month = dayjs().month() + 1
 
-    if (index < 0){
-        index += 12
+    if(month < 10){
+        month = '0' + month.toString()
+        return month
     }
 
-    return meses[index - 1]
+    return month
+})
+
+const anoComputado = computed(() => {
+    return dayjs().year().toString().split('20')[1]
 })
 
 function showCard(card_name){
@@ -60,35 +87,86 @@ function showCard(card_name){
     }
 }
 
-function handleEmit(ev){
-    switch (ev.origin) {
-        case 'entrada':
-            if(ev.date.split('/')[1] == mes_definido.value){
-                total_entradas.value += ev.value
-            }
-            break;
+function estaContidoNoIntervalo(date){
+    const splitted_date = date.split('/')
+    const ev_day = Number(splitted_date[0])
+    const ev_month = splitted_date[1]
+    const ev_year = splitted_date[2].split('20')[1]
 
-        case 'saida':
-            if(ev.date.split('/')[1] == mes_definido.value){
-                total_saidas.value += ev.value
-            }
-            break;
+    // Mês e ano batem? Se sim, o dia está entre 1 e hoje?
+    if(dias_do_intervalo.value.indexOf(ev_day) > -1 & ev_month == mesComputado.value & ev_year == anoComputado.value){
+        return true
+    }
+
+    return false
+}
+
+const filtrarRegistros = () => {}
+
+// Form's Error Formatter
+function errorFormat(errors) {
+    let error = ""
+    for (const message in errors) {
+        error += errors[message];
+    }
+
+    return error
+}
+
+function handleStore(ev){
+    const ev_data = ev.data
+
+    if (estaContidoNoIntervalo(ev_data.date)){
+        switch (ev.origin) {
+            case 'entrada':
+                loaded_entradas.value.push(ev_data)
+                total_entradas.value += ev_data.valor
+                break;
+
+            case 'saida':
+                loaded_saidas.value.push(ev_data)
+                total_saidas.value += ev_data.valor
+                break;
+        }
+    }
+}
+
+function handleUpdate(ev){
+    const ev_data = ev.data
+    console.log(ev_data)
+
+    if (estaContidoNoIntervalo(ev_data.date)){
+        switch (ev.origin) {
+            case 'entrada':
+                // loaded_entradas.value.push(ev_data)
+                total_entradas.value += ev.diff_value
+                break;
+
+            case 'saida':
+                // loaded_saidas.push(ev_data)
+                total_saidas.value += ev.diff_value
+                break;
+        }
     }
 }
 
 function handleDelete(ev){
-    switch (ev.origin) {
-        case 'entrada':
-            if(ev.date.split('/')[1] == mes_definido.value){
-                total_entradas.value -= ev.value
-            }
-            break;
+    const ev_data = ev.data
 
-        case 'saida':
-            if(ev.date.split('/')[1] == mes_definido.value){
-                total_saidas.value -= ev.value
-            }
-            break;
+    if (estaContidoNoIntervalo(ev_data.date)){
+        switch (ev.origin) {
+            case 'entrada':
+                const index_entrada = loaded_entradas.value.indexOf(ev_data)
+                loaded_entradas.value.splice(index_entrada, 1)
+                total_entradas.value -= ev_data.valor
+                break;
+
+            case 'saida':
+                const index_saida = loaded_saidas.value.indexOf(ev_data)
+                loaded_saidas.value.splice(index_saida, 1)
+                total_saidas.value -= ev_data.valor
+                break;
+        }
     }
 }
 
@@ -107,10 +185,45 @@ onBeforeUnmount(() => {
 
         <div class="sm:py-8 py-4 mx-3">
             <div class="max-w-2xl mx-auto sm:px-6 lg:px-8 space-y-4">
+                <!-- Filtro form -->
+                <form @submit.prevent="filtrarRegistros" class="w-full rounded-2xl shadow-md bg-white p-3">
+                    <div class="w-full grid grid-cols-2 gap-2">
+                        <!-- Data inicial -->
+                        <div>
+                            <InputLabel for="data_inicio" value="Início:" />
+                            <TextInput
+                                id="data_inicio"
+                                v-model="formFiltroData.data_inicial"
+                                type="text"
+                                class="mt-1 block w-full"
+                                v-mask-date.br
+                                required
+                            />
+                            <InputError class="mt-2" :message="errorFormat(formFiltroData.errors.data_inicial)" />
+                        </div>
 
-                <p class="w-full text-center font-bold text-3xl">{{ mesComputado }}</p>
+                        <!-- Data final -->
+                        <div>
+                            <InputLabel for="data_final" value="Fim:" />
+                            <TextInput
+                                id="data_final"
+                                v-model="formFiltroData.data_final"
+                                type="text"
+                                class="mt-1 block w-full"
+                                v-mask-date.br
+                                required
+                            />
+                            <InputError class="mt-2" :message="errorFormat(formFiltroData.errors.data_final)" />
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end mt-4">
+                        <AuraRegularButton :type="'submit'" class="ms-4" :class="{ 'opacity-25': formFiltroData.processing }" :disabled="formFiltroData.processing">
+                            Filtrar
+                        </AuraRegularButton>
+                    </div>
+                </form>
 
-                <div class="w-full grid grid-cols-3 justify-between gap-x-2 pt-2" id="info_buttons">
+                <div class="w-full grid grid-cols-3 justify-between gap-x-2" id="info_buttons">
                     <button id="button_informacoes" @click="showCard('entradas')"
                         class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
                         <p class="w-full text-md sm:text-md">Entradas</p>
@@ -129,9 +242,9 @@ onBeforeUnmount(() => {
                     <!-- Card Entradas -->
                     <div class="space-y-4 transition duration-300" id="card_entradas">
                         <EntradaView
-                            :entradas="entradas"
-                            @stored="handleEmit"
-                            @updated="handleEmit"
+                            :entradas="loaded_entradas"
+                            @stored="handleStore"
+                            @updated="handleUpdate"
                             @deleted="handleDelete"
                         />
                     </div>
@@ -139,9 +252,9 @@ onBeforeUnmount(() => {
                     <!-- Card Saídas -->
                     <div class="space-y-4 hidden transition duration-300" id="card_saidas">
                         <SaidaView
-                            :saidas="saidas"
-                            @stored="handleEmit"
-                            @updated="handleEmit"
+                            :saidas="loaded_saidas"
+                            @stored="handleStore"
+                            @updated="handleUpdate"
                             @deleted="handleDelete"
                         />
                     </div>

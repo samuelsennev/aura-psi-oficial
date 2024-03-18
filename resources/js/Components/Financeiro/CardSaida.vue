@@ -47,7 +47,7 @@ function closeEditSaida(){
 }
 
 const updateSaida = () => {
-    axios.put(route('api.update.saida', props.saida.id), {
+    axios.put(route('api.financeiro.update.saida', props.saida.id), {
         titulo: formEditSaida.titulo,
         date: formEditSaida.date,
         valor: formEditSaida.valor,
@@ -57,7 +57,11 @@ const updateSaida = () => {
             const valorAntigo = loaded_saida.valor
             const valorNovo = response.data.saida_atualizada.valor
 
-            saidaEmit('updated', valorNovo - valorAntigo)
+            saidaEmit('updated', {
+                origin: 'saida',
+                diff_value: valorNovo - valorAntigo,
+                data: response.data.saida_atualizada
+            })
 
             formEditSaida.errors = []
             loaded_saida.titulo = response.data.saida_atualizada.titulo
@@ -83,7 +87,7 @@ const hideDeletedSaida = () => {
 }
 
 function deleteSaida(){
-    axios.delete(route('api.delete.saida', props.saida.id)).then(() => {
+    axios.delete(route('api.financeiro.delete.saida', props.saida.id)).then(() => {
         closeEditSaida()
 
         setTimeout(() => {

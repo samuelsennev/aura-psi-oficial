@@ -199,4 +199,8 @@ class FinanceiroController extends Controller
 
         $saida->delete();
     }
+
+    public function filtrarDados($values){
+        dd($values);
+    }
 }

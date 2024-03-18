@@ -10,7 +10,7 @@ import CardSaida from '@/Components/Financeiro/CardSaida.vue'
 
 const saidaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ saidas: Object })
-const loaded_saidas = ref(Object.values(props.saidas))
+var data_saidas = ref(props.saidas)
 
 const formAddSaida = useForm({
     titulo: '',
@@ -59,21 +59,19 @@ function closeAddForm(form_sufix){
 const submitFormSaida = () => {
     formAddSaida.processing = true
 
-    axios.post(route('api.add.saida'), {
+    axios.post(route('api.financeiro.add.saida'), {
         titulo: formAddSaida.titulo,
         date: formAddSaida.date,
         valor: formAddSaida.valor,
         status: formAddSaida.status
     }).then(response => {
         if(response.data.status == 'success'){
-            loaded_saidas.value.push(response.data.nova_saida);
             formAddSaida.reset();
             closeAddForm('saida');
 
             saidaViewEmit('stored', {
                 origin: 'saida',
-                value: response.data.nova_saida.valor,
-                date: response.data.nova_saida.date
+                data: response.data.nova_saida
             })
         } else {
             formAddSaida.errors = response.data.errors;
@@ -93,16 +91,14 @@ function errorFormat(errors) {
     return error
 }
 
-function handleUpdate(val){
-    saidaViewEmit('updated', {origin: 'saida', value: val[0], date: val[1]})
+function handleUpdate(ev){
+    console.log(ev)
+    saidaViewEmit('updated', {origin: 'saida', data: ev.data, diff_value: ev.diff_value})
 }
 
 function handleDelete(val){
-    const saida_excluida = loaded_saidas.value.find(entrada => entrada.id == val.id)
-    saidaViewEmit('deleted', {origin: 'entrada', value: saida_excluida.valor, date: saida_excluida.date})
-
-    const index = loaded_saidas.value.indexOf(saida_excluida);
-    loaded_saidas.value.splice(index, 1);
+    const saida_excluida = data_saidas.value.find(saida => saida.id == val.id)
+    saidaViewEmit('deleted', {origin: 'saida', data: saida_excluida})
 }
 </script>
 
@@ -190,8 +186,8 @@ function handleDelete(val){
             </form>
         </div>
 
-        <div v-if="loaded_saidas.length > 0" class="grid grid-cols-1 gap-3">
-            <div v-for="saida in loaded_saidas" :key="saida">
+        <div v-if="data_saidas.length > 0" class="grid grid-cols-1 gap-3">
+            <div v-for="saida in data_saidas" :key="saida">
                 <CardSaida :saida="saida" @deleted="handleDelete" @updated="handleUpdate"/>
             </div>
         </div>
