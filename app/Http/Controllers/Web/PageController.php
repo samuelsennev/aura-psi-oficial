@@ -51,6 +51,12 @@ class PageController extends Controller
         ]);
     }
 
+    public function sessao($id_paciente, $id_sessao){
+        return Inertia::render('Ferramentas/Pacientes/Sessao', [
+            'id_paciente' => $id_paciente
+        ]);
+    }
+
     public function financeiro(){
         $now = time();
         $current_day = date('d', $now);

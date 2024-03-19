@@ -1,13 +1,18 @@
 <script setup>
 // import CardSessao from '@/Components/Sessoes/CardSessao.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
+import { router } from '@inertiajs/vue3';
 
 const props = defineProps({
+    id_paciente: Number,
     sessoes: Object
 })
 
 function openSessao(id_sessao){
-
+    router.get(route('web.pacientes.sessao', {
+        id_paciente: props.id_paciente,
+        id_sessao: id_sessao
+    }))
 }
 </script>
 

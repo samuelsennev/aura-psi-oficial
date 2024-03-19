@@ -254,7 +254,7 @@ onBeforeUnmount(() => {
                 <div class="p-3 space-y-4">
                     <div class="flex justify-between">
                         <Link :href="route('web.pacientes')"
-                            class="bg-gray-200 rounded-full p-1 text-gray-500 sm:mt-0">
+                            class="bg-gray-200 rounded-full p-1 text-gray-500 sm:mt-0 hover:bg-gray-400 transition duration-300">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
                             </svg>
@@ -484,7 +484,7 @@ onBeforeUnmount(() => {
                             </div>
 
                             <!-- Sessões -->
-                            <SessaoView :sessoes="sessoes" />
+                            <SessaoView :sessoes="sessoes" :id_paciente="paciente.id"/>
 
                             <!-- Anotações -->
                             <div class="space-y-4 hidden transition duration-300" id="card_anotacoes">
