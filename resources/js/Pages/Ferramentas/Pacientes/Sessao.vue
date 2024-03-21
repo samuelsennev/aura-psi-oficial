@@ -1,12 +1,26 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
+import { ref } from 'vue';
 import { Link } from '@inertiajs/vue3';
-import AuraRegularButton from '@/Components/AuraRegularButton.vue';
+import AnotacaoView from '@/Components/Pacientes/Sessoes/AnotacoesSessao/AnotacaoView.vue';
+import DetalhesView from '@/Components/Pacientes/Sessoes/DetalhesSessao/DetalhesView.vue';
 
 const props = defineProps({
-    id_paciente: Number
+    id_paciente: String,
+    sessao: Object,
 })
 
+let loaded_sessao = ref(props.sessao)
+
+const dateFormat = (date) => {
+    return new Date(date).toLocaleDateString('pt-BR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    })
+}
+
+// General Functions
 function showCard(card_name){
     const cards = document.getElementById('cards').children
     const buttons = document.getElementById('info_buttons').children
@@ -45,6 +59,10 @@ function showCard(card_name){
         }
     }
 }
+
+function handleSessaoUpdated(sessao){
+    loaded_sessao.value = sessao
+}
 </script>
 
 <template>
@@ -55,9 +73,9 @@ function showCard(card_name){
             </h2>
         </template>
 
-        <div class="sm:py-8 py-4 mx-3">
+        <div class="sm:py-8 py-4">
             <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-4">
-                <div class="p-3 space-y-4">
+                <div class="p-3 space-y-2">
                     <div class="flex justify-between">
                         <Link :href="route('web.paciente', id_paciente)"
                             class="bg-gray-200 rounded-full p-1 text-gray-500 sm:mt-0 hover:bg-gray-400 transition duration-300">
@@ -66,34 +84,28 @@ function showCard(card_name){
                             </svg>
                         </Link>
                     </div>
-
-                    <!-- Botôes dos cards -->
-                    <div class="w-full grid grid-cols-2 gap-2 pt-2" id="info_buttons">
-                        <button id="button_informacoes" @click="showCard('prontuario')"
-                            class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
-                            <p class="w-full text-sm sm:text-md">Prontuário</p>
-                        </button>
-                        <button id="button_anotacoes" @click="showCard('anotacoes')"
-                            class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
-                            <p class="w-full text-sm sm:text-md">Anotações</p>
-                        </button>
-                    </div>
-
-                    <!-- Cards -->
-                    <div class="w-full flex flex-col" id="cards">
-                        <div class="space-y-4 bg-white p-3 rounded-2xl shadow-md transition duration-300" id="card_prontuario">
-                            <div class="w-full flex justify-end">
-                                <AuraRegularButton @click="showForm('prontuario')" id="botao_abrir_anotacoes">
-                                    <p>Adicionar Prontuário</p>
-                                </AuraRegularButton>
-                            </div>
+                    <div class="space-y-4 bg-white p-3 rounded-2xl shadow-md transition duration-300">
+                        <div>
+                            <p class="w-full text-center font-bold text-lg">{{ loaded_sessao.titulo }}</p>
+                            <p class="w-full text-center text-sm text-gray-500">Criada em {{ dateFormat(loaded_sessao.created_at) }}</p>
                         </div>
-                        <div class="space-y-4 hidden bg-white p-3 rounded-2xl shadow-md transition duration-300" id="card_anotacoes">
-                            <div class="w-full flex justify-end">
-                                <AuraRegularButton @click="showForm('anotacoes')" id="botao_abrir_anotacoes">
-                                    <p>Adicionar Anotação</p>
-                                </AuraRegularButton>
-                            </div>
+
+                        <!-- Botôes dos cards -->
+                        <div class="w-full grid grid-cols-2 gap-2 p-3" id="info_buttons">
+                            <button id="button_anotacoes" @click="showCard('anotacoes')"
+                                class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
+                                <p class="w-full text-sm sm:text-md">Anotações</p>
+                            </button>
+                            <button id="button_detalhes" @click="showCard('detalhes')"
+                                class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
+                                <p class="w-full text-sm sm:text-md">Detalhes</p>
+                            </button>
+                        </div>
+
+                        <div class="w-full flex flex-col px-3" id="cards">
+                            <AnotacaoView class="transition duration-300" id="card_anotacoes" :id_sessao="sessao.id" :anotacoes="sessao.anotacoes"/>
+
+                            <DetalhesView class="transition duration-300" id="card_detalhes" @updated="handleSessaoUpdated" :id_paciente="id_paciente" :sessao="loaded_sessao"/>
                         </div>
                     </div>
                 </div>

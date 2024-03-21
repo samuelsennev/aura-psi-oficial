@@ -178,12 +178,10 @@ function handleUpdate(ev){
     if (estaContidoNoIntervalo(ev_data.date)){
         switch (ev.origin) {
             case 'entrada':
-                // loaded_entradas.value.push(ev_data)
                 total_entradas.value += ev.diff_value
                 break;
 
             case 'saida':
-                // loaded_saidas.push(ev_data)
                 total_saidas.value += ev.diff_value
                 break;
         }

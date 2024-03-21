@@ -1,9 +1,46 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
-import { defineAsyncComponent } from 'vue'
+import Diario from '@/Components/Calendar/Diario.vue';
+import Semanal from '@/Components/Calendar/Semanal.vue';
 
-const Calendar = defineAsyncComponent(() => import('@/Components/Calendar/Index.vue'))
-const Week = defineAsyncComponent(() => import('@/Components/Calendar/Week.vue'))
+function showCard(card_name){
+    const cards = document.getElementById('cards').children;
+    const buttons = document.getElementById('info_buttons').children;
+
+    for (let index = 0; index < cards.length; index++) {
+        const card = cards[index];
+        const button = buttons[index];
+        var current_showing = null;
+
+        if(!card.classList.contains('hidden')){
+            current_showing = card;
+
+            card.classList.add('opacity-0');
+
+            setTimeout(() => {
+                card.classList.remove('opacity-0');
+                card.classList.add('hidden');
+            }, 300);
+
+            button.classList.replace('text-white', 'text-gray-500');
+            button.classList.remove('bg-indigo-400', 'shadow-md', 'hover:shadow-none');
+            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200');
+        } else if(card.id == 'card_'+card_name){
+            setTimeout(() => {
+                card.classList.remove('hidden');
+            }, 300);
+
+            button.classList.replace('text-gray-500', 'text-white');
+            button.classList.add('bg-indigo-400', 'shadow-md', 'hover:shadow-none');
+            button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-500');
+        } else {
+            card.classList.add('hidden');
+            button.classList.replace('text-white', 'text-gray-500');
+            button.classList.remove('text-white', 'bg-indigo-400', 'shadow-md', 'hover:shadow-none');
+            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200');
+        }
+    }
+}
 
 </script>
 
@@ -17,8 +54,31 @@ const Week = defineAsyncComponent(() => import('@/Components/Calendar/Week.vue')
 
         <div class="sm:py-8 py-4 sm:mx-0 mx-3">
             <div class="max-w-6xl mx-auto sm:px-6 lg:px-8 space-y-4">
-                <!-- <Calendar class="w-full"/> -->
-                <Week />
+                <div class="w-full grid grid-cols-3 justify-between gap-x-2" id="info_buttons">
+                    <button id="button_diario" @click="showCard('diario')"
+                        class="w-full mx-auto rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
+                        <p class="w-full text-md sm:text-md">Diário</p>
+                    </button>
+                    <button id="button_semanal" @click="showCard('semanal')"
+                        class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
+                        <p class="w-full text-md sm:text-md">Semanal</p>
+                    </button>
+                    <button id="button_mensal" @click="showCard('mensal')"
+                        class="w-full rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
+                        <p class="w-full text-md sm:text-md">Mensal</p>
+                    </button>
+                </div>
+                <div class="w-full flex flex-col" id="cards">
+                    <div class="space-y-4 hidden transition duration-300" id="card_diario">
+                        <Diario />
+                    </div>
+                    <div class="space-y-4 transition duration-300" id="card_semanal">
+                        <Semanal />
+                    </div>
+                    <div class="space-y-4 hidden transition duration-300" id="card_mensal">
+                        <div class="w-full bg-white rounded-2xl shadow-md p-3">Mensal</div>
+                    </div>
+                </div>
             </div>
         </div>
     </AppLayout>

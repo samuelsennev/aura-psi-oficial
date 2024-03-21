@@ -7,7 +7,7 @@ import TextInput from '@/Components/TextInput.vue';
 import DangerButton from '@/Components/DangerButton.vue';
 import axios from 'axios';
 
-const anotacaoEmits = defineEmits(['updated'])
+const anotacaoEmits = defineEmits(['updated', 'deleted'])
 
 const componentProps = defineProps({anotacao: Object})
 
@@ -72,8 +72,8 @@ function deleteAnotacao(id_anotacao){
         if(response.data.status == 'success'){
             closeOpcoesAnotacao(id_anotacao)
             setTimeout(() => {
-                document.getElementById('anotacao_' + id_anotacao).classList.add('hidden')
-            }, 302)
+                anotacaoEmits('deleted', response.data.anotacao_excluida)
+            }, 301)
         }
     })
 }

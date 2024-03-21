@@ -44,4 +44,12 @@ class Paciente extends Model
     {
         return $this->hasMany(Nota::class, 'paciente_id', 'id');
     }
+
+    /**
+     * Get the sessões assigned to this paciente. (Comes from the psicólogo)
+    */
+    public function sessoes(): HasMany
+    {
+        return $this->hasMany(Sessao::class, 'paciente_id', 'id');
+    }
 }

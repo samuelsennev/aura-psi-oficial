@@ -3,15 +3,18 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AnotacaoSessao;
 use App\Models\HistoricoPaciente;
 use App\Models\Nota;
 use App\Models\Paciente;
+use App\Models\Sessao;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class PacienteController extends Controller
 {
+    // Pacientes
     public function storePaciente(Request $request){
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
@@ -131,6 +134,7 @@ class PacienteController extends Controller
         ], 200);
     }
 
+    // Anotações Gerais do Paciente
     public function storeAnotacao(Request $request, $id){
         $errors = Validator::make($request->all(), [
             'conteudo_anotacao' => ['required', 'string'],
@@ -208,11 +212,191 @@ class PacienteController extends Controller
             ]);
         }
 
+        $anotacao_excluida = $anotacao;
         $anotacao->delete();
 
         return response()->json([
             'message' => 'Anotação excluída com sucesso!',
-            'status' => 'success'
+            'status' => 'success',
+            'anotacao_excluida' => $anotacao_excluida,
+        ], 200);
+    }
+
+    // Sessões
+    public function storeSessao(Request $request, $id_paciente){
+        $errors = Validator::make($request->all(), [
+            'titulo' => ['required', 'string'],
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'errors' => $errors
+            ], 200);
+        }
+
+        // Verifica se o paciente em questão existe E é um paciente de Auth::id()
+        $paciente = Paciente::all()->where('id', '=', $id_paciente)->where('user_id', '=', Auth::id())->first();
+
+        if(!$paciente){
+            return response()->json([
+                'message' => 'Esse paciente não existe ou não é seu...',
+                'status' => 'error',
+            ]);
+        }
+
+        $sessao = new Sessao();
+        $sessao->paciente_id = $id_paciente;
+        $sessao->titulo = $request->input('titulo');
+        $sessao->save();
+
+        return response()->json([
+            'message' => 'Sessão adicionada com sucesso!',
+            'status' => 'success',
+            'sessao_adicionada' => $sessao
+        ], 200);
+    }
+
+    public function updateSessao(Request $request, $id_sessao){
+        $errors = Validator::make($request->all(), [
+            'titulo' => ['required', 'string'],
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'errors' => $errors
+            ], 200);
+        }
+
+        // Verifica se a sessão em questão existe e é de um paciente de Auth::id()
+        $sessao = Sessao::with('paciente')->where('id', '=', $id_sessao)->first();
+        $psicologo_responsavel = $sessao->paciente->user_id;
+
+        if(!$sessao || $psicologo_responsavel != Auth::id()){
+            return response()->json([
+                'message' => 'Essa sessão não existe ou não é sua...',
+                'status' => 'error',
+            ]);
+        }
+
+        $sessao->titulo = $request->input('titulo');
+        $sessao->update();
+
+        return response()->json([
+            'message' => 'Sessão atualizada com sucesso!',
+            'status' => 'success',
+            'sessao_atualizada' => $sessao
+        ], 200);
+    }
+
+    public function deleteSessao($id_sessao){
+        // Verifica se a sessão em questão existe e é de um paciente de Auth::id()
+        $sessao = Sessao::with('paciente')->where('id', '=', $id_sessao)->first();
+        $psicologo_responsavel = $sessao->paciente->user_id;
+
+        if(!$sessao || $psicologo_responsavel != Auth::id()){
+            return response()->json([
+                'message' => 'Essa sessão não existe ou não é de um paciente seu...',
+                'status' => 'error',
+            ]);
+        }
+
+        $sessao_excluida = $sessao;
+        $sessao->delete();
+
+        return response()->json([
+            'message' => 'Sessão excluída com sucesso!',
+            'status' => 'success',
+            'sessao_excluida' => $sessao_excluida,
+        ], 200);
+    }
+
+    // Anotações das Sessões
+    public function storeAnotacaoSessao(Request $request, $id_sessao){
+        $errors = Validator::make($request->all(), [
+            'conteudo_anotacao' => ['required', 'string'],
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'errors' => $errors
+            ], 200);
+        }
+
+        // Verifica se a sessão em questão existe e é de um paciente de Auth::id()
+        $sessao = Sessao::with('paciente')->where('id', '=', $id_sessao)->first();
+        $psicologo_responsavel = $sessao->paciente->user_id;
+
+        if(!$sessao || $psicologo_responsavel != Auth::id()){
+            return response()->json([
+                'message' => 'Essa sessão não existe ou não é de um paciente seu...',
+                'status' => 'error',
+            ]);
+        }
+
+        $anotacao = new AnotacaoSessao();
+        $anotacao->sessao_id = $id_sessao;
+        $anotacao->paciente_id = $sessao->paciente->id;
+        $anotacao->conteudo = $request->input('conteudo_anotacao');
+        $anotacao->save();
+
+        return response()->json([
+            'message' => 'Anotação adicionada com sucesso!',
+            'status' => 'success',
+            'anotacao_adicionada' => $anotacao
+        ], 200);
+    }
+
+    public function updateAnotacaoSessao(Request $request, $id_anotacao){
+        $errors = Validator::make($request->all(), [
+            'conteudo_anotacao' => ['required', 'string'],
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'errors' => $errors
+            ], 200);
+        }
+
+        // Verifica se a anotação em questão existe e é de um paciente de Auth::id()
+        $anotacao = AnotacaoSessao::with('sessao.paciente')->where('id', '=', $id_anotacao)->first();
+        $psicologo_responsavel = $anotacao->sessao->paciente->user_id;
+
+        if(!$anotacao || $psicologo_responsavel != Auth::id()){
+            return response()->json([
+                'message' => 'Essa anotação não existe ou não é sua...',
+                'status' => 'error',
+            ]);
+        }
+
+        $anotacao->conteudo = $request->input('conteudo_anotacao');
+        $anotacao->update();
+
+        return response()->json([
+            'message' => 'Anotação atualizada com sucesso!',
+            'status' => 'success',
+            'anotacao_atualizada' => $anotacao
+        ], 200);
+    }
+
+    public function deleteAnotacaoSessao($id_anotacao){
+        // Verifica se a anotação em questão existe e é de um paciente de Auth::id()
+        $anotacao = AnotacaoSessao::with('sessao.paciente')->where('id', '=', $id_anotacao)->first();
+        $psicologo_responsavel = $anotacao->sessao->paciente->user_id;
+
+        if(!$anotacao || $psicologo_responsavel != Auth::id()){
+            return response()->json([
+                'message' => 'Essa anotação não existe ou não é sua...',
+                'status' => 'error',
+            ]);
+        }
+
+        $anotacao_excluida = $anotacao;
+        $anotacao->delete();
+
+        return response()->json([
+            'message' => 'Anotação excluída com sucesso!',
+            'status' => 'success',
+            'anotacao_excluida' => $anotacao_excluida,
         ], 200);
     }
 }

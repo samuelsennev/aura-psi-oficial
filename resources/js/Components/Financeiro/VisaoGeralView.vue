@@ -16,16 +16,6 @@ function valorFormatted(valor){
 
     return formatador.format(valor);
 }
-
-function getDados(){
-    // axios.get(route('api.financeiro.get.visaoGeral', {start: 1, end: dayjs().date()})).then(response => {
-    //     // console.log(response.data)
-    // })
-}
-
-onBeforeMount(() => {
-    getDados()
-})
 </script>
 
 <template>
@@ -45,7 +35,7 @@ onBeforeMount(() => {
         </div>
     </div>
 
-    <hr class="my-2">
+    <!-- <hr class="my-2">
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="w-full bg-white rounded-2xl shadow-md p-4 space-y-6 sm:space-y-4">
@@ -60,5 +50,5 @@ onBeforeMount(() => {
             <p class="w-full text-lg sm:text-base">Pacientes que saíram</p>
             <p class="w-full items-center text-center text-3xl font-semibold">0</p>
         </div>
-    </div>
+    </div> -->
 </template>

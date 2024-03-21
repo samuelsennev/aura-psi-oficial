@@ -40,20 +40,35 @@ class PageController extends Controller
     }
 
     public function paciente($id){
-        $paciente = Paciente::with('anotacoes')->where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
+        $paciente = Paciente::with(['anotacoes', 'sessoes'])->where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
 
         if(!$paciente){
             return redirect()->route('web.pacientes');
         }
 
         return Inertia::render('Ferramentas/Pacientes/Paciente', [
-            'paciente' => $paciente
+            'paciente' => $paciente,
         ]);
     }
 
     public function sessao($id_paciente, $id_sessao){
+        $paciente = Paciente::where('id', '=', $id_paciente)->where('user_id', '=', Auth::id())->first();
+
+        if(!$paciente){
+            return redirect()->route('web.pacientes');
+        }
+
+        $sessao = $paciente->sessoes->where('id', '=', $id_sessao)->first();
+
+        if(!$sessao){
+            return redirect()->route('web.paciente', ['id_paciente' => $id_paciente]);
+        }
+
+        $sessao->anotacoes;
+
         return Inertia::render('Ferramentas/Pacientes/Sessao', [
-            'id_paciente' => $id_paciente
+            'id_paciente' => $id_paciente,
+            'sessao' => $sessao,
         ]);
     }
 
