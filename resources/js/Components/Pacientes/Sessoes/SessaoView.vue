@@ -86,8 +86,8 @@ function errorFormat(errors) {
 </script>
 
 <template>
-    <div class="space-y-4 transition duration-300" id="card_sessoes">
-        <div class="w-full space-y-4">
+    <div class="transition duration-300" id="card_sessoes">
+        <div class="w-full space-y-3">
             <div class="w-full flex justify-end">
                 <AuraRegularButton @click="showForm('sessoes')" id="botao_abrir_sessoes">
                     <p>Nova Sessão</p>

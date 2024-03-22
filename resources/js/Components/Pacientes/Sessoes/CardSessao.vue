@@ -1,10 +1,5 @@
 <script setup>
-import { router, useForm } from '@inertiajs/vue3';
-import AuraRegularButton from '@/Components/AuraRegularButton.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import TextInput from '@/Components/TextInput.vue';
-import axios from 'axios';
+import { router } from '@inertiajs/vue3';
 
 const props = defineProps({
     id_paciente: Number,
@@ -18,15 +13,6 @@ const openSessao = () => {
 function dateFormat(date){
     let data = new Date(date)
     return data.toLocaleDateString('pt-BR')
-}
-
-function errorFormat(errors) {
-    let error = ""
-    for (const message in errors) {
-        error += errors[message];
-    }
-
-    return error
 }
 </script>
 
