@@ -132,6 +132,14 @@ function handleCompromissoAdded(compromisso){
 
     syncPlanner();
 }
+
+const handleCompromissoUpdated = (compromisso_atualizado) => {
+    loaded_compromissos.value = loaded_compromissos.value.filter(compromisso => compromisso.id != compromisso_atualizado.id);
+    compromisso_atualizado = computeCompromisso(compromisso_atualizado);
+    loaded_compromissos.value.push(compromisso_atualizado);
+
+    syncPlanner();
+}
 </script>
 
 <template>
@@ -169,6 +177,7 @@ function handleCompromissoAdded(compromisso){
                             :dayHours="dayHours"
                             :days="days"
                             @added="handleCompromissoAdded"
+                            @updated="handleCompromissoUpdated"
                         />
                     </div>
                     <div class="space-y-4 hidden transition duration-300" id="card_mensal">

@@ -10,7 +10,7 @@ import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import Compromisso from '@/Components/Calendar/Compromisso.vue';
 
-const semanaEmits = defineEmits(['added']);
+const semanaEmits = defineEmits(['added', 'updated']);
 
 const props = defineProps({
     plannerData: Object,
@@ -44,6 +44,12 @@ const openFormCompromisso = (hour, day) => {
     showAddFormModal.value = true;
 }
 
+const closeFormEditCompromisso = () => {
+    showAddFormModal.value = false;
+    formAddCompromisso.reset();
+    formAddCompromisso.errors = {};
+};
+
 const submitCompromisso = () => {
     axios.post(route('api.add.compromisso'), {
         titulo: formAddCompromisso.titulo,
@@ -73,6 +79,10 @@ function errorFormat(errors) {
     }
 
     return error
+}
+
+const handleCompromissoUpdated = (compromisso) => {
+    semanaEmits('updated', compromisso);
 }
 
 const horariosTermino = ref(props.dayHours);
@@ -175,6 +185,9 @@ watch(() => formAddCompromisso.horario_inicio, (value) => {
                     </div>
 
                     <div class="w-full flex justify-end space-x-2">
+                        <button class="p-3 bg-gray-200 text-sm hover:bg-gray-300 rounded-xl transition duration-300" @click="closeFormAddCompromisso">
+                            <p>Cancelar Alterações</p>
+                        </button>
                         <AuraRegularButton type="submit" :class="{ 'opacity-25': formAddCompromisso.processing }" :disabled="formAddCompromisso.processing">
                             <p>Adicionar Compromisso</p>
                         </AuraRegularButton>
@@ -205,7 +218,7 @@ watch(() => formAddCompromisso.horario_inicio, (value) => {
 
                         <!-- Compromissos -->
                         <div v-if="Object.values(data[hour]).length > 0">
-                            <Compromisso :compromisso="data[hour]" />
+                            <Compromisso :compromisso="data[hour]" :dayHours="dayHours" @updated="handleCompromissoUpdated"/>
                         </div>
 
                         <!-- Horário Livre -->

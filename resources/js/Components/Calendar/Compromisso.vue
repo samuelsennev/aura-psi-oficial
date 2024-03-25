@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import Modal from '@/Components/Modal.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
@@ -9,8 +9,12 @@ import TextInput from '@/Components/TextInput.vue';
 
 const props = defineProps({
     compromisso: Object,
+    dayHours: Array,
 });
 
+const compromissoEmits = defineEmits(['updated']);
+
+var comp = props.compromisso;
 const showEditFormModal = ref(false);
 
 const formEditCompromisso = useForm({
@@ -25,38 +29,69 @@ const formEditCompromisso = useForm({
 });
 
 const openFormEditCompromisso = (compromisso_id) => {
-    console.log(compromisso_id);
-    // showAddFormModal.value = true;
+    formEditCompromisso.data_inicio = props.compromisso.data_inicio.split('-').reverse().join('/')
+    formEditCompromisso.data_termino = props.compromisso.data_termino.split('-').reverse().join('/')
+
+    const hourIndexInicio = Object.values(props.dayHours).indexOf(props.compromisso.horario_inicio);
+    formEditCompromisso.horario_inicio = hourIndexInicio;
+
+    const hourIndexTermino = Object.values(props.dayHours).indexOf(props.compromisso.horario_termino);
+    formEditCompromisso.horario_termino = (hourIndexTermino - hourIndexInicio - 1);
+
+    showEditFormModal.value = true;
+};
+
+const closeFormEditCompromisso = () => {
+    showEditFormModal.value = false;
+    formEditCompromisso.reset();
+    formEditCompromisso.errors = {};
 };
 
 const updateCompromisso = () => {
-    // axios.post(route('api.update.compromisso'), {
-    //     titulo: formEditCompromisso.titulo,
-    //     data_inicio: formEditCompromisso.data_inicio,
-    //     data_termino: formEditCompromisso.data_termino,
-    //     horario_inicio: formEditCompromisso.horario_inicio,
-    //     horario_termino: (formEditCompromisso.horario_termino + formEditCompromisso.horario_inicio + 1),
-    //     cor: formEditCompromisso.cor,
-    //     recorrencia: formEditCompromisso.recorrencia,
-    // }).then(response => {
-    //     if(response.data.status == 'success') {
-    //         showAddFormModal.value = false;
-    //         formEditCompromisso.reset();
+    formEditCompromisso.processing = true;
 
-    //         // Atualizar a lista de loaded_compromissos
-    //         semanaEmits('added', response.data.compromisso_adicionado);
-    //     } else {
-    //         formEditCompromisso.errors = response.data.errors;
-    //     }
-    // })
+    axios.put(route('api.update.compromisso', props.compromisso.id), {
+        titulo: formEditCompromisso.titulo,
+        data_inicio: formEditCompromisso.data_inicio,
+        data_termino: formEditCompromisso.data_termino,
+        horario_inicio: formEditCompromisso.horario_inicio,
+        horario_termino: (formEditCompromisso.horario_termino + formEditCompromisso.horario_inicio + 1),
+        cor: formEditCompromisso.cor,
+        recorrencia: formEditCompromisso.recorrencia,
+    }).then(response => {
+        if(response.data.status == 'success') {
+            showEditFormModal.value = false;
+            formEditCompromisso.reset();
+
+            compromissoEmits('updated', response.data.compromisso_atualizado);
+        } else {
+            formEditCompromisso.errors = response.data.errors;
+        }
+    });
+
+    formEditCompromisso.processing = false;
 };
+
+function errorFormat(errors) {
+    let error = ""
+    for (const message in errors) {
+        error += errors[message];
+    }
+
+    return error
+}
+
+const horariosTermino = ref(props.dayHours);
+watch(() => formEditCompromisso.horario_inicio, (value) => {
+    horariosTermino.value = props.dayHours.slice(value + 1, props.dayHours.length);
+});
 </script>
 
 <template>
     <!-- Modal Edit Compromisso -->
     <Modal :show="showEditFormModal" @close="showEditFormModal=false">
         <div class="w-full p-4 bg-white rounded-2xl space-y-4">
-            <p class="w-full font-bold">Adicionar Compromisso</p>
+            <p class="w-full font-bold">Editar Compromisso</p>
             <form @submit.prevent="updateCompromisso" class="space-y-4">
                 <!-- Título do Compromisso -->
                 <div>
@@ -145,17 +180,20 @@ const updateCompromisso = () => {
                 </div>
 
                 <div class="w-full flex justify-end space-x-2">
+                    <button class="p-3 bg-gray-200 text-sm hover:bg-gray-300 rounded-xl transition duration-300" @click="closeFormEditCompromisso">
+                        <p>Cancelar Alterações</p>
+                    </button>
                     <AuraRegularButton type="submit" :class="{ 'opacity-25': formEditCompromisso.processing }" :disabled="formEditCompromisso.processing">
-                        <p>Adicionar Compromisso</p>
+                        <p>Editar Compromisso</p>
                     </AuraRegularButton>
                 </div>
             </form>
         </div>
     </Modal>
 
-    <button @click="openFormEditCompromisso(compromisso.id)"
-        class="w-full text-center text-xs sm:text-sm text-white p-3 rounded-md shadow-md hover:bg-aura transition duration-300"
-        :style="'background-color: ' + compromisso.cor">
-            <p>{{ compromisso.titulo }}</p>
+    <button @click="openFormEditCompromisso(comp.id)"
+        class="w-full text-center text-xs sm:text-sm text-white p-3 rounded-md shadow-md hover:opacity-50 transition duration-300"
+        :style="'background-color: ' + comp.cor">
+            <p>{{ comp.titulo }}</p>
     </button>
 </template>
