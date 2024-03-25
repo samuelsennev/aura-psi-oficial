@@ -1,13 +1,14 @@
 <script setup>
-import dayjs from 'dayjs';
-import Modal from '@/Components/Modal.vue';
 import { ref, watch } from 'vue';
+import { useForm } from '@inertiajs/vue3';
+import dayjs from 'dayjs';
+import axios from 'axios';
+import Modal from '@/Components/Modal.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
-import axios from 'axios';
-import { useForm } from '@inertiajs/vue3';
+import Compromisso from '@/Components/Calendar/Compromisso.vue';
 
 const semanaEmits = defineEmits(['added']);
 
@@ -25,7 +26,7 @@ const currentDay = Number(dayjs().date()) < 10 ? '0' + Number(dayjs().date()) : 
 var loaded_compromissos = props.compromissos;
 
 const showAddFormModal = ref(false);
-const formCompromisso = useForm({
+const formAddCompromisso = useForm({
     titulo: '',
     data_inicio: '',
     data_termino: '',
@@ -37,40 +38,35 @@ const formCompromisso = useForm({
 });
 
 const openFormCompromisso = (hour, day) => {
-    const dayIndex = Object.values(props.days).indexOf(day);
-    formCompromisso.data_inicio = props.weekDays[dayIndex] + '/' + currentMonth + '/' + currentYear;
-    formCompromisso.data_termino = props.weekDays[dayIndex] + '/' + currentMonth + '/' + currentYear;
+    formAddCompromisso.data_inicio = props.weekDays[day] + '/' + currentMonth + '/' + currentYear;
+    formAddCompromisso.data_termino = props.weekDays[day] + '/' + currentMonth + '/' + currentYear;
 
     const hourIndex = Object.values(props.dayHours).indexOf(hour);
-    formCompromisso.horario_inicio = hourIndex;
+    formAddCompromisso.horario_inicio = hourIndex;
 
     showAddFormModal.value = true;
 }
 
 const submitCompromisso = () => {
     axios.post(route('api.add.compromisso'), {
-        titulo: formCompromisso.titulo,
-        data_inicio: formCompromisso.data_inicio,
-        data_termino: formCompromisso.data_termino,
-        horario_inicio: formCompromisso.horario_inicio,
-        horario_termino: (formCompromisso.horario_termino + formCompromisso.horario_inicio + 1),
-        cor: formCompromisso.cor,
-        recorrencia: formCompromisso.recorrencia,
+        titulo: formAddCompromisso.titulo,
+        data_inicio: formAddCompromisso.data_inicio,
+        data_termino: formAddCompromisso.data_termino,
+        horario_inicio: formAddCompromisso.horario_inicio,
+        horario_termino: (formAddCompromisso.horario_termino + formAddCompromisso.horario_inicio + 1),
+        cor: formAddCompromisso.cor,
+        recorrencia: formAddCompromisso.recorrencia,
     }).then(response => {
         if(response.data.status == 'success') {
             showAddFormModal.value = false;
-            formCompromisso.reset();
+            formAddCompromisso.reset();
 
             // Atualizar a lista de loaded_compromissos
             semanaEmits('added', response.data.compromisso_adicionado);
         } else {
-            formCompromisso.errors = response.data.errors;
+            formAddCompromisso.errors = response.data.errors;
         }
     })
-}
-
-const openEditCompromisso = (compromisso_id) => {
-    console.log(compromisso_id);
 }
 
 function errorFormat(errors) {
@@ -83,8 +79,25 @@ function errorFormat(errors) {
 }
 
 const horariosTermino = ref(props.dayHours);
-watch(() => formCompromisso.horario_inicio, (value) => {
+watch(() => formAddCompromisso.horario_inicio, (value) => {
     horariosTermino.value = props.dayHours.slice(value + 1, props.dayHours.length);
+});
+
+const plannerData = ref({});
+
+props.weekDays.forEach((_, index) => {
+    plannerData.value[index] = {};
+
+    props.dayHours.forEach((hour) => {
+        plannerData.value[index][hour] = {};
+    });
+});
+
+loaded_compromissos.forEach((compromisso) => {
+    const dayIndex = props.weekDays.indexOf(compromisso.dia_compromisso);
+    const hourIndex = props.dayHours.filter(hour => hour == compromisso.horario_inicio);
+
+    plannerData.value[dayIndex][hourIndex] = compromisso;
 });
 </script>
 
@@ -100,13 +113,13 @@ watch(() => formCompromisso.horario_inicio, (value) => {
                         <InputLabel for="titulo" value="Dê um título ao compromisso" />
                         <TextInput
                             id="titulo"
-                            v-model="formCompromisso.titulo"
+                            v-model="formAddCompromisso.titulo"
                             type="text"
                             class="mt-1 block w-full"
                             required
                             autofocus
                         />
-                        <InputError class="mt-2" :message="errorFormat(formCompromisso.errors.titulo)" />
+                        <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.titulo)" />
                     </div>
 
                     <!-- Data de Início & Término -->
@@ -115,26 +128,26 @@ watch(() => formCompromisso.horario_inicio, (value) => {
                             <InputLabel for="data_inicio" value="Data de Início" />
                             <TextInput
                                 id="data_inicio"
-                                v-model="formCompromisso.data_inicio"
+                                v-model="formAddCompromisso.data_inicio"
                                 type="text"
                                 class="mt-1 block w-full"
                                 v-mask-date.br
                                 required
                             />
-                            <InputError class="mt-2" :message="errorFormat(formCompromisso.errors.data_inicio)" />
+                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.data_inicio)" />
                         </div>
 
                         <div>
                             <InputLabel for="data_termino" value="Data de Término" />
                             <TextInput
                                 id="data_termino"
-                                v-model="formCompromisso.data_termino"
+                                v-model="formAddCompromisso.data_termino"
                                 type="text"
                                 class="mt-1 block w-full"
                                 v-mask-date.br
                                 required
                             />
-                            <InputError class="mt-2" :message="errorFormat(formCompromisso.errors.data_termino)" />
+                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.data_termino)" />
                         </div>
                     </div>
 
@@ -142,22 +155,22 @@ watch(() => formCompromisso.horario_inicio, (value) => {
                     <div class="w-full grid grid-cols-2 gap-2">
                         <div>
                             <InputLabel for="horario_inicio" value="Horário de Início" />
-                            <select v-model="formCompromisso.horario_inicio" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
+                            <select v-model="formAddCompromisso.horario_inicio" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
                                 <option v-for="(hour, index) in dayHours" :key="hour" :value="index">
                                     {{ hour }}
                                 </option>
                             </select>
-                            <InputError class="mt-2" :message="errorFormat(formCompromisso.errors.horario_inicio)" />
+                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.horario_inicio)" />
                         </div>
 
                         <div>
                             <InputLabel for="horario_termino" value="Horário de Término" />
-                            <select v-model="formCompromisso.horario_termino" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
+                            <select v-model="formAddCompromisso.horario_termino" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
                                 <option v-for="(hour, index) in horariosTermino" :key="hour" :value="index">
                                     {{ hour }}
                                 </option>
                             </select>
-                            <InputError class="mt-2" :message="errorFormat(formCompromisso.errors.horario_termino)" />
+                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.horario_termino)" />
                         </div>
                     </div>
 
@@ -165,24 +178,24 @@ watch(() => formCompromisso.horario_inicio, (value) => {
                     <div class="w-full grid grid-cols-2 gap-2">
                         <div>
                             <InputLabel for="recorrencia" value="Qual a recorrência?" />
-                            <select v-model="formCompromisso.recorrencia" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
+                            <select v-model="formAddCompromisso.recorrencia" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
                                 <option value="0">Apenas hoje</option>
                                 <option value="1">Todos os dias</option>
                                 <option value="2">Toda semana</option>
                                 <option value="3">Todo mês</option>
                             </select>
-                            <InputError class="mt-2" :message="errorFormat(formCompromisso.errors.recorrencia)" />
+                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.recorrencia)" />
                         </div>
                         <div>
                             <InputLabel for="cor_compromisso" value="Escolha uma cor" />
-                            <input type="color" v-model="formCompromisso.cor"
+                            <input type="color" v-model="formAddCompromisso.cor"
                                 class="w-full p-1 px-2 h-10 bg-gray-200 border-none cursor-pointer rounded-xl disabled:opacity-50 disabled:pointer-events-none">
-                            <InputError class="mt-2" :message="errorFormat(formCompromisso.errors.cor)" />
+                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.cor)" />
                         </div>
                     </div>
 
                     <div class="w-full flex justify-end space-x-2">
-                        <AuraRegularButton type="submit" :class="{ 'opacity-25': formCompromisso.processing }" :disabled="formCompromisso.processing">
+                        <AuraRegularButton type="submit" :class="{ 'opacity-25': formAddCompromisso.processing }" :disabled="formAddCompromisso.processing">
                             <p>Adicionar Compromisso</p>
                         </AuraRegularButton>
                     </div>
@@ -203,18 +216,22 @@ watch(() => formCompromisso.horario_inicio, (value) => {
                 </tr>
             </thead>
             <tbody>
+                <!-- Linhas - Horários -->
                 <tr v-for="hour in dayHours" :key="hour">
                     <td class="text-xs text-start sm:text-sm sm:text-center text-gray-500">{{ hour }}</td>
 
-                    <td v-for="(day, index) in days" :key="day" class="rounded-md hover:bg-gray-300 cursor-pointer transition duration-300 h-12" @click="openFormCompromisso(hour, day)">
-                        <!-- <button class="w-full p-1 rounded-md hover:bg-gray-300 cursor-pointer transition duration-300 h-12" @click="openFormCompromisso(hour, day)"></button> -->
-                        <div v-for="compromisso in loaded_compromissos" :key="compromisso">
-                            <button v-if="compromisso.dia_compromisso === weekDays[index] && compromisso.horario_inicio == hour"
-                            @click="openEditCompromisso(compromisso.id)"
-                            class="w-full text-center text-xs sm:text-sm text-white p-3 rounded-md shadow-md hover:bg-aura transition duration-300"
-                            :style="'background-color: ' + compromisso.cor">
-                                <p>{{ compromisso.titulo }}</p>
-                            </button>
+                    <!-- Horários - Dias da Semana -->
+                    <td v-for="(data, weekDay) in plannerData" :key="data">
+
+                        <!-- Compromissos -->
+                        <div v-if="Object.values(data[hour]).length > 0">
+                            <Compromisso :compromisso="data[hour]" />
+                        </div>
+
+                        <!-- Horário Livre -->
+                        <div v-else
+                            class="w-full rounded-md hover:bg-gray-200 cursor-pointer transition duration-300 h-12"
+                            @click="openFormCompromisso(hour, weekDay)">
                         </div>
                     </td>
                 </tr>
