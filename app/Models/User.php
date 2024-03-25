@@ -97,4 +97,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(FinanceiroSaida::class, 'user_id', 'id');
     }
+
+    /**
+     * Get the compromissos of this user
+     */
+    public function compromissos(): HasMany
+    {
+        return $this->hasMany(Compromisso::class, 'user_id', 'id');
+    }
 }

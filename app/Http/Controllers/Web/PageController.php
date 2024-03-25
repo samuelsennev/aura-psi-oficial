@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Api\PacienteController;
 use App\Http\Controllers\Controller;
+use App\Models\Compromisso;
 use App\Models\FinanceiroEntrada;
 use App\Models\FinanceiroSaida;
 use App\Models\Paciente;
@@ -28,7 +29,12 @@ class PageController extends Controller
     // }
 
     public function agenda(){
-        return Inertia::render('Ferramentas/Agenda/Index');
+        // $compromissos = Auth::user()->compromissos->all();
+        $compromissos = Compromisso::all()->where('user_id', '=', Auth::id());
+
+        return Inertia::render('Ferramentas/Agenda/Index', [
+            'compromissos' => $compromissos
+        ]);
     }
 
     public function pacientes(){

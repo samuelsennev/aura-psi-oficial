@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Controllers\Api\FinanceiroController;
+use App\Http\Controllers\Api\AgendaController;
 use App\Http\Controllers\Api\PacienteController;
-use App\Http\Controllers\Api\PsychologistController;
-use App\Models\Psychologist;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\FinanceiroController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,6 +20,12 @@ use Illuminate\Support\Facades\Route;
 // Route::get('/search-psy', [PsychologistController::class, 'searchPsy'])->name('api.search');
 
 Route::middleware(['auth'])->group(function () {
+    Route::prefix('/agenda')->group(function (){
+        Route::post('/adicionar', [AgendaController::class, 'storeCompromisso'])->name('api.add.compromisso');
+        Route::put('/{id_compromisso}/atualizar', [AgendaController::class, 'updateCompromisso'])->name('api.update.compromisso');
+        Route::delete('/{id_compromisso}/excluir', [AgendaController::class, 'deleteCompromisso'])->name('api.delete.compromisso');
+    });
+
     Route::prefix('/paciente')->group(function () {
         Route::post('/adicionar', [PacienteController::class, 'storePaciente'])->name('api.add.paciente');
         Route::put('/{id_paciente}/atualizar', [PacienteController::class, 'updatePaciente'])->name('api.update.paciente');

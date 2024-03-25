@@ -208,7 +208,7 @@ function valorFormatted(valor){
 
             <div class="w-full flex justify-end space-x-2">
                 <DangerButton @click="deleteEntrada">Apagar Entrada</DangerButton>
-                <AuraRegularButton type="submit" class="ms-4" :class="{ 'opacity-25': formEditEntrada.processing }" :disabled="formEditEntrada.processing">
+                <AuraRegularButton type="submit" :class="{ 'opacity-25': formEditEntrada.processing }" :disabled="formEditEntrada.processing">
                     <p>Editar Entrada</p>
                 </AuraRegularButton>
             </div>
