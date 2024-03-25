@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->string('titulo');
-            $table->string('data_inicio');
-            $table->string('data_termino');
+            $table->date('data_inicio');
+            $table->date('data_termino');
             $table->string('horario_inicio');
             $table->string('horario_termino');
             $table->string('cor');

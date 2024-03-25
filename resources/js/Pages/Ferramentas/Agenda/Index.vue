@@ -103,9 +103,34 @@ loaded_compromissos.value.forEach(compromisso => {
     compromisso = computeCompromisso(compromisso);
 });
 
+const plannerData = ref({});
+
+const syncPlanner = () => {
+    weekDays.forEach((_, index) => {
+        plannerData.value[index] = {};
+
+        dayHours.forEach((hour) => {
+            plannerData.value[index][hour] = {};
+        });
+    });
+
+    loaded_compromissos.value.forEach((compromisso) => {
+        compromisso.dia_compromisso = Number(compromisso.data_inicio.split('-').reverse()[0]);
+
+        const dayIndex = weekDays.indexOf(compromisso.dia_compromisso);
+        const hourIndex = dayHours.filter(hour => hour == compromisso.horario_inicio);
+
+        plannerData.value[dayIndex][hourIndex] = compromisso;
+    });
+}
+
+syncPlanner();
+
 function handleCompromissoAdded(compromisso){
     compromisso = computeCompromisso(compromisso);
     loaded_compromissos.value.push(compromisso);
+
+    syncPlanner();
 }
 </script>
 
@@ -139,7 +164,7 @@ function handleCompromissoAdded(compromisso){
                     </div>
                     <div class="space-y-4 transition duration-300" id="card_semanal">
                         <Semanal
-                            :compromissos="loaded_compromissos"
+                            :plannerData="plannerData"
                             :weekDays="weekDays"
                             :dayHours="dayHours"
                             :days="days"

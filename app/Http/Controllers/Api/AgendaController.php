@@ -31,8 +31,18 @@ class AgendaController extends Controller
         $compromisso = new Compromisso();
         $compromisso->user_id = Auth::id();
         $compromisso->titulo = $request->input('titulo');
-        $compromisso->data_inicio = $request->input('data_inicio');
-        $compromisso->data_termino = $request->input('data_termino');
+
+        // Transforme a data de início e término em um formato de data válido
+        $exploded_data_inicio = explode('/', $request->input('data_inicio'));
+        $data_inicio_reversed = array_reverse($exploded_data_inicio);
+        $data_inicio = implode('-', $data_inicio_reversed);
+
+        $exploded_data_termino = explode('/', $request->input('data_termino'));
+        $data_termino_reversed = array_reverse($exploded_data_termino);
+        $data_termino = implode('-', $data_termino_reversed);
+
+        $compromisso->data_inicio = date($data_inicio);
+        $compromisso->data_termino = date($data_termino);
         $compromisso->horario_inicio = $request->input('horario_inicio');
         $compromisso->horario_termino = $request->input('horario_termino');
         $compromisso->cor = $request->input('cor');

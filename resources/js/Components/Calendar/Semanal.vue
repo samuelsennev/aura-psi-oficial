@@ -13,7 +13,7 @@ import Compromisso from '@/Components/Calendar/Compromisso.vue';
 const semanaEmits = defineEmits(['added']);
 
 const props = defineProps({
-    compromissos: Object,
+    plannerData: Object,
     weekDays: Array,
     days: Array,
     dayHours: Array,
@@ -21,9 +21,6 @@ const props = defineProps({
 
 const currentYear = dayjs().year()
 const currentMonth = Number(dayjs().month() + 1) < 10 ? '0' + Number(dayjs().month() + 1) : Number(dayjs().month());
-const currentDay = Number(dayjs().date()) < 10 ? '0' + Number(dayjs().date()) : Number(dayjs().date());
-
-var loaded_compromissos = props.compromissos;
 
 const showAddFormModal = ref(false);
 const formAddCompromisso = useForm({
@@ -61,7 +58,7 @@ const submitCompromisso = () => {
             showAddFormModal.value = false;
             formAddCompromisso.reset();
 
-            // Atualizar a lista de loaded_compromissos
+            // Atualizar a lista de compromissos
             semanaEmits('added', response.data.compromisso_adicionado);
         } else {
             formAddCompromisso.errors = response.data.errors;
@@ -81,23 +78,6 @@ function errorFormat(errors) {
 const horariosTermino = ref(props.dayHours);
 watch(() => formAddCompromisso.horario_inicio, (value) => {
     horariosTermino.value = props.dayHours.slice(value + 1, props.dayHours.length);
-});
-
-const plannerData = ref({});
-
-props.weekDays.forEach((_, index) => {
-    plannerData.value[index] = {};
-
-    props.dayHours.forEach((hour) => {
-        plannerData.value[index][hour] = {};
-    });
-});
-
-loaded_compromissos.forEach((compromisso) => {
-    const dayIndex = props.weekDays.indexOf(compromisso.dia_compromisso);
-    const hourIndex = props.dayHours.filter(hour => hour == compromisso.horario_inicio);
-
-    plannerData.value[dayIndex][hourIndex] = compromisso;
 });
 </script>
 
@@ -239,4 +219,3 @@ loaded_compromissos.forEach((compromisso) => {
         </table>
     </div>
 </template>
-
