@@ -2,7 +2,7 @@
 import AppLayout from '@/Layouts/AppLayout.vue';
 import Diario from '@/Components/Calendar/Diario.vue';
 import Semanal from '@/Components/Calendar/Semanal.vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import dayjs from 'dayjs';
 import weekday from 'dayjs/plugin/weekday';
 import weekOfYear from 'dayjs/plugin/weekOfYear';
@@ -18,19 +18,24 @@ const startOfWeek = dayjs().weekday(0).date();
 const endOfWeek = dayjs().weekday(6).date();
 const days = ['Dom.', 'Seg.', 'Ter.', 'Qua.', 'Qui.', 'Sex.', 'Sáb.'];
 
-const weekDays = [];
-for (let i = startOfWeek; i <= endOfWeek; i++) {
-    weekDays.push(i);
-}
-
-const dayHours = [];
-for (let i = 4; i <= 24; i++){
-    if (i < 10){
-        i = `0${i}`;
+const weekDays = computed(() => {
+    const dias = [];
+    for (let i = startOfWeek; i <= endOfWeek; i++) {
+        dias.push(i);
     }
+    return dias;
+});
 
-    dayHours.push(i.toString() + ':00');
-}
+const dayHours = computed(() => {
+    const hours = [];
+    for (let i = 4; i <= 24; i++) {
+        if (i < 10) {
+            i = `0${i}`;
+        }
+        hours.push(i.toString() + ':00');
+    }
+    return hours;
+});
 
 function showCard(card_name){
     const cards = document.getElementById('cards').children;
@@ -71,73 +76,91 @@ function showCard(card_name){
     }
 }
 
-var loaded_compromissos = ref(props.compromissos);
+var loaded_compromissos = Object.values(props.compromissos);
 
+// Realizar a computação do compromisso para que ele seja exibido corretamente no planner
 function computeCompromisso(compromisso){
-    let dia_compromisso = compromisso.data_inicio.split('/')[0];
-    let index = Object.values(weekDays).indexOf(Number(dia_compromisso));
+    let dia_compromisso = compromisso.data_inicio.split('-').reverse()[0];
+    let index = Object.values(weekDays.value).indexOf(Number(dia_compromisso));
 
-    compromisso.dia_compromisso = weekDays[index];
+    compromisso.dia_compromisso = weekDays.value[index];
 
     let diff_hora = Number(compromisso.horario_termino) - Number(compromisso.horario_inicio);
 
+    // Adiciona cópias do "card" do compromisso à loaded_compromissos com base na duracao do compromisso
+    // A quantidade de cards adicionados é igual a quantidade de horas inteiras que o compromisso dura
     for (let i = 1; i < diff_hora; i++) {
         let extensao_compromisso = {
             ...compromisso,
-            horario_inicio: dayHours[Number(compromisso.horario_inicio) + i],
-            horario_termino: dayHours[Number(compromisso.horario_inicio) + i + 1],
+            horario_inicio: dayHours.value[Number(compromisso.horario_inicio) + i],
+            horario_termino: dayHours.value[Number(compromisso.horario_inicio) + i + 1],
         };
-        loaded_compromissos.value.push(extensao_compromisso)
+
+        loaded_compromissos[loaded_compromissos.length] = extensao_compromisso;
     }
 
+    // Ajusta o horário de início e término do compromisso
     let index_hora_inicio = Number(compromisso.horario_inicio);
-    compromisso.horario_inicio = dayHours[index_hora_inicio];
+    compromisso.horario_inicio = dayHours.value[index_hora_inicio];
 
+    // Ajusta o horário de término do compromisso
     let index_hora_termino = Number(compromisso.horario_termino);
-    compromisso.horario_termino = dayHours[index_hora_termino];
+    compromisso.horario_termino = dayHours.value[index_hora_termino];
 
     return compromisso;
 }
 
-loaded_compromissos.value.forEach(compromisso => {
-    compromisso = computeCompromisso(compromisso);
-});
+// Computa os compromissos carregados
+for (let i = 0; i < loaded_compromissos.length; i++) {
+    loaded_compromissos[i] = computeCompromisso(loaded_compromissos[i]);
+}
 
 const plannerData = ref({});
 
-const syncPlanner = () => {
-    weekDays.forEach((_, index) => {
+// Sincroniza os compromissos carregados com o planner -> { dia (0 - 6): { hora (04 - 24): compromisso (object) }
+function syncPlanner(){
+    // Cria a primeira e a segunda camada do planner
+    weekDays.value.forEach((_, index) => {
         plannerData.value[index] = {};
 
-        dayHours.forEach((hour) => {
+        dayHours.value.forEach((hour) => {
+            // index: 0 a 6; hour: 04 a 24
             plannerData.value[index][hour] = {};
         });
     });
 
-    loaded_compromissos.value.forEach((compromisso) => {
-        compromisso.dia_compromisso = Number(compromisso.data_inicio.split('-').reverse()[0]);
+    // Preenche o planner com os compromissos carregados, se houver (terceira camada)
+    for (let i = 0; i < loaded_compromissos.length; i++) {
+        let compromisso = loaded_compromissos[i];
 
-        const dayIndex = weekDays.indexOf(compromisso.dia_compromisso);
-        const hourIndex = dayHours.filter(hour => hour == compromisso.horario_inicio);
+        let dia = weekDays.value.indexOf(compromisso.dia_compromisso);
+        let hora_inicio = dayHours.value.filter(hour => hour == compromisso.horario_inicio);
 
-        plannerData.value[dayIndex][hourIndex] = compromisso;
-    });
+        plannerData.value[dia][hora_inicio] = compromisso;
+    }
 }
 
 syncPlanner();
 
-function handleCompromissoAdded(compromisso){
+// Eventos de adição e atualização de compromissos
+const handleCompromissoAdded = (compromisso) => {
     compromisso = computeCompromisso(compromisso);
-    loaded_compromissos.value.push(compromisso);
-
+    loaded_compromissos[loaded_compromissos.length] = compromisso;
     syncPlanner();
 }
 
+// Evento de atualização de compromissos
 const handleCompromissoUpdated = (compromisso_atualizado) => {
-    loaded_compromissos.value = loaded_compromissos.value.filter(compromisso => compromisso.id != compromisso_atualizado.id);
-    compromisso_atualizado = computeCompromisso(compromisso_atualizado);
-    loaded_compromissos.value.push(compromisso_atualizado);
+    // Remove o compromisso antigo e adiciona o compromisso atualizado
+    for (let i = 0; i < loaded_compromissos.length; i++) {
+        if (loaded_compromissos[i].id == compromisso_atualizado.id) {
+            loaded_compromissos.splice(i, 1);
+            break;
+        }
+    }
 
+    compromisso_atualizado = computeCompromisso(compromisso_atualizado);
+    loaded_compromissos[loaded_compromissos.length] = compromisso_atualizado;
     syncPlanner();
 }
 </script>

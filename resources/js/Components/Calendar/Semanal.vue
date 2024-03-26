@@ -44,12 +44,6 @@ const openFormCompromisso = (hour, day) => {
     showAddFormModal.value = true;
 }
 
-const closeFormEditCompromisso = () => {
-    showAddFormModal.value = false;
-    formAddCompromisso.reset();
-    formAddCompromisso.errors = {};
-};
-
 const submitCompromisso = () => {
     axios.post(route('api.add.compromisso'), {
         titulo: formAddCompromisso.titulo,
