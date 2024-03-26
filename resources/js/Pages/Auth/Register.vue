@@ -59,7 +59,6 @@ const submit = () => {
                     type="text"
                     class="mt-1 block w-full"
                     required
-                    autofocus
                     autocomplete="data_nascimento"
                 />
                 <InputError class="mt-2" :message="form.errors.data_nascimento" />
@@ -87,7 +86,6 @@ const submit = () => {
                     type="text"
                     class="mt-1 block w-full"
                     required
-                    autofocus
                     autocomplete="cpf"
                 />
                 <InputError class="mt-2" :message="form.errors.cpf" />
@@ -101,7 +99,6 @@ const submit = () => {
                     type="text"
                     class="mt-1 block w-full"
                     required
-                    autofocus
                     maxlength="7"
                     autocomplete="crp"
                 />
@@ -117,7 +114,6 @@ const submit = () => {
                     type="text"
                     class="mt-1 block w-full"
                     required
-                    autofocus
                     autocomplete="telefone"
                 />
                 <InputError class="mt-2" :message="form.errors.telefone" />
@@ -132,7 +128,6 @@ const submit = () => {
                         type="text"
                         class="mt-1 block w-full"
                         required
-                        autofocus
                         autocomplete="cidade"
                     />
                     <InputError class="mt-2" :message="form.errors.cidade" />
@@ -145,7 +140,6 @@ const submit = () => {
                         type="text"
                         class="mt-1 block w-full"
                         required
-                        autofocus
                         autocomplete="estado"
                     />
                     <InputError class="mt-2" :message="form.errors.estado" />
