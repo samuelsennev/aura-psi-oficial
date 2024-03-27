@@ -29,16 +29,17 @@ const formEditCompromisso = useForm({
 });
 
 const openFormEditCompromisso = (compromisso_id) => {
-    formEditCompromisso.data_inicio = props.compromisso.data_inicio.split('-').reverse().join('/')
-    formEditCompromisso.data_termino = props.compromisso.data_termino.split('-').reverse().join('/')
+    // formEditCompromisso.data_inicio = props.compromisso.data_inicio.split('-').reverse().join('/')
+    // formEditCompromisso.data_termino = props.compromisso.data_termino.split('-').reverse().join('/')
 
-    const hourIndexInicio = Object.values(props.dayHours).indexOf(props.compromisso.horario_inicio);
-    formEditCompromisso.horario_inicio = hourIndexInicio;
+    // const hourIndexInicio = Object.values(props.dayHours).indexOf(props.compromisso.horario_inicio);
+    // formEditCompromisso.horario_inicio = hourIndexInicio;
 
-    const hourIndexTermino = Object.values(props.dayHours).indexOf(props.compromisso.horario_termino);
-    formEditCompromisso.horario_termino = (hourIndexTermino - hourIndexInicio - 1);
+    // const hourIndexTermino = Object.values(props.dayHours).indexOf(props.compromisso.horario_termino);
+    // formEditCompromisso.horario_termino = (hourIndexTermino - hourIndexInicio - 1);
 
-    showEditFormModal.value = true;
+    // showEditFormModal.value = true;
+    console.log(comp)
 };
 
 const closeFormEditCompromisso = () => {

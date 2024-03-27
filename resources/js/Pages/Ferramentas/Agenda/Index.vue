@@ -90,13 +90,12 @@ function computeCompromisso(compromisso){
     // Adiciona cópias do "card" do compromisso à loaded_compromissos com base na duracao do compromisso
     // A quantidade de cards adicionados é igual a quantidade de horas inteiras que o compromisso dura
     for (let i = 1; i < diff_hora; i++) {
-        let extensao_compromisso = {
-            ...compromisso,
-            horario_inicio: dayHours.value[Number(compromisso.horario_inicio) + i],
-            horario_termino: dayHours.value[Number(compromisso.horario_inicio) + i + 1],
-        };
+        // Crie uma copia do compromisso, mas mantenha o formato original de Proxy(Object)
+        let extensao_compromisso = JSON.parse(JSON.stringify(compromisso));
+        extensao_compromisso.horario_inicio = dayHours.value[Number(compromisso.horario_inicio) + i];
+        extensao_compromisso.horario_termino = dayHours.value[Number(compromisso.horario_inicio) + i + 1];
 
-        loaded_compromissos[loaded_compromissos.length] = extensao_compromisso;
+        loaded_compromissos.push(extensao_compromisso);
     }
 
     // Ajusta o horário de início e término do compromisso
@@ -111,9 +110,9 @@ function computeCompromisso(compromisso){
 }
 
 // Computa os compromissos carregados
-for (let i = 0; i < loaded_compromissos.length; i++) {
-    loaded_compromissos[i] = computeCompromisso(loaded_compromissos[i]);
-}
+loaded_compromissos.forEach((compromisso) => {
+    compromisso = computeCompromisso(compromisso);
+});
 
 const plannerData = ref({});
 
@@ -151,16 +150,16 @@ const handleCompromissoAdded = (compromisso) => {
 
 // Evento de atualização de compromissos
 const handleCompromissoUpdated = (compromisso_atualizado) => {
-    // Remove o compromisso antigo e adiciona o compromisso atualizado
-    for (let i = 0; i < loaded_compromissos.length; i++) {
-        if (loaded_compromissos[i].id == compromisso_atualizado.id) {
-            loaded_compromissos.splice(i, 1);
-            break;
-        }
-    }
+    // // Recebe o compromisso editado cru e o computa
+    // compromisso_atualizado = computeCompromisso(compromisso_atualizado);
 
-    compromisso_atualizado = computeCompromisso(compromisso_atualizado);
-    loaded_compromissos[loaded_compromissos.length] = compromisso_atualizado;
+    // // Encontra o compromisso editado na lista de compromissos carregados
+    // let compromisso_index = loaded_compromissos.findIndex((compromisso) => compromisso.id == compromisso_atualizado.id);
+
+    // // Atualiza o compromisso na lista de compromissos carregados
+    // loaded_compromissos[compromisso_index] = compromisso_atualizado;
+
+    console.log(compromisso_atualizado);
     syncPlanner();
 }
 </script>
