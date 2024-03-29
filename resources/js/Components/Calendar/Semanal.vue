@@ -13,7 +13,7 @@ import Compromisso from '@/Components/Calendar/Compromisso.vue';
 const semanaEmits = defineEmits(['added', 'updated']);
 
 const props = defineProps({
-    plannerData: Object,
+    compromissos: Object,
     weekDays: Array,
     days: Array,
     dayHours: Array,
@@ -21,6 +21,87 @@ const props = defineProps({
 
 const currentYear = dayjs().year()
 const currentMonth = Number(dayjs().month() + 1) < 10 ? '0' + Number(dayjs().month() + 1) : Number(dayjs().month());
+
+// Somente para separar os compromissos pai dos filhos (extensões)
+var compromissosPai = ref(Object.values(props.compromissos));
+var base_extensoes = JSON.parse(JSON.stringify(compromissosPai.value));
+
+// Encontra o compromisso pai de um compromisso -> Utilizado para mandar ao Componente Compromisso.vue
+const getCompromissoPai = (compromisso_id) => {
+    let compromisso_pai = compromissosPai.value.find((compromisso) => compromisso.id == compromisso_id);
+    return compromisso_pai;
+}
+
+// Realizar a computação do compromisso para que ele seja exibido corretamente no planner
+function computeCompromisso(compromisso){
+    let dia_compromisso = compromisso.data_inicio.split('-').reverse()[0];
+    let index = Object.values(props.weekDays).indexOf(Number(dia_compromisso));
+
+    compromisso.dia_compromisso = props.weekDays[index];
+
+    // Se a diferença de horário for maior que 1 (default), então o compromisso possui extensões
+    let diff_hora = Number(compromisso.horario_termino) - Number(compromisso.horario_inicio);
+    if(diff_hora < 1){
+        compromisso.horario_inicio = props.dayHours[Number(compromisso.horario_inicio)];
+        compromisso.horario_termino = props.dayHours[Number(compromisso.horario_termino)];
+
+        return {0: compromisso};
+    }
+
+    // Adiciona as extensões do compromisso com base na diferença de horário (2 horas de duração = 2 extensões)
+    let extensao_compromisso = {};
+    for (let i = 0; i <= diff_hora; i++) {
+        extensao_compromisso[i] = JSON.parse(JSON.stringify(compromisso));
+        extensao_compromisso[i].dia_compromisso = props.weekDays[index];
+        extensao_compromisso[i].horario_inicio = props.dayHours[Number(compromisso.horario_inicio) + i];
+        extensao_compromisso[i].horario_termino = props.dayHours[Number(compromisso.horario_inicio)  + i + 1];
+    }
+
+    return extensao_compromisso;
+}
+
+// Gera as extensões dos compromissos
+base_extensoes.forEach((compromisso) => {
+    let computedCompromisso = computeCompromisso(compromisso);
+
+    // Se o compromisso possuir extensões, então adiciona cada extensão ao array de compromissos carregados. Caso contrário, adiciona o compromisso normalmente
+    if(Object.values(computedCompromisso).length > 1){
+        // Remove o compromisso pai da lista de compromissos carregados
+        base_extensoes = base_extensoes.filter((comp) => comp.id != computedCompromisso[0].id);
+
+        for (let i = 0; i < Object.keys(computedCompromisso).length; i++) {
+            base_extensoes[base_extensoes.length] = computedCompromisso[i];
+        }
+    } else {
+        compromisso = computedCompromisso[0];
+    }
+});
+
+var extensoes = base_extensoes;
+
+const plannerData = ref({});
+
+// Sincroniza os compromissos carregados com o planner
+function syncPlanner(){
+    // Cria a primeira e a segunda camada do planner (Dia da Semana e Horário do Dia)
+    props.weekDays.forEach((_, index) => {
+        plannerData.value[index] = {};
+        props.dayHours.forEach((hour) => {
+            plannerData.value[index][hour] = {};
+        });
+    });
+
+    // Adiciona as extensões ao planner de acordo com o dia e horário
+    for (let i = 0; i < extensoes.length; i++) {
+        let compromisso = extensoes[i];
+        let dia = props.weekDays.indexOf(compromisso.dia_compromisso);
+        let hora_inicio = props.dayHours.filter(hour => hour == compromisso.horario_inicio);
+
+        plannerData.value[dia][hora_inicio] = compromisso;
+    }
+}
+
+syncPlanner();
 
 const showAddFormModal = ref(false);
 const formAddCompromisso = useForm({
@@ -34,6 +115,11 @@ const formAddCompromisso = useForm({
     processing: false,
 });
 
+const horariosTermino = ref(props.dayHours);
+watch(() => formAddCompromisso.horario_inicio, (value) => {
+    horariosTermino.value = props.dayHours.slice(value + 1, props.dayHours.length);
+});
+
 const openFormCompromisso = (hour, day) => {
     formAddCompromisso.data_inicio = props.weekDays[day] + '/' + currentMonth + '/' + currentYear;
     formAddCompromisso.data_termino = props.weekDays[day] + '/' + currentMonth + '/' + currentYear;
@@ -44,13 +130,19 @@ const openFormCompromisso = (hour, day) => {
     showAddFormModal.value = true;
 }
 
+const closeFormAddCompromisso = () => {
+    showAddFormModal.value = false;
+    formAddCompromisso.reset();
+    formAddCompromisso.errors = {};
+};
+
 const submitCompromisso = () => {
     axios.post(route('api.add.compromisso'), {
         titulo: formAddCompromisso.titulo,
         data_inicio: formAddCompromisso.data_inicio,
         data_termino: formAddCompromisso.data_termino,
         horario_inicio: formAddCompromisso.horario_inicio,
-        horario_termino: (formAddCompromisso.horario_termino + formAddCompromisso.horario_inicio + 1),
+        horario_termino: (formAddCompromisso.horario_termino + formAddCompromisso.horario_inicio),
         cor: formAddCompromisso.cor,
         recorrencia: formAddCompromisso.recorrencia,
     }).then(response => {
@@ -58,8 +150,15 @@ const submitCompromisso = () => {
             showAddFormModal.value = false;
             formAddCompromisso.reset();
 
-            // Atualizar a lista de compromissos
-            semanaEmits('added', response.data.compromisso_adicionado);
+            // Adicionar à lista dos compromissosPai
+            compromissosPai.value[compromissosPai.value.length] = response.data.compromisso_adicionado;
+
+            // Atualizar a lista de extensoes
+            let computed_compromisso_adicionado = computeCompromisso(response.data.compromisso_adicionado);
+            for(let i = 0; i < Object.keys(computed_compromisso_adicionado).length; i++){
+                extensoes[extensoes.length] = computed_compromisso_adicionado[i];
+            }
+            syncPlanner();
         } else {
             formAddCompromisso.errors = response.data.errors;
         }
@@ -71,18 +170,47 @@ function errorFormat(errors) {
     for (const message in errors) {
         error += errors[message];
     }
-
     return error
 }
 
-const handleCompromissoUpdated = (compromisso) => {
-    semanaEmits('updated', compromisso);
-}
+// Evento de atualização de compromissos
+const handleCompromissoUpdated = (compromisso_atualizado) => {
+    // Atualiza o compromisso pai
+    let old_compromissoPai = compromissosPai.value.find((compromisso) => compromisso.id == compromisso_atualizado.id);
+    let indexPai = compromissosPai.value.indexOf(old_compromissoPai);
 
-const horariosTermino = ref(props.dayHours);
-watch(() => formAddCompromisso.horario_inicio, (value) => {
-    horariosTermino.value = props.dayHours.slice(value + 1, props.dayHours.length);
-});
+    // let proxy_compromisso_atualizado = new Proxy(compromisso_atualizado, {
+    //     get: function(target, prop) {
+    //         return target[prop];
+    //     },
+    //     set: function(target, prop, value) {
+    //         target[prop] = value;
+    //         return true;
+    //     }
+    // });
+
+    // console.log(compromisso_atualizado)
+    compromissosPai.value[indexPai] = compromisso_atualizado;
+    console.log(compromissosPai.value[indexPai])
+
+    // Remover as extensões antigas
+    extensoes = extensoes.filter((extensao) => extensao.id != compromisso_atualizado.id);
+
+    // Adicionar extensões atualizadas
+    let computed_compromisso_atualizado = computeCompromisso(compromisso_atualizado);
+
+    Object.values(computed_compromisso_atualizado).forEach((compromisso) => {
+        extensoes[extensoes.length] = compromisso;
+        // console.log(compromisso)
+    });
+
+    // for(let i = 0; i < Object.keys(computed_compromisso_atualizado).length; i++){
+    //     extensoes[extensoes.length] = computed_compromisso_atualizado[i];
+    //     console.log(compromisso_atualizado[i])
+    // }
+
+    syncPlanner();
+}
 </script>
 
 <template>
@@ -212,7 +340,11 @@ watch(() => formAddCompromisso.horario_inicio, (value) => {
 
                         <!-- Compromissos -->
                         <div v-if="Object.values(data[hour]).length > 0">
-                            <Compromisso :compromisso="data[hour]" :dayHours="dayHours" @updated="handleCompromissoUpdated"/>
+                            <Compromisso
+                                :compromisso="data[hour]"
+                                :compromissoPai="getCompromissoPai(data[hour].id)"
+                                :dayHours="dayHours"
+                                @updated="handleCompromissoUpdated"/>
                         </div>
 
                         <!-- Horário Livre -->

@@ -75,93 +75,6 @@ function showCard(card_name){
         }
     }
 }
-
-var loaded_compromissos = Object.values(props.compromissos);
-
-// Realizar a computação do compromisso para que ele seja exibido corretamente no planner
-function computeCompromisso(compromisso){
-    let dia_compromisso = compromisso.data_inicio.split('-').reverse()[0];
-    let index = Object.values(weekDays.value).indexOf(Number(dia_compromisso));
-
-    compromisso.dia_compromisso = weekDays.value[index];
-
-    let diff_hora = Number(compromisso.horario_termino) - Number(compromisso.horario_inicio);
-
-    // Adiciona cópias do "card" do compromisso à loaded_compromissos com base na duracao do compromisso
-    // A quantidade de cards adicionados é igual a quantidade de horas inteiras que o compromisso dura
-    for (let i = 1; i < diff_hora; i++) {
-        // Crie uma copia do compromisso, mas mantenha o formato original de Proxy(Object)
-        let extensao_compromisso = JSON.parse(JSON.stringify(compromisso));
-        extensao_compromisso.horario_inicio = dayHours.value[Number(compromisso.horario_inicio) + i];
-        extensao_compromisso.horario_termino = dayHours.value[Number(compromisso.horario_inicio) + i + 1];
-
-        loaded_compromissos.push(extensao_compromisso);
-    }
-
-    // Ajusta o horário de início e término do compromisso
-    let index_hora_inicio = Number(compromisso.horario_inicio);
-    compromisso.horario_inicio = dayHours.value[index_hora_inicio];
-
-    // Ajusta o horário de término do compromisso
-    let index_hora_termino = Number(compromisso.horario_termino);
-    compromisso.horario_termino = dayHours.value[index_hora_termino];
-
-    return compromisso;
-}
-
-// Computa os compromissos carregados
-loaded_compromissos.forEach((compromisso) => {
-    compromisso = computeCompromisso(compromisso);
-});
-
-const plannerData = ref({});
-
-// Sincroniza os compromissos carregados com o planner -> { dia (0 - 6): { hora (04 - 24): compromisso (object) }
-function syncPlanner(){
-    // Cria a primeira e a segunda camada do planner
-    weekDays.value.forEach((_, index) => {
-        plannerData.value[index] = {};
-
-        dayHours.value.forEach((hour) => {
-            // index: 0 a 6; hour: 04 a 24
-            plannerData.value[index][hour] = {};
-        });
-    });
-
-    // Preenche o planner com os compromissos carregados, se houver (terceira camada)
-    for (let i = 0; i < loaded_compromissos.length; i++) {
-        let compromisso = loaded_compromissos[i];
-
-        let dia = weekDays.value.indexOf(compromisso.dia_compromisso);
-        let hora_inicio = dayHours.value.filter(hour => hour == compromisso.horario_inicio);
-
-        plannerData.value[dia][hora_inicio] = compromisso;
-    }
-}
-
-syncPlanner();
-
-// Eventos de adição e atualização de compromissos
-const handleCompromissoAdded = (compromisso) => {
-    compromisso = computeCompromisso(compromisso);
-    loaded_compromissos[loaded_compromissos.length] = compromisso;
-    syncPlanner();
-}
-
-// Evento de atualização de compromissos
-const handleCompromissoUpdated = (compromisso_atualizado) => {
-    // // Recebe o compromisso editado cru e o computa
-    // compromisso_atualizado = computeCompromisso(compromisso_atualizado);
-
-    // // Encontra o compromisso editado na lista de compromissos carregados
-    // let compromisso_index = loaded_compromissos.findIndex((compromisso) => compromisso.id == compromisso_atualizado.id);
-
-    // // Atualiza o compromisso na lista de compromissos carregados
-    // loaded_compromissos[compromisso_index] = compromisso_atualizado;
-
-    console.log(compromisso_atualizado);
-    syncPlanner();
-}
 </script>
 
 <template>
@@ -194,12 +107,10 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
                     </div>
                     <div class="space-y-4 transition duration-300" id="card_semanal">
                         <Semanal
-                            :plannerData="plannerData"
+                            :compromissos="compromissos"
                             :weekDays="weekDays"
                             :dayHours="dayHours"
                             :days="days"
-                            @added="handleCompromissoAdded"
-                            @updated="handleCompromissoUpdated"
                         />
                     </div>
                     <div class="space-y-4 hidden transition duration-300" id="card_mensal">

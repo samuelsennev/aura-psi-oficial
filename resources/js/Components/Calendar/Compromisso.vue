@@ -9,37 +9,38 @@ import TextInput from '@/Components/TextInput.vue';
 
 const props = defineProps({
     compromisso: Object,
+    compromissoPai: Object,
     dayHours: Array,
 });
 
 const compromissoEmits = defineEmits(['updated']);
 
 var comp = props.compromisso;
+var compPai = props.compromissoPai;
 const showEditFormModal = ref(false);
 
 const formEditCompromisso = useForm({
-    titulo: props.compromisso.titulo,
-    data_inicio: props.compromisso.data_inicio,
-    data_termino: props.compromisso.data_termino,
-    horario_inicio: props.compromisso.horario_inicio,
-    horario_termino: props.compromisso.horario_termino,
-    cor: props.compromisso.cor,
-    recorrencia: props.compromisso.recorrencia,
+    titulo: compPai.titulo,
+    data_inicio: compPai.data_inicio.split('-').reverse().join('/'),
+    data_termino: compPai.data_termino.split('-').reverse().join('/'),
+    horario_inicio: '',
+    horario_termino: '',
+    cor: compPai.cor,
+    recorrencia: compPai.recorrencia,
     processing: false,
 });
 
-const openFormEditCompromisso = (compromisso_id) => {
-    // formEditCompromisso.data_inicio = props.compromisso.data_inicio.split('-').reverse().join('/')
-    // formEditCompromisso.data_termino = props.compromisso.data_termino.split('-').reverse().join('/')
+var horariosTermino = props.dayHours;
+watch(() => formEditCompromisso.horario_inicio, (value) => {
+    horariosTermino = props.dayHours.slice(value + 1);
+});
 
-    // const hourIndexInicio = Object.values(props.dayHours).indexOf(props.compromisso.horario_inicio);
-    // formEditCompromisso.horario_inicio = hourIndexInicio;
+const openFormEditCompromisso = () => {
+    console.log(comp.horario_inicio, comp.horario_termino)
+    formEditCompromisso.horario_inicio = compPai.horario_inicio;
+    formEditCompromisso.horario_termino = compPai.horario_termino;
 
-    // const hourIndexTermino = Object.values(props.dayHours).indexOf(props.compromisso.horario_termino);
-    // formEditCompromisso.horario_termino = (hourIndexTermino - hourIndexInicio - 1);
-
-    // showEditFormModal.value = true;
-    console.log(comp)
+    showEditFormModal.value = true;
 };
 
 const closeFormEditCompromisso = () => {
@@ -56,7 +57,7 @@ const updateCompromisso = () => {
         data_inicio: formEditCompromisso.data_inicio,
         data_termino: formEditCompromisso.data_termino,
         horario_inicio: formEditCompromisso.horario_inicio,
-        horario_termino: (formEditCompromisso.horario_termino + formEditCompromisso.horario_inicio + 1),
+        horario_termino: formEditCompromisso.horario_termino,
         cor: formEditCompromisso.cor,
         recorrencia: formEditCompromisso.recorrencia,
     }).then(response => {
@@ -65,6 +66,7 @@ const updateCompromisso = () => {
             formEditCompromisso.reset();
 
             compromissoEmits('updated', response.data.compromisso_atualizado);
+            compPai = response.data.compromisso_atualizado;
         } else {
             formEditCompromisso.errors = response.data.errors;
         }
@@ -81,11 +83,6 @@ function errorFormat(errors) {
 
     return error
 }
-
-const horariosTermino = ref(props.dayHours);
-watch(() => formEditCompromisso.horario_inicio, (value) => {
-    horariosTermino.value = props.dayHours.slice(value + 1, props.dayHours.length);
-});
 </script>
 
 <template>
@@ -192,7 +189,7 @@ watch(() => formEditCompromisso.horario_inicio, (value) => {
         </div>
     </Modal>
 
-    <button @click="openFormEditCompromisso(comp.id)"
+    <button @click="openFormEditCompromisso()"
         class="w-full text-center text-xs sm:text-sm text-white p-3 rounded-md shadow-md hover:opacity-50 transition duration-300"
         :style="'background-color: ' + comp.cor">
             <p>{{ comp.titulo }}</p>
