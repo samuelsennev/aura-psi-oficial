@@ -10,6 +10,23 @@ use Illuminate\Support\Facades\Validator;
 
 class AgendaController extends Controller
 {
+    public function getCompromisso($id_compromisso)
+    {
+        $compromisso = Compromisso::find($id_compromisso);
+
+        if(!$compromisso){
+            return response()->json([
+                'message' => 'Compromisso não encontrado!',
+                'status' => 'error'
+            ], 404);
+        }
+
+        return response()->json([
+            'compromisso' => $compromisso,
+            'status' => 'success'
+        ], 200);
+    }
+
     public function storeCompromisso(Request $request)
     {
         $errors = Validator::make($request->all(), [
@@ -141,17 +158,6 @@ class AgendaController extends Controller
             ], 200);
         }
 
-        // Verificar se a hora de início é maior que a hora de término
-        if($request->input('horario_inicio') > $request->input('horario_termino')){
-            return response()->json([
-                'errors' => [
-                    'horario_inicio' => 'O horário de início não pode ser maior que o horário de término!',
-                    'horario_termino' => 'O horário de término não pode ser menor que o horário de início!'
-                ],
-                'status' => 'error'
-            ], 200);
-        }
-
         // Verificar se já existe algum outro compromisso adicionado com a mesma data e horário
         $compromisso_existente = Compromisso::where('data_inicio', date($data_inicio))
             ->where('horario_inicio', $request->input('horario_inicio'))
@@ -170,6 +176,28 @@ class AgendaController extends Controller
             ], 200);
         }
 
+        // Verificar se a hora de início é maior que a hora de término
+        $horario_inicio = $request->input('horario_inicio');
+        $horario_termino = $request->input('horario_termino');
+
+        if(intval($horario_inicio) > intval($horario_termino)){
+            return response()->json([
+                'errors' => [
+                    'horario_inicio' => 'O horário de início não pode ser maior que o horário de término!',
+                    'horario_termino' => 'O horário de término não pode ser menor que o horário de início!'
+                ],
+                'status' => 'error'
+            ], 200);
+        } elseif($horario_inicio == $horario_termino){
+            return response()->json([
+                'errors' => [
+                    'horario_inicio' => 'O horário de início não pode ser igual ao horário de término!',
+                    'horario_termino' => 'O horário de término não pode ser igual ao horário de início!'
+                ],
+                'status' => 'error'
+            ], 200);
+        }
+
         $compromisso->titulo = $request->input('titulo');
         $compromisso->data_inicio = date($data_inicio);
         $compromisso->data_termino = date($data_termino);
@@ -177,12 +205,11 @@ class AgendaController extends Controller
         $compromisso->horario_termino = $request->input('horario_termino');
         $compromisso->cor = $request->input('cor');
         $compromisso->recorrencia = $request->input('recorrencia');
-        $compromisso->update();
+        $compromisso->save();
 
         return response()->json([
             'message' => 'Compromisso atualizado com sucesso!',
             'status' => 'success',
-            'compromisso_atualizado' => $compromisso
         ], 200);
     }
 

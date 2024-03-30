@@ -117,7 +117,7 @@ class FinanceiroController extends Controller
         $entrada->year = $exploded_date[2];
         $entrada->valor = $valor_formatted;
         $entrada->status = $request->input('status');
-        $entrada->update();
+        $entrada->save();
 
         return response()->json([
             'message' => 'Entrada atualizada com sucesso!',
@@ -160,7 +160,7 @@ class FinanceiroController extends Controller
         $saida->year = $exploded_date[2];
         $saida->valor = $valor_formatted;
         $saida->status = $request->input('status');
-        $saida->update();
+        $saida->save();
 
         return response()->json([
             'message' => 'Saída atualizada com sucesso!',

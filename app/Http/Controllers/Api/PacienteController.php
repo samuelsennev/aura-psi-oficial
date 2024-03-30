@@ -98,7 +98,7 @@ class PacienteController extends Controller
         $paciente->celular = $request->input('celular');
         $paciente->profissao = $request->input('profissao');
         $paciente->nivel_escolaridade = $request->input('nivel_escolaridade');
-        $paciente->update();
+        $paciente->save();
 
         return response()->json([
             'message' => 'Paciente atualizado com sucesso!',
@@ -191,7 +191,7 @@ class PacienteController extends Controller
         }
 
         $anotacao->conteudo_anotacao = $request->input('conteudo_anotacao');
-        $anotacao->update();
+        $anotacao->save();
 
         return response()->json([
             'message' => 'Anotação atualizada com sucesso!',
@@ -279,7 +279,7 @@ class PacienteController extends Controller
         }
 
         $sessao->titulo = $request->input('titulo');
-        $sessao->update();
+        $sessao->save();
 
         return response()->json([
             'message' => 'Sessão atualizada com sucesso!',
@@ -369,7 +369,7 @@ class PacienteController extends Controller
         }
 
         $anotacao->conteudo = $request->input('conteudo_anotacao');
-        $anotacao->update();
+        $anotacao->save();
 
         return response()->json([
             'message' => 'Anotação atualizada com sucesso!',

@@ -1,11 +1,12 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { ref } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import Modal from '@/Components/Modal.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
+import axios from 'axios';
 
 const props = defineProps({
     compromisso: Object,
@@ -15,33 +16,22 @@ const props = defineProps({
 
 const compromissoEmits = defineEmits(['updated']);
 
-var comp = props.compromisso;
-var compPai = props.compromissoPai;
 const showEditFormModal = ref(false);
+const openFormCompromisso = () => {
+    showEditFormModal.value = true;
+};
 
+var compPai = props.compromissoPai;
 const formEditCompromisso = useForm({
     titulo: compPai.titulo,
     data_inicio: compPai.data_inicio.split('-').reverse().join('/'),
     data_termino: compPai.data_termino.split('-').reverse().join('/'),
-    horario_inicio: '',
-    horario_termino: '',
+    horario_inicio: compPai.horario_inicio,
+    horario_termino: compPai.horario_termino,
     cor: compPai.cor,
     recorrencia: compPai.recorrencia,
     processing: false,
 });
-
-var horariosTermino = props.dayHours;
-watch(() => formEditCompromisso.horario_inicio, (value) => {
-    horariosTermino = props.dayHours.slice(value + 1);
-});
-
-const openFormEditCompromisso = () => {
-    console.log(comp.horario_inicio, comp.horario_termino)
-    formEditCompromisso.horario_inicio = compPai.horario_inicio;
-    formEditCompromisso.horario_termino = compPai.horario_termino;
-
-    showEditFormModal.value = true;
-};
 
 const closeFormEditCompromisso = () => {
     showEditFormModal.value = false;
@@ -63,13 +53,13 @@ const updateCompromisso = () => {
     }).then(response => {
         if(response.data.status == 'success') {
             showEditFormModal.value = false;
-            formEditCompromisso.reset();
-
-            compromissoEmits('updated', response.data.compromisso_atualizado);
-            compPai = response.data.compromisso_atualizado;
         } else {
             formEditCompromisso.errors = response.data.errors;
         }
+    });
+
+    axios.get(route('api.get.compromisso', props.compromisso.id)).then(response => {
+        compromissoEmits('updated', response.data.compromisso);
     });
 
     formEditCompromisso.processing = false;
@@ -149,7 +139,7 @@ function errorFormat(errors) {
                     <div>
                         <InputLabel for="horario_termino" value="Horário de Término" />
                         <select v-model="formEditCompromisso.horario_termino" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
-                            <option v-for="(hour, index) in horariosTermino" :key="hour" :value="index">
+                            <option v-for="(hour, index) in dayHours" :key="hour" :value="index">
                                 {{ hour }}
                             </option>
                         </select>
@@ -189,9 +179,9 @@ function errorFormat(errors) {
         </div>
     </Modal>
 
-    <button @click="openFormEditCompromisso()"
+    <button @click="openFormCompromisso"
         class="w-full text-center text-xs sm:text-sm text-white p-3 rounded-md shadow-md hover:opacity-50 transition duration-300"
-        :style="'background-color: ' + comp.cor">
-            <p>{{ comp.titulo }}</p>
+        :style="'background-color: ' + compromisso.cor">
+            <p>{{ compromisso.titulo }}</p>
     </button>
 </template>
