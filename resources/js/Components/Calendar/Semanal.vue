@@ -154,6 +154,7 @@ const submitCompromisso = () => {
             for(let i = 0; i < Object.keys(computed_compromisso_adicionado).length; i++){
                 extensoes[extensoes.length] = computed_compromisso_adicionado[i];
             }
+
             syncPlanner();
         } else {
             formAddCompromisso.errors = response.data.errors;
@@ -180,7 +181,9 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
     // Remover as extensões antigas
     extensoes = extensoes.filter((extensao) => extensao.id != compromisso_atualizado.id);
 
-    let computed_compromisso_atualizado = computeCompromisso(compromisso_atualizado);
+    // Copiar o compromisso para manipulação
+    let compromisso_atualizado_copy = JSON.parse(JSON.stringify(compromisso_atualizado));
+    let computed_compromisso_atualizado = computeCompromisso(compromisso_atualizado_copy);
     Object.values(computed_compromisso_atualizado).forEach((compromisso) => {
         extensoes[extensoes.length] = compromisso;
     });

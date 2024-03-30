@@ -35,7 +35,6 @@ const formEditCompromisso = useForm({
 
 const closeFormEditCompromisso = () => {
     showEditFormModal.value = false;
-    formEditCompromisso.reset();
     formEditCompromisso.errors = {};
 };
 
@@ -52,14 +51,14 @@ const updateCompromisso = () => {
         recorrencia: formEditCompromisso.recorrencia,
     }).then(response => {
         if(response.data.status == 'success') {
-            showEditFormModal.value = false;
+            axios.get(route('api.get.compromisso', props.compromisso.id)).then(response => {
+                compPai = response.data.compromisso;
+                compromissoEmits('updated', compPai);
+            });
+            closeFormEditCompromisso();
         } else {
             formEditCompromisso.errors = response.data.errors;
         }
-    });
-
-    axios.get(route('api.get.compromisso', props.compromisso.id)).then(response => {
-        compromissoEmits('updated', response.data.compromisso);
     });
 
     formEditCompromisso.processing = false;
@@ -70,7 +69,6 @@ function errorFormat(errors) {
     for (const message in errors) {
         error += errors[message];
     }
-
     return error
 }
 </script>
