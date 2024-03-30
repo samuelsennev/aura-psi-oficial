@@ -146,16 +146,20 @@ const submitCompromisso = () => {
             showAddFormModal.value = false;
             formAddCompromisso.reset();
 
-            // Adicionar à lista dos compromissosPai
-            compromissosPai.value[compromissosPai.value.length] = response.data.compromisso_adicionado;
+            axios.get(route('api.get.compromisso', response.data.compromisso_adicionado.id)).then(response => {
+                // Adicionar à lista dos compromissosPai
+                let compromisso = response.data.compromisso;
+                compromissosPai.value[compromissosPai.value.length] = compromisso;
 
-            // Atualizar a lista de extensoes
-            let computed_compromisso_adicionado = computeCompromisso(response.data.compromisso_adicionado);
-            for(let i = 0; i < Object.keys(computed_compromisso_adicionado).length; i++){
-                extensoes[extensoes.length] = computed_compromisso_adicionado[i];
-            }
+                // Atualizar a lista de extensoes
+                let compromisso_copy = JSON.parse(JSON.stringify(compromisso));
+                let computed_compromisso_adicionado = computeCompromisso(compromisso_copy);
+                for(let i = 0; i < Object.keys(computed_compromisso_adicionado).length; i++){
+                    extensoes[extensoes.length] = computed_compromisso_adicionado[i];
+                }
 
-            syncPlanner();
+                syncPlanner();
+            });
         } else {
             formAddCompromisso.errors = response.data.errors;
         }
