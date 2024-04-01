@@ -19,8 +19,7 @@ const props = defineProps({
     dayHours: Array,
 });
 
-const currentYear = dayjs().year()
-const currentMonth = Number(dayjs().month() + 1) < 10 ? '0' + Number(dayjs().month() + 1) : Number(dayjs().month());
+const currentYear = dayjs().year();
 
 // Somente para separar os compromissos pai dos filhos (extensões)
 var compromissosPai = ref(Object.values(props.compromissos));
@@ -34,16 +33,12 @@ const getCompromissoPai = (compromisso_id) => {
 
 // Realizar a computação do compromisso para que ele seja exibido corretamente no planner
 function computeCompromisso(compromisso){
-    let dia_compromisso = compromisso.data_inicio.split('-').reverse()[0];
-    let index = Object.values(props.weekDays).indexOf(dia_compromisso);
-
-    compromisso.dia_compromisso = props.weekDays[index];
-
     // Se a diferença de horário for maior que 1 (default), então o compromisso possui extensões
     let diff_hora = compromisso.horario_termino - compromisso.horario_inicio;
+
     if(diff_hora < 2){
-        compromisso.horario_inicio = props.dayHours[Number(compromisso.horario_inicio)];
-        compromisso.horario_termino = props.dayHours[Number(compromisso.horario_termino)];
+        compromisso.horario_inicio = props.dayHours[compromisso.horario_inicio];
+        compromisso.horario_termino = props.dayHours[compromisso.horario_termino];
 
         return {0: compromisso};
     }
@@ -52,9 +47,8 @@ function computeCompromisso(compromisso){
     let extensao_compromisso = {};
     for (let i = 0; i < diff_hora; i++) {
         extensao_compromisso[i] = JSON.parse(JSON.stringify(compromisso));
-        extensao_compromisso[i].dia_compromisso = props.weekDays[index];
-        extensao_compromisso[i].horario_inicio = props.dayHours[Number(compromisso.horario_inicio) + i];
-        extensao_compromisso[i].horario_termino = props.dayHours[Number(compromisso.horario_inicio) + i + 1];
+        extensao_compromisso[i].horario_inicio = props.dayHours[compromisso.horario_inicio + i];
+        extensao_compromisso[i].horario_termino = props.dayHours[compromisso.horario_inicio + i + 1];
     }
 
     return extensao_compromisso;
@@ -94,11 +88,12 @@ function syncPlanner(){
     // Adiciona as extensões ao planner de acordo com o dia e horário
     for (let i = 0; i < extensoes.length; i++) {
         let compromisso = extensoes[i];
-        let dia = props.weekDays.indexOf(compromisso.dia_compromisso);
+        let dia = props.weekDays.indexOf(compromisso.data_inicio.split('-').reverse()[0]);
         let hora_inicio = props.dayHours.filter(hour => hour == compromisso.horario_inicio);
 
         plannerData.value[dia][hora_inicio] = compromisso;
     }
+    // console.log(plannerData.value)
 }
 
 syncPlanner();
@@ -107,7 +102,7 @@ const showAddFormModal = ref(false);
 const formAddCompromisso = useForm({
     titulo: '',
     data_inicio: '',
-    data_termino: '',
+    // data_termino: '',
     horario_inicio: '',
     horario_termino: '',
     cor: '#2563eb',
@@ -118,8 +113,10 @@ const formAddCompromisso = useForm({
 const horariosTermino = ref(props.dayHours);
 
 const openFormCompromisso = (hour, day) => {
-    formAddCompromisso.data_inicio = props.weekDays[day] + '/' + currentMonth + '/' + currentYear;
-    formAddCompromisso.data_termino = props.weekDays[day] + '/' + currentMonth + '/' + currentYear;
+    // Adicionar a data de inicio e termino do formulário com base no dia escolhido. Se o dia for referente ao mês anterior, então adicionar o mês anterior
+    let day_month = Number(day) < dayjs().date() ? Number(dayjs().month()) : Number(dayjs().month()) + 1;
+    day_month = day_month < 10 ? '0' + day_month : day_month;
+    formAddCompromisso.data_inicio = props.weekDays[day] + '/' + day_month + '/' + currentYear;
 
     const hourIndex = Object.values(props.dayHours).indexOf(hour);
     formAddCompromisso.horario_inicio = hourIndex;
@@ -137,7 +134,7 @@ const submitCompromisso = () => {
     axios.post(route('api.add.compromisso'), {
         titulo: formAddCompromisso.titulo,
         data_inicio: formAddCompromisso.data_inicio,
-        data_termino: formAddCompromisso.data_termino,
+        // data_termino: formAddCompromisso.data_termino,
         horario_inicio: formAddCompromisso.horario_inicio,
         horario_termino: formAddCompromisso.horario_termino,
         cor: formAddCompromisso.cor,
@@ -219,19 +216,19 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
                     </div>
 
                     <!-- Data de Início & Término -->
-                    <div class="w-full grid grid-cols-2 gap-2">
-                        <div>
-                            <InputLabel for="data_inicio" value="Data de Início" />
-                            <TextInput
-                                id="data_inicio"
-                                v-model="formAddCompromisso.data_inicio"
-                                type="text"
-                                class="mt-1 block w-full"
-                                v-mask-date.br
-                                required
-                            />
-                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.data_inicio)" />
-                        </div>
+                    <div>
+                        <InputLabel for="data_inicio" value="Data de Início" />
+                        <TextInput
+                            id="data_inicio"
+                            v-model="formAddCompromisso.data_inicio"
+                            type="text"
+                            class="mt-1 block w-full"
+                            v-mask-date.br
+                            required
+                        />
+                        <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.data_inicio)" />
+                    </div>
+                    <!-- <div class="w-full grid grid-cols-2 gap-2">
 
                         <div>
                             <InputLabel for="data_termino" value="Data de Término" />
@@ -245,7 +242,7 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
                             />
                             <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.data_termino)" />
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- Horário de Início & Término -->
                     <div class="w-full grid grid-cols-2 gap-2">

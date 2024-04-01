@@ -30,7 +30,7 @@ class PageController extends Controller
 
     public function agenda(){
         $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())
-                                        ->where('data_inicio', '>=', date('Y-m-d', strtotime('this sunday')))
+                                        ->where('data_inicio', '>=', date('Y-m-d', strtotime('last sunday')))
                                         ->where('data_termino', '<=', date('Y-m-d', strtotime('this saturday')));
 
         return Inertia::render('Ferramentas/Agenda/Index', [

@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('titulo');
             $table->date('data_inicio');
             $table->date('data_termino');
-            $table->string('horario_inicio');
-            $table->string('horario_termino');
+            $table->integer('horario_inicio');
+            $table->integer('horario_termino');
             $table->string('cor');
             $table->string('recorrencia');
             $table->timestamps();

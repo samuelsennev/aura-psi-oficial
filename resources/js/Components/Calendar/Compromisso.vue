@@ -25,7 +25,7 @@ var compPai = props.compromissoPai;
 const formEditCompromisso = useForm({
     titulo: compPai.titulo,
     data_inicio: compPai.data_inicio.split('-').reverse().join('/'),
-    data_termino: compPai.data_termino.split('-').reverse().join('/'),
+    // data_termino: compPai.data_termino.split('-').reverse().join('/'),
     horario_inicio: compPai.horario_inicio,
     horario_termino: compPai.horario_termino,
     cor: compPai.cor,
@@ -36,6 +36,7 @@ const formEditCompromisso = useForm({
 const closeFormEditCompromisso = () => {
     showEditFormModal.value = false;
     formEditCompromisso.errors = {};
+    formEditCompromisso.reset();
 };
 
 const updateCompromisso = () => {
@@ -44,7 +45,7 @@ const updateCompromisso = () => {
     axios.put(route('api.update.compromisso', props.compromisso.id), {
         titulo: formEditCompromisso.titulo,
         data_inicio: formEditCompromisso.data_inicio,
-        data_termino: formEditCompromisso.data_termino,
+        // data_termino: formEditCompromisso.data_termino,
         horario_inicio: formEditCompromisso.horario_inicio,
         horario_termino: formEditCompromisso.horario_termino,
         cor: formEditCompromisso.cor,
@@ -94,19 +95,19 @@ function errorFormat(errors) {
                 </div>
 
                 <!-- Data de Início & Término -->
-                <div class="w-full grid grid-cols-2 gap-2">
-                    <div>
-                        <InputLabel for="data_inicio" value="Data de Início" />
-                        <TextInput
-                            id="data_inicio"
-                            v-model="formEditCompromisso.data_inicio"
-                            type="text"
-                            class="mt-1 block w-full"
-                            v-mask-date.br
-                            required
-                        />
-                        <InputError class="mt-2" :message="errorFormat(formEditCompromisso.errors.data_inicio)" />
-                    </div>
+                <div>
+                    <InputLabel for="data_inicio" value="Data de Início" />
+                    <TextInput
+                        id="data_inicio"
+                        v-model="formEditCompromisso.data_inicio"
+                        type="text"
+                        class="mt-1 block w-full"
+                        v-mask-date.br
+                        required
+                    />
+                    <InputError class="mt-2" :message="errorFormat(formEditCompromisso.errors.data_inicio)" />
+                </div>
+                <!-- <div class="w-full grid grid-cols-2 gap-2">
 
                     <div>
                         <InputLabel for="data_termino" value="Data de Término" />
@@ -120,7 +121,7 @@ function errorFormat(errors) {
                         />
                         <InputError class="mt-2" :message="errorFormat(formEditCompromisso.errors.data_termino)" />
                     </div>
-                </div>
+                </div> -->
 
                 <!-- Horário de Início & Término -->
                 <div class="w-full grid grid-cols-2 gap-2">
