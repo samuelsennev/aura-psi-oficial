@@ -66,11 +66,22 @@ class AgendaController extends Controller
         }
 
         // Verificar se a hora de início é maior que a hora de término
-        if($request->input('horario_inicio') > $request->input('horario_termino')){
+        $horario_inicio = $request->input('horario_inicio');
+        $horario_termino = $request->input('horario_termino');
+
+        if(intval($horario_inicio) > intval($horario_termino)){
             return response()->json([
                 'errors' => [
                     'horario_inicio' => 'O horário de início não pode ser maior que o horário de término!',
                     'horario_termino' => 'O horário de término não pode ser menor que o horário de início!'
+                ],
+                'status' => 'error'
+            ], 200);
+        } elseif($horario_inicio == $horario_termino){
+            return response()->json([
+                'errors' => [
+                    'horario_inicio' => 'O horário de início não pode ser igual ao horário de término!',
+                    'horario_termino' => 'O horário de término não pode ser igual ao horário de início!'
                 ],
                 'status' => 'error'
             ], 200);

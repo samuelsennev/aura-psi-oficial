@@ -35,12 +35,13 @@ const getCompromissoPai = (compromisso_id) => {
 // Realizar a computação do compromisso para que ele seja exibido corretamente no planner
 function computeCompromisso(compromisso){
     let dia_compromisso = compromisso.data_inicio.split('-').reverse()[0];
-    let index = Object.values(props.weekDays).indexOf(Number(dia_compromisso));
+    let index = Object.values(props.weekDays).indexOf(dia_compromisso);
+
+    compromisso.dia_compromisso = props.weekDays[index];
 
     // Se a diferença de horário for maior que 1 (default), então o compromisso possui extensões
     let diff_hora = compromisso.horario_termino - compromisso.horario_inicio;
     if(diff_hora < 2){
-        compromisso.dia_compromisso = props.weekDays[index];
         compromisso.horario_inicio = props.dayHours[Number(compromisso.horario_inicio)];
         compromisso.horario_termino = props.dayHours[Number(compromisso.horario_termino)];
 

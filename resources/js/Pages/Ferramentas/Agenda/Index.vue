@@ -14,14 +14,12 @@ const props = defineProps({
     compromissos: Object,
 });
 
-const startOfWeek = dayjs().weekday(0).date();
-const endOfWeek = dayjs().weekday(6).date();
 const days = ['Dom.', 'Seg.', 'Ter.', 'Qua.', 'Qui.', 'Sex.', 'Sáb.'];
 
 const weekDays = computed(() => {
     const dias = [];
-    for (let i = startOfWeek; i <= endOfWeek; i++) {
-        dias.push(i);
+    for (let i = 0; i < 7; i++) {
+        dias.push(dayjs().weekday(i).format('DD'));
     }
     return dias;
 });
