@@ -85,11 +85,11 @@ function showCard(card_name){
 
         <div class="sm:py-8 py-4 sm:mx-0 mx-3">
             <div class="max-w-6xl mx-auto sm:px-6 lg:px-8 space-y-4">
-                <div class="w-full grid grid-cols-3 justify-between gap-x-2" id="info_buttons">
-                    <button id="button_diario" @click="showCard('diario')"
+                <div class="w-full grid grid-cols-2 justify-between gap-x-2" id="info_buttons">
+                    <!-- <button id="button_diario" @click="showCard('diario')"
                         class="w-full mx-auto rounded-2xl text-gray-500 p-2 hover:bg-gray-200 transition duration-300">
                         <p class="w-full text-md sm:text-md">Diário</p>
-                    </button>
+                    </button> -->
                     <button id="button_semanal" @click="showCard('semanal')"
                         class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
                         <p class="w-full text-md sm:text-md">Semanal</p>
@@ -100,9 +100,9 @@ function showCard(card_name){
                     </button>
                 </div>
                 <div class="w-full flex flex-col" id="cards">
-                    <div class="space-y-4 hidden transition duration-300" id="card_diario">
+                    <!-- <div class="space-y-4 hidden transition duration-300" id="card_diario">
                         <Diario />
-                    </div>
+                    </div> -->
                     <div class="space-y-4 transition duration-300" id="card_semanal">
                         <Semanal
                             :compromissos="compromissos"

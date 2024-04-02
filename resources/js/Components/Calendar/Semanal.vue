@@ -92,8 +92,8 @@ function syncPlanner(){
         let hora_inicio = props.dayHours.filter(hour => hour == compromisso.horario_inicio);
 
         plannerData.value[dia][hora_inicio] = compromisso;
+        // console.log(plannerData.value)
     }
-    // console.log(plannerData.value)
 }
 
 syncPlanner();
@@ -102,7 +102,6 @@ const showAddFormModal = ref(false);
 const formAddCompromisso = useForm({
     titulo: '',
     data_inicio: '',
-    // data_termino: '',
     horario_inicio: '',
     horario_termino: '',
     cor: '#2563eb',
@@ -113,10 +112,25 @@ const formAddCompromisso = useForm({
 const horariosTermino = ref(props.dayHours);
 
 const openFormCompromisso = (hour, day) => {
-    // Adicionar a data de inicio e termino do formulário com base no dia escolhido. Se o dia for referente ao mês anterior, então adicionar o mês anterior
-    let day_month = Number(day) < dayjs().date() ? Number(dayjs().month()) : Number(dayjs().month()) + 1;
-    day_month = day_month < 10 ? '0' + day_month : day_month;
-    formAddCompromisso.data_inicio = props.weekDays[day] + '/' + day_month + '/' + currentYear;
+    // Se o dia anterior for maior que o selecionado, então o mês é o mês anterior
+    let month = dayjs().month() + 1;
+    let selected_day_number = Number(props.weekDays[day]);
+    let day_after_selected = props.weekDays[selected_day_number + 1];
+
+    if(day_after_selected == undefined && selected_day_number + 1 >= 32){
+        day_after_selected = 1;
+    } else if(day_after_selected == undefined && selected_day_number + 1 <= 31){
+        day_after_selected = Number(selected_day_number) + 1;
+    } else {
+        day_after_selected = Number(day_after_selected);
+    }
+
+    if(day_after_selected < selected_day_number){
+        month -= 1;
+    }
+
+    month = month < 10 ? '0' + month : month;
+    formAddCompromisso.data_inicio = props.weekDays[day] + '/' + month + '/' + currentYear;
 
     const hourIndex = Object.values(props.dayHours).indexOf(hour);
     formAddCompromisso.horario_inicio = hourIndex;
@@ -134,28 +148,26 @@ const submitCompromisso = () => {
     axios.post(route('api.add.compromisso'), {
         titulo: formAddCompromisso.titulo,
         data_inicio: formAddCompromisso.data_inicio,
-        // data_termino: formAddCompromisso.data_termino,
         horario_inicio: formAddCompromisso.horario_inicio,
         horario_termino: formAddCompromisso.horario_termino,
         cor: formAddCompromisso.cor,
         recorrencia: formAddCompromisso.recorrencia,
     }).then(response => {
         if(response.data.status == 'success') {
-            showAddFormModal.value = false;
-            formAddCompromisso.reset();
+            closeFormAddCompromisso();
 
-            axios.get(route('api.get.compromisso', response.data.compromisso_adicionado.id)).then(response => {
-                // Adicionar à lista dos compromissosPai
-                let compromisso = response.data.compromisso;
-                compromissosPai.value[compromissosPai.value.length] = compromisso;
+            axios.get(route('api.get.compromisso', response.data.codigo_compromisso)).then(response => {
+                Object.values(response.data.compromisso).forEach((compromisso) => {
+                    // Adicionar à lista dos compromissosPai
+                    compromissosPai.value[compromissosPai.value.length] = compromisso;
 
-                // Atualizar a lista de extensoes
-                let compromisso_copy = JSON.parse(JSON.stringify(compromisso));
-                let computed_compromisso_adicionado = computeCompromisso(compromisso_copy);
-                for(let i = 0; i < Object.keys(computed_compromisso_adicionado).length; i++){
-                    extensoes[extensoes.length] = computed_compromisso_adicionado[i];
-                }
-
+                    // Atualizar a lista de extensoes
+                    let compromisso_copy = JSON.parse(JSON.stringify(compromisso));
+                    let computed_compromisso_adicionado = computeCompromisso(compromisso_copy);
+                    for(let i = 0; i < Object.keys(computed_compromisso_adicionado).length; i++){
+                        extensoes[extensoes.length] = computed_compromisso_adicionado[i];
+                    }
+                });
                 syncPlanner();
             });
         } else {
@@ -174,23 +186,26 @@ function errorFormat(errors) {
 
 // Evento de atualização de compromissos
 const handleCompromissoUpdated = (compromisso_atualizado) => {
-    // Atualiza o compromisso pai
-    let old_compromissoPai = compromissosPai.value.find((compromisso) => compromisso.id == compromisso_atualizado.id);
-    let indexPai = compromissosPai.value.indexOf(old_compromissoPai);
+    let old_compromisso = null;
+    let indexPai = null;
 
-    compromissosPai.value[indexPai] = compromisso_atualizado;
+    Object.values(compromisso_atualizado).forEach((compromisso) => {
+        old_compromisso = compromissosPai.value.find((compromisso_pai) => compromisso_pai.id == compromisso.id);
+        indexPai = compromissosPai.value.indexOf(old_compromisso);
+        compromissosPai.value[indexPai] = compromisso;
 
-    // Remover as extensões antigas
-    extensoes = extensoes.filter((extensao) => extensao.id != compromisso_atualizado.id);
+        // Remover as extensões antigas
+        extensoes = extensoes.filter((extensao) => extensao.id != compromisso.id);
 
-    // Copiar o compromisso para manipulação
-    let compromisso_atualizado_copy = JSON.parse(JSON.stringify(compromisso_atualizado));
-    let computed_compromisso_atualizado = computeCompromisso(compromisso_atualizado_copy);
-    Object.values(computed_compromisso_atualizado).forEach((compromisso) => {
-        extensoes[extensoes.length] = compromisso;
+        // Copiar o compromisso para manipulação
+        let compromisso_atualizado_copy = JSON.parse(JSON.stringify(compromisso));
+        let computed_compromisso_atualizado = computeCompromisso(compromisso_atualizado_copy);
+        Object.values(computed_compromisso_atualizado).forEach((comp_compromisso_att) => {
+            extensoes[extensoes.length] = comp_compromisso_att;
+        });
+
+        syncPlanner();
     });
-
-    syncPlanner();
 }
 </script>
 
@@ -215,7 +230,7 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
                         <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.titulo)" />
                     </div>
 
-                    <!-- Data de Início & Término -->
+                    <!-- Data de Início -->
                     <div>
                         <InputLabel for="data_inicio" value="Data de Início" />
                         <TextInput
@@ -228,21 +243,6 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
                         />
                         <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.data_inicio)" />
                     </div>
-                    <!-- <div class="w-full grid grid-cols-2 gap-2">
-
-                        <div>
-                            <InputLabel for="data_termino" value="Data de Término" />
-                            <TextInput
-                                id="data_termino"
-                                v-model="formAddCompromisso.data_termino"
-                                type="text"
-                                class="mt-1 block w-full"
-                                v-mask-date.br
-                                required
-                            />
-                            <InputError class="mt-2" :message="errorFormat(formAddCompromisso.errors.data_termino)" />
-                        </div>
-                    </div> -->
 
                     <!-- Horário de Início & Término -->
                     <div class="w-full grid grid-cols-2 gap-2">
@@ -273,7 +273,7 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
                             <InputLabel for="recorrencia" value="Qual a recorrência?" />
                             <select v-model="formAddCompromisso.recorrencia" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
                                 <option value="0">Apenas hoje</option>
-                                <option value="1">Todos os dias</option>
+                                <option value="1">Todos os dias úteis</option>
                                 <option value="2">Toda semana</option>
                                 <option value="3">Todo mês</option>
                             </select>

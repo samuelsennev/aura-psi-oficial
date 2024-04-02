@@ -52,7 +52,7 @@ const updateCompromisso = () => {
         recorrencia: formEditCompromisso.recorrencia,
     }).then(response => {
         if(response.data.status == 'success') {
-            axios.get(route('api.get.compromisso', props.compromisso.id)).then(response => {
+            axios.get(route('api.get.compromisso', props.compromisso.codigo)).then(response => {
                 compPai = response.data.compromisso;
                 compromissoEmits('updated', compPai);
             });
@@ -152,7 +152,7 @@ function errorFormat(errors) {
                         <InputLabel for="recorrencia" value="Qual a recorrência?" />
                         <select v-model="formEditCompromisso.recorrencia" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
                             <option value="0">Apenas hoje</option>
-                            <option value="1">Todos os dias</option>
+                            <option value="1">Todos os dias úteis</option>
                             <option value="2">Toda semana</option>
                             <option value="3">Todo mês</option>
                         </select>

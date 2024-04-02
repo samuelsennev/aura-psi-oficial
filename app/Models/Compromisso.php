@@ -17,6 +17,7 @@ class Compromisso extends Model
      */
     protected $fillable = [
         'user_id',
+        'codigo',
         'titulo',
         'data_inicio',
         'data_termino',
