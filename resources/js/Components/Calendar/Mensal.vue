@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div v-else>
-                <p class="text-gray-500 text-center">Nenhum compromisso para o dia {{ d.date }}</p>
+                <p class="text-gray-500 text-center">Nenhum compromisso para o dia {{ d.date < 10 ? '0' + d.date : d.date }}</p>
             </div>
         </div>
     </div>
