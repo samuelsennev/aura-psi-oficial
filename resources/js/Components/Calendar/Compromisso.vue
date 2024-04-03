@@ -21,15 +21,14 @@ const openFormCompromisso = () => {
     showEditFormModal.value = true;
 };
 
-var compPai = props.compromissoPai;
+var compPai = ref(props.compromissoPai);
 const formEditCompromisso = useForm({
-    titulo: compPai.titulo,
-    data_inicio: compPai.data_inicio.split('-').reverse().join('/'),
-    // data_termino: compPai.data_termino.split('-').reverse().join('/'),
-    horario_inicio: compPai.horario_inicio,
-    horario_termino: compPai.horario_termino,
-    cor: compPai.cor,
-    recorrencia: compPai.recorrencia,
+    titulo: compPai.value.titulo,
+    data_inicio: compPai.value.data_inicio.split('-').reverse().join('/'),
+    horario_inicio: compPai.value.horario_inicio,
+    horario_termino: compPai.value.horario_termino,
+    cor: compPai.value.cor,
+    recorrencia: compPai.value.recorrencia,
     processing: false,
 });
 
@@ -42,27 +41,22 @@ const closeFormEditCompromisso = () => {
 const updateCompromisso = () => {
     formEditCompromisso.processing = true;
 
-    axios.put(route('api.update.compromisso', props.compromisso.id), {
+    axios.put(route('api.update.compromisso', props.compromisso.codigo), {
         titulo: formEditCompromisso.titulo,
         data_inicio: formEditCompromisso.data_inicio,
-        // data_termino: formEditCompromisso.data_termino,
         horario_inicio: formEditCompromisso.horario_inicio,
         horario_termino: formEditCompromisso.horario_termino,
         cor: formEditCompromisso.cor,
         recorrencia: formEditCompromisso.recorrencia,
     }).then(response => {
-        if(response.data.status == 'success') {
-            axios.get(route('api.get.compromisso', props.compromisso.codigo)).then(response => {
-                compPai = response.data.compromisso;
-                compromissoEmits('updated', compPai);
-            });
-            closeFormEditCompromisso();
-        } else {
+        if(response.data.status == 'error') {
             formEditCompromisso.errors = response.data.errors;
+            formEditCompromisso.processing = false;
+        } else {
+            compromissoEmits('updated', props.compromisso.codigo);
+            closeFormEditCompromisso();
         }
     });
-
-    formEditCompromisso.processing = false;
 };
 
 function errorFormat(errors) {
@@ -94,7 +88,7 @@ function errorFormat(errors) {
                     <InputError class="mt-2" :message="errorFormat(formEditCompromisso.errors.titulo)" />
                 </div>
 
-                <!-- Data de Início & Término -->
+                <!-- Data de Início -->
                 <div>
                     <InputLabel for="data_inicio" value="Data de Início" />
                     <TextInput
@@ -107,21 +101,6 @@ function errorFormat(errors) {
                     />
                     <InputError class="mt-2" :message="errorFormat(formEditCompromisso.errors.data_inicio)" />
                 </div>
-                <!-- <div class="w-full grid grid-cols-2 gap-2">
-
-                    <div>
-                        <InputLabel for="data_termino" value="Data de Término" />
-                        <TextInput
-                            id="data_termino"
-                            v-model="formEditCompromisso.data_termino"
-                            type="text"
-                            class="mt-1 block w-full"
-                            v-mask-date.br
-                            required
-                        />
-                        <InputError class="mt-2" :message="errorFormat(formEditCompromisso.errors.data_termino)" />
-                    </div>
-                </div> -->
 
                 <!-- Horário de Início & Término -->
                 <div class="w-full grid grid-cols-2 gap-2">

@@ -25,11 +25,11 @@ const currentYear = dayjs().year();
 var compromissosPai = ref(Object.values(props.compromissos));
 var base_extensoes = JSON.parse(JSON.stringify(compromissosPai.value));
 
-// Encontra o compromisso pai de um compromisso -> Utilizado para mandar ao Componente Compromisso.vue
-const getCompromissoPai = (compromisso_id) => {
-    let compromisso_pai = compromissosPai.value.find((compromisso) => compromisso.id == compromisso_id);
-    return compromisso_pai;
-}
+// // Encontra o compromisso pai de um compromisso -> Utilizado para mandar ao Componente Compromisso.vue
+// const getCompromissoPai = (compromisso_id) => {
+//     let compromisso_pai = compromissosPai.value.find((compromisso) => compromisso.id == compromisso_id);
+//     return compromisso_pai;
+// }
 
 // Realizar a computação do compromisso para que ele seja exibido corretamente no planner
 function computeCompromisso(compromisso){
@@ -157,7 +157,7 @@ const submitCompromisso = () => {
             closeFormAddCompromisso();
 
             axios.get(route('api.get.compromisso', response.data.codigo_compromisso)).then(response => {
-                Object.values(response.data.compromisso).forEach((compromisso) => {
+                Object.values(response.data.compromissos).forEach((compromisso) => {
                     // Adicionar à lista dos compromissosPai
                     compromissosPai.value[compromissosPai.value.length] = compromisso;
 
@@ -185,17 +185,25 @@ function errorFormat(errors) {
 }
 
 // Evento de atualização de compromissos
-const handleCompromissoUpdated = (compromisso_atualizado) => {
-    let old_compromisso = null;
-    let indexPai = null;
+async function handleCompromissoUpdated(codigo_compromisso){
+    // Pegar os compromissos atualizados
+    let compromissos_atualizados = await axios.get(route('api.get.compromisso', codigo_compromisso)).then(response => {
+        if(response.data.status == 'success'){
+            return response.data.compromissos;
+        }
+    });
 
-    Object.values(compromisso_atualizado).forEach((compromisso) => {
-        old_compromisso = compromissosPai.value.find((compromisso_pai) => compromisso_pai.id == compromisso.id);
-        indexPai = compromissosPai.value.indexOf(old_compromisso);
-        compromissosPai.value[indexPai] = compromisso;
+    let compromisso_pai = compromissos_atualizados[0];
+    let old_compromisso = compromissosPai.value.find((compPai) => compPai.codigo == compromisso_pai.codigo);
 
-        // Remover as extensões antigas
-        extensoes = extensoes.filter((extensao) => extensao.id != compromisso.id);
+    // Remover o compromissoPai antigo
+    compromissosPai.value = compromissosPai.value.filter((comp) => comp.codigo != old_compromisso.codigo);
+
+    // Remover as extensões antigas
+    extensoes = extensoes.filter((extensao) => extensao.codigo != old_compromisso.codigo);
+
+    Object.values(compromissos_atualizados).forEach((compromisso) => {
+        compromissosPai.value[compromissosPai.value.length] = compromisso;
 
         // Copiar o compromisso para manipulação
         let compromisso_atualizado_copy = JSON.parse(JSON.stringify(compromisso));
@@ -323,7 +331,7 @@ const handleCompromissoUpdated = (compromisso_atualizado) => {
                         <div v-if="Object.values(data[hour]).length > 0">
                             <Compromisso
                                 :compromisso="data[hour]"
-                                :compromissoPai="getCompromissoPai(data[hour].id)"
+                                :compromissoPai="compromissosPai.find((compromisso) => compromisso.id == data[hour].id)"
                                 :dayHours="dayHours"
                                 @updated="handleCompromissoUpdated"/>
                         </div>

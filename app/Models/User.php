@@ -105,4 +105,20 @@ class User extends Authenticatable
     {
         return $this->hasMany(Compromisso::class, 'user_id', 'id');
     }
+
+    // /**
+    //  * Get horarios livres
+    //  */
+    // public function horariosOcupados($data)
+    // {
+    //     $horarios_ocupados = [];
+    //     $horarios_inicios_ocupados = $this->compromissos()->where('data_inicio', $data)->pluck('horario_inicio')->toArray();
+    //     $horarios_terminos_ocupados = $this->compromissos()->where('data_inicio', $data)->pluck('horario_termino')->toArray();
+
+    //     for ($i = 0; $i < count($horarios_inicios_ocupados); $i++) {
+    //         array_push($horarios_ocupados, $horarios_inicios_ocupados[$i], $horarios_terminos_ocupados[$i]);
+    //     }
+
+    //     dd($horarios_ocupados);
+    // }
 }
