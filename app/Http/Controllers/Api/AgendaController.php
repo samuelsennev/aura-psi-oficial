@@ -11,6 +11,24 @@ use Illuminate\Support\Facades\Validator;
 
 class AgendaController extends Controller
 {
+    public function getCompromissosDiarios($dia){
+        $dia = $dia < 10 ? '0' . $dia : $dia;
+        $date = date('Y') . '-' . date('m') . '-' . $dia;
+        $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())->where('data_inicio', '=', $date);
+
+        if(count($compromissos) == 0){
+            return response()->json([
+                'message' => 'Nenhum compromisso encontrado para o dia informado!',
+                'status' => 'error'
+            ], 200);
+        }
+
+        return response()->json([
+            'compromissos' => $compromissos,
+            'status' => 'success'
+        ], 200);
+    }
+
     public function getCompromisso($codigo_compromisso)
     {
         $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())->where('codigo', '=', $codigo_compromisso);
@@ -28,10 +46,6 @@ class AgendaController extends Controller
             'compromissos' => $compromissos,
             'status' => 'success'
         ], 200);
-    }
-
-    public function generateCompromissos(){
-        dd("Gerar compromissos");
     }
 
     public function storeCompromisso(Request $request)
@@ -659,7 +673,7 @@ class AgendaController extends Controller
                 $compromisso->horario_termino = $horario_termino;
                 $compromisso->cor = $request->input('cor');
                 $compromisso->recorrencia = $request->input('recorrencia');
-                $compromisso->save();
+                $compromisso->update();
 
                 $response = [
                     'message' => 'Compromisso atualizado com sucesso!',

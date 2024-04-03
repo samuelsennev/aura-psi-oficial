@@ -25,12 +25,6 @@ const currentYear = dayjs().year();
 var compromissosPai = ref(Object.values(props.compromissos));
 var base_extensoes = JSON.parse(JSON.stringify(compromissosPai.value));
 
-// // Encontra o compromisso pai de um compromisso -> Utilizado para mandar ao Componente Compromisso.vue
-// const getCompromissoPai = (compromisso_id) => {
-//     let compromisso_pai = compromissosPai.value.find((compromisso) => compromisso.id == compromisso_id);
-//     return compromisso_pai;
-// }
-
 // Realizar a computação do compromisso para que ele seja exibido corretamente no planner
 function computeCompromisso(compromisso){
     // Se a diferença de horário for maior que 1 (default), então o compromisso possui extensões
@@ -323,10 +317,10 @@ async function handleCompromissoDeleted(codigo_compromisso){
             <thead>
                 <tr>
                     <th></th>
-                    <th class="text-xs sm text-center text-gray-500 p-3" v-for="(day, index) in days" :key="day"
+                    <th class="text-xs sm:text-sm text-center text-gray-500 p-3" v-for="(day, index) in days" :key="day"
                         :class="{'text-indigo-500 font-bold': dayjs().date() == weekDays[index], 'text-gray-500 font-light': dayjs().date() != weekDays[index]}">
-                        <p>{{ day }}</p>
-                        <p>{{ weekDays[index] }}</p>
+                        <p class="w-full text-center">{{ day }}</p>
+                        <p class="w-full text-center">{{ weekDays[index] }}</p>
                     </th>
                 </tr>
             </thead>

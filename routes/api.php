@@ -22,7 +22,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth'])->group(function () {
     Route::prefix('/agenda')->group(function (){
         Route::post('/adicionar', [AgendaController::class, 'storeCompromisso'])->name('api.add.compromisso');
+
         Route::get('/get/{codigo_compromisso}', [AgendaController::class, 'getCompromisso'])->name('api.get.compromisso');
+        Route::get('/diario/{dia}', [AgendaController::class, 'getCompromissosDiarios'])->name('api.get.diario');
         Route::put('/{codigo_compromisso}/atualizar', [AgendaController::class, 'updateCompromisso'])->name('api.update.compromisso');
         Route::delete('/{codigo_compromisso}/excluir', [AgendaController::class, 'deleteCompromisso'])->name('api.delete.compromisso');
 

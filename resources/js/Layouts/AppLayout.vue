@@ -41,16 +41,13 @@ const logout = () => {
                         <div class="flex">
                             <!-- Logo -->
                             <div class="shrink-0 flex items-center">
-                                <Link :href="route('web.home')">
+                                <Link :href="route('web.agenda')">
                                     <ApplicationMark class="block h-9 w-auto" />
                                 </Link>
                             </div>
 
                             <!-- Navigation Links -->
                             <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                <NavLink :href="route('web.home')" :active="route().current('web.home')">
-                                    Home
-                                </NavLink>
                                 <NavLink :href="route('web.agenda')" :active="route().current('web.agenda')">
                                     Agenda
                                 </NavLink>
@@ -60,12 +57,6 @@ const logout = () => {
                                 <NavLink :href="route('web.financeiro')" :active="route().current('web.financeiro')">
                                     Financeiro
                                 </NavLink>
-                                <!-- <NavLink :href="route('web.store')" :active="route().current('web.store')">
-                                    Loja
-                                </NavLink>
-                                <NavLink :href="route('web.minhasFerramentas')" :active="route().current('web.minhasFerramentas')">
-                                    Minhas Ferramentas
-                                </NavLink> -->
                             </div>
                         </div>
 
@@ -206,9 +197,6 @@ const logout = () => {
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
                     <div class="pt-2 pb-3 space-y-1">
-                        <ResponsiveNavLink :href="route('web.home')" :active="route().current('web.home')">
-                            Home
-                        </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.agenda')" :active="route().current('web.agenda')">
                             Agenda
                         </ResponsiveNavLink>
