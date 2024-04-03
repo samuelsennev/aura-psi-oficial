@@ -1,6 +1,5 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
-import Diario from '@/Components/Calendar/Diario.vue';
 import Semanal from '@/Components/Calendar/Semanal.vue';
 import { computed, ref } from 'vue';
 import dayjs from 'dayjs';
@@ -13,6 +12,8 @@ dayjs.extend(weekOfYear);
 const props = defineProps({
     compromissos: Object,
 });
+
+var loaded_compromissos = ref(props.compromissos);
 
 const days = ['Dom.', 'Seg.', 'Ter.', 'Qua.', 'Qui.', 'Sex.', 'Sáb.'];
 

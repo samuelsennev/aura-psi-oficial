@@ -21,10 +21,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
     Route::prefix('/agenda')->group(function (){
-        Route::get('/{codigo_compromisso}', [AgendaController::class, 'getCompromisso'])->name('api.get.compromisso');
         Route::post('/adicionar', [AgendaController::class, 'storeCompromisso'])->name('api.add.compromisso');
-        Route::put('/{id_compromisso}/atualizar', [AgendaController::class, 'updateCompromisso'])->name('api.update.compromisso');
-        Route::delete('/{id_compromisso}/excluir', [AgendaController::class, 'deleteCompromisso'])->name('api.delete.compromisso');
+        Route::get('/get/{codigo_compromisso}', [AgendaController::class, 'getCompromisso'])->name('api.get.compromisso');
+        Route::put('/{codigo_compromisso}/atualizar', [AgendaController::class, 'updateCompromisso'])->name('api.update.compromisso');
+        Route::delete('/{codigo_compromisso}/excluir', [AgendaController::class, 'deleteCompromisso'])->name('api.delete.compromisso');
+
+        Route::get('/verificar-compromissos', [AgendaController::class, 'verificarQuantidade'])->name('api.check.compromissos');
+        Route::post('/gerar-compromissos', [AgendaController::class, 'createNewCompromissos'])->name('api.create.compromissos');
     });
 
     Route::prefix('/paciente')->group(function () {

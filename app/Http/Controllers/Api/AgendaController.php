@@ -30,6 +30,10 @@ class AgendaController extends Controller
         ], 200);
     }
 
+    public function generateCompromissos(){
+        dd("Gerar compromissos");
+    }
+
     public function storeCompromisso(Request $request)
     {
         $errors = Validator::make($request->all(), [
@@ -222,10 +226,88 @@ class AgendaController extends Controller
 
                 break;
             case 2:
-                dd("Recorrência semanal");
+                // Verificar se já existe algum outro compromisso adicionado com a mesma data e horário
+                $horarios_inicio_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())->where('data_inicio', '=', $data_inicio)->pluck('horario_inicio')->toArray();
+                $horarios_termino_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())->where('data_inicio', '=', $data_inicio)->pluck('horario_termino')->toArray();
+
+                if(in_array($request->input('horario_inicio'), $horarios_inicio_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_inicio' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+
+                } else if(in_array($request->input('horario_termino'), $horarios_termino_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_termino' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+                }
+
+                $compromisso = new Compromisso();
+                $compromisso->user_id = Auth::id();
+                $compromisso->codigo = $codigo_compromisso;
+                $compromisso->titulo = $request->input('titulo');
+                $compromisso->data_inicio = date($data_inicio);
+                $compromisso->data_termino = date($data_inicio);
+                $compromisso->horario_inicio = $horario_inicio;
+                $compromisso->horario_termino = $horario_termino;
+                $compromisso->cor = $request->input('cor');
+                $compromisso->recorrencia = $request->input('recorrencia');
+                $compromisso->save();
+
+                $response = [
+                    'message' => 'Compromisso cadastrado com sucesso!',
+                    'status' => 'success',
+                    'codigo_compromisso' => $compromisso->codigo,
+                ];
                 break;
             case 3:
-                dd("Recorrência mensal");
+                // Verificar se já existe algum outro compromisso adicionado com a mesma data e horário
+                $horarios_inicio_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())->where('data_inicio', '=', $data_inicio)->pluck('horario_inicio')->toArray();
+                $horarios_termino_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())->where('data_inicio', '=', $data_inicio)->pluck('horario_termino')->toArray();
+
+                if(in_array($request->input('horario_inicio'), $horarios_inicio_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_inicio' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+
+                } else if(in_array($request->input('horario_termino'), $horarios_termino_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_termino' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+                }
+
+                $compromisso = new Compromisso();
+                $compromisso->user_id = Auth::id();
+                $compromisso->codigo = $codigo_compromisso;
+                $compromisso->titulo = $request->input('titulo');
+                $compromisso->data_inicio = date($data_inicio);
+                $compromisso->data_termino = date($data_inicio);
+                $compromisso->horario_inicio = $horario_inicio;
+                $compromisso->horario_termino = $horario_termino;
+                $compromisso->cor = $request->input('cor');
+                $compromisso->recorrencia = $request->input('recorrencia');
+                $compromisso->save();
+
+                $response = [
+                    'message' => 'Compromisso cadastrado com sucesso!',
+                    'status' => 'success',
+                    'codigo_compromisso' => $compromisso->codigo,
+                ];
                 break;
         }
 
@@ -492,30 +574,122 @@ class AgendaController extends Controller
 
                 break;
             case 2:
+                // Verificar se já existe algum outro compromisso adicionado com a mesma data e horário
+                $horarios_inicio_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())
+                    ->where('codigo', '!=', $codigo_compromisso)
+                    ->where('data_inicio', '=', $data_inicio)
+                    ->pluck('horario_inicio')
+                    ->toArray();
+
+                $horarios_termino_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())
+                    ->where('codigo', '!=', $codigo_compromisso)
+                    ->where('data_inicio', '=', $data_inicio)
+                    ->pluck('horario_termino')
+                    ->toArray();
+
+                if(in_array($request->input('horario_inicio'), $horarios_inicio_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_inicio' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+                } else if(in_array($request->input('horario_termino'), $horarios_termino_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_termino' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+                }
+
+                $compromisso->titulo = $request->input('titulo');
+                $compromisso->data_inicio = date($data_inicio);
+                $compromisso->data_termino = date($data_inicio);
+                $compromisso->horario_inicio = $horario_inicio;
+                $compromisso->horario_termino = $horario_termino;
+                $compromisso->cor = $request->input('cor');
+                $compromisso->recorrencia = $request->input('recorrencia');
+                $compromisso->save();
+
+                $response = [
+                    'message' => 'Compromisso atualizado com sucesso!',
+                    'status' => 'success',
+                ];
+
                 break;
             case 3:
+                // Verificar se já existe algum outro compromisso adicionado com a mesma data e horário
+                $horarios_inicio_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())
+                    ->where('codigo', '!=', $codigo_compromisso)
+                    ->where('data_inicio', '=', $data_inicio)
+                    ->pluck('horario_inicio')
+                    ->toArray();
+
+                $horarios_termino_ocupados = Compromisso::all()->where('user_id', '=', Auth::id())
+                    ->where('codigo', '!=', $codigo_compromisso)
+                    ->where('data_inicio', '=', $data_inicio)
+                    ->pluck('horario_termino')
+                    ->toArray();
+
+                if(in_array($request->input('horario_inicio'), $horarios_inicio_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_inicio' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+                } else if(in_array($request->input('horario_termino'), $horarios_termino_ocupados)){
+                    $response = [
+                        'errors' => [
+                            'horario_termino' => 'Já existe um compromisso cadastrado para o horário informado!',
+                        ],
+                        'status' => 'error'
+                    ];
+                    break;
+                }
+
+                $compromisso->titulo = $request->input('titulo');
+                $compromisso->data_inicio = date($data_inicio);
+                $compromisso->data_termino = date($data_inicio);
+                $compromisso->horario_inicio = $horario_inicio;
+                $compromisso->horario_termino = $horario_termino;
+                $compromisso->cor = $request->input('cor');
+                $compromisso->recorrencia = $request->input('recorrencia');
+                $compromisso->save();
+
+                $response = [
+                    'message' => 'Compromisso atualizado com sucesso!',
+                    'status' => 'success',
+                ];
+
                 break;
         }
 
         return response()->json($response, 200);
     }
 
-    public function deleteCompromisso($id_compromisso)
+    public function deleteCompromisso($codigo_compromisso)
     {
-        // $compromisso = Compromisso::find($id_compromisso);
+        $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())->where('codigo', '=', $codigo_compromisso);
 
-        // if(!$compromisso){
-        //     return response()->json([
-        //         'message' => 'Compromisso não encontrado!',
-        //         'status' => 'error'
-        //     ], 404);
-        // }
+        if(count($compromissos) == 0){
+            return response()->json([
+                'message' => 'Compromisso não encontrado!',
+                'status' => 'error'
+            ], 404);
+        }
 
-        // $compromisso->delete();
+        foreach($compromissos as $compromisso){
+            $compromisso->delete();
+        }
 
-        // return response()->json([
-        //     'message' => 'Compromisso excluído com sucesso!',
-        //     'status' => 'success'
-        // ], 200);
+        return response()->json([
+            'message' => 'Compromisso excluído com sucesso!',
+            'status' => 'success'
+        ], 200);
     }
 }

@@ -215,6 +215,17 @@ async function handleCompromissoUpdated(codigo_compromisso){
         syncPlanner();
     });
 }
+
+// Evento de exclusão de compromissos
+async function handleCompromissoDeleted(codigo_compromisso){
+    // Remover o compromissoPai antigo
+    compromissosPai.value = compromissosPai.value.filter((comp) => comp.codigo != codigo_compromisso);
+
+    // Remover as extensões antigas
+    extensoes = extensoes.filter((extensao) => extensao.codigo != codigo_compromisso);
+
+    syncPlanner();
+}
 </script>
 
 <template>
@@ -280,7 +291,7 @@ async function handleCompromissoUpdated(codigo_compromisso){
                         <div>
                             <InputLabel for="recorrencia" value="Qual a recorrência?" />
                             <select v-model="formAddCompromisso.recorrencia" class="w-full rounded-xl bg-gray-200 border-none cursor-pointer" required>
-                                <option value="0">Apenas hoje</option>
+                                <option value="0">Apenas nessa data</option>
                                 <option value="1">Todos os dias úteis</option>
                                 <option value="2">Toda semana</option>
                                 <option value="3">Todo mês</option>
@@ -333,7 +344,8 @@ async function handleCompromissoUpdated(codigo_compromisso){
                                 :compromisso="data[hour]"
                                 :compromissoPai="compromissosPai.find((compromisso) => compromisso.id == data[hour].id)"
                                 :dayHours="dayHours"
-                                @updated="handleCompromissoUpdated"/>
+                                @updated="handleCompromissoUpdated"
+                                @deleted="handleCompromissoDeleted"/>
                         </div>
 
                         <!-- Horário Livre -->

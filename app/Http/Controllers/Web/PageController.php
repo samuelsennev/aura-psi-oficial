@@ -30,8 +30,75 @@ class PageController extends Controller
 
     public function agenda(){
         $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())
-                                        ->where('data_inicio', '>=', date('Y-m-d', strtotime('last sunday')))
-                                        ->where('data_termino', '<=', date('Y-m-d', strtotime('this saturday')));
+            ->where('data_inicio', '>=', date('Y-m-d', strtotime('last sunday')))
+            ->where('data_termino', '<=', date('Y-m-d', strtotime('this saturday')));
+
+        $comeco_semana = date('Y-m-d', strtotime('last sunday'));
+        $fim_semana = date('Y-m-d', strtotime('this saturday'));
+
+        $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())
+            ->where('data_inicio', '>=', $comeco_semana)
+            ->where('data_termino', '<=', $fim_semana);
+
+        if(count($compromissos) == 0){
+            $comeco_semana_passada = date('Y-m-d', strtotime('last sunday'));
+            $fim_semana_passada = date('Y-m-d', strtotime($comeco_semana_passada . '+6 days'));
+
+            $compromissos_diarios_semana_passada = Compromisso::all()->where('user_id', '=', Auth::id())
+                ->where('data_inicio', '>=', $comeco_semana_passada)
+                ->where('data_termino', '<=', $fim_semana_passada)
+                ->where('recorrencia', '=', '1');
+
+            if(count($compromissos_diarios_semana_passada) > 0){
+                foreach($compromissos_diarios_semana_passada as $compromisso){
+                    $novo_compromisso = $compromisso->replicate();
+                    $novo_compromisso->data_inicio = date('Y-m-d', strtotime($compromisso->data_inicio . '+1 week'));
+                    $novo_compromisso->data_termino = date('Y-m-d', strtotime($compromisso->data_termino . '+1 week'));
+                    $novo_compromisso->save();
+                }
+            }
+
+            $compromissos_semanais_semana_passada = Compromisso::all()->where('user_id', '=', Auth::id())
+                ->where('data_inicio', '>=', $comeco_semana_passada)
+                ->where('data_termino', '<=', $fim_semana_passada)
+                ->where('recorrencia', '=', '2');
+
+            if(count($compromissos_semanais_semana_passada) > 0){
+                foreach($compromissos_semanais_semana_passada as $compromisso){
+                    $novo_compromisso = $compromisso->replicate();
+                    $novo_compromisso->data_inicio = date('Y-m-d', strtotime($compromisso->data_inicio . '+1 week'));
+                    $novo_compromisso->data_termino = date('Y-m-d', strtotime($compromisso->data_termino . '+1 week'));
+                    $novo_compromisso->save();
+                }
+            }
+
+            // Se o mês atual for diferente do mês da semana passada, gerar os compromissoss mensais
+            if(date('m', strtotime($comeco_semana_passada)) != date('m')){
+                $comeco_mes_passado = date('Y-m-d', strtotime('first day of last month'));
+                $fim_mes_passado = date('Y-m-d', strtotime('last day of last month'));
+                $compromissos_mensais_mes_passado = Compromisso::all()->where('user_id', '=', Auth::id())
+                    ->where('data_inicio', '>=', $comeco_mes_passado)
+                    ->where('data_termino', '<=', $fim_mes_passado)
+                    ->where('recorrencia', '=', '3');
+
+                if(count($compromissos_mensais_mes_passado) > 0){
+                    foreach($compromissos_mensais_mes_passado as $compromisso){
+                        $novo_compromisso = $compromisso->replicate();
+                        $novo_compromisso->data_inicio = date('Y-m-d', strtotime($compromisso->data_inicio . '+1 month'));
+                        $novo_compromisso->data_termino = date('Y-m-d', strtotime($compromisso->data_termino . '+1 month'));
+                        $novo_compromisso->save();
+                    }
+                }
+            }
+
+            $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())
+                ->where('data_inicio', '>=', $comeco_semana)
+                ->where('data_termino', '<=', $fim_semana);
+
+            return Inertia::render('Ferramentas/Agenda/Index', [
+                'compromissos' => $compromissos
+            ]);
+        }
 
         return Inertia::render('Ferramentas/Agenda/Index', [
             'compromissos' => $compromissos
