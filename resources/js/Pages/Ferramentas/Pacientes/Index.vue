@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
@@ -7,11 +8,11 @@ import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import axios from 'axios';
 
-const { pacientes } = defineProps({
+const props = defineProps({
     pacientes: Object
 })
 
-var loadedPacientes = pacientes
+var loadedPacientes = ref(Object.values(props.pacientes))
 
 const form = useForm({
     nome: '',
@@ -105,7 +106,8 @@ const submit = () => {
         nivel_escolaridade: form.nivel_escolaridade,
     }).then(response => {
         if(response.data.status == 'success'){
-            loadedPacientes.push(response.data.novo_paciente)
+            // loadedPacientes.value.push(response.data.novo_paciente)
+            loadedPacientes.value[loadedPacientes.value.length] = response.data.novo_paciente
             form.errors = []
             form.reset()
             closeForm()

@@ -14,8 +14,6 @@ const props = defineProps({
     compromissos: Object,
 });
 
-var loaded_compromissos = ref(props.compromissos);
-
 const days = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
 const weekDays = computed(() => {

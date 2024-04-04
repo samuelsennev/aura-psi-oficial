@@ -158,19 +158,14 @@ function calcularIdade(data_nascimento){
     var data_atual = new Date()
     var idade = data_atual.getFullYear() - data_nascimento.getFullYear() - 1
     var mes = data_nascimento.getMonth() - data_atual.getMonth() - 1
-    var dia = data_atual.getDate() - data_nascimento.getDate() - 1
 
     if(mes < 0 || (mes === 0 && dia < 0)){
         idade--
     } else if(mes === 0 && dia === 0){
         return idade + ' anos'
-    } else if(mes === 0){
-        return idade + ' anos e ' + dia + ' dias'
     } else {
-        return idade + ' anos, ' + mes + ' meses e ' + dia + ' dias'
+        return idade + ' anos e ' + mes + ' meses'
     }
-
-    return idade + ' anos, ' + mes + ' meses e ' + dia + ' dias'
 }
 
 onBeforeUnmount(() => {
