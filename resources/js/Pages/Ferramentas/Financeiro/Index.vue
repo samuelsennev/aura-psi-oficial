@@ -200,17 +200,13 @@ function handleDelete(ev){
 
             case 'saida':
                 const index_saida = loaded_saidas.value.indexOf(ev_data)
-                console.log(index_saida)
-                console.log(loaded_saidas.value[index_saida])
-                console.log('antes', loaded_saidas.value)
-
                 loaded_saidas.value.splice(index_saida, 1)
-
-                console.log('depois', loaded_saidas.value)
                 total_saidas.value -= ev_data.valor
                 break;
         }
     }
+
+    console.log(loaded_saidas.value)
 }
 
 onBeforeUnmount(() => {
