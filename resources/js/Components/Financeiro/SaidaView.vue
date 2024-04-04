@@ -72,6 +72,7 @@ const submitFormSaida = () => {
             data_saidas.value[data_saidas.value.length] = response.data.nova_saida;
             saidaViewEmit('stored', {
                 origin: 'saida',
+                date: response.data.nova_saida.date,
                 valor: response.data.nova_saida.valor
             })
         } else {
