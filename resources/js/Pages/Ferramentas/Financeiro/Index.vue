@@ -189,7 +189,6 @@ function handleUpdate(ev){
 
 function handleDelete(ev){
     const ev_data = ev.data
-    console.log(ev_data.date)
 
     if (estaContidoNoIntervalo(ev_data.date)){
         switch (ev.origin) {
@@ -200,6 +199,7 @@ function handleDelete(ev){
                 break;
 
             case 'saida':
+                console.log('entrou no switch - saida')
                 const index_saida = loaded_saidas.value.indexOf(ev_data)
                 loaded_saidas.value.splice(index_saida, 1)
                 total_saidas.value -= ev_data.valor
