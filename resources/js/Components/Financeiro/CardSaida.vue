@@ -91,7 +91,7 @@ function deleteSaida(){
         closeEditSaida()
 
         setTimeout(() => {
-            saidaEmit('deleted', {id: props.saida.id})
+            saidaEmit('deleted', props.saida.id)
         }, 301)
     })
 }
