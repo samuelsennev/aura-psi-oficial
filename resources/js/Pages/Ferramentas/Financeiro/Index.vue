@@ -154,6 +154,7 @@ function errorFormat(errors) {
 }
 
 function handleStore(ev){
+    console.log(ev)
     if (estaContidoNoIntervalo(ev.date)){
         switch (ev.origin) {
             case 'entrada':
@@ -184,15 +185,11 @@ function handleUpdate(ev){
 }
 
 const handleDelete = (ev) => {
-    const ev_data = ev.data
-
-    if (estaContidoNoIntervalo(ev_data.date)){
+    if (estaContidoNoIntervalo(ev.date)){
         if(ev.origin == 'entrada'){
-            const index_entrada = loaded_entradas.value.indexOf(ev_data)
-            loaded_entradas.value.splice(index_entrada, 1)
-            total_entradas.value -= ev_data.valor
+            total_entradas.value -= ev.valor
         } else if(ev.origin == 'saida'){
-            total_saidas.value -= ev_data.valor
+            total_saidas.value -= ev.valor
         } else {
             console.log('Erro ao deletar registro - nem saida, nem entrada (?)')
         }

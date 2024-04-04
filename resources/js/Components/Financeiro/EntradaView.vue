@@ -70,6 +70,7 @@ const submitFormEntrada = () => {
             closeAddForm('entrada')
 
             data_entradas.value[data_entradas.value.length] = response.data.nova_entrada
+
             entradaViewEmit('stored', {
                 origin: 'entrada',
                 date: response.data.nova_entrada.date,
