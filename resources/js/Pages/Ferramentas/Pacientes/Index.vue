@@ -106,7 +106,6 @@ const submit = () => {
         nivel_escolaridade: form.nivel_escolaridade,
     }).then(response => {
         if(response.data.status == 'success'){
-            // loadedPacientes.value.push(response.data.novo_paciente)
             loadedPacientes.value[loadedPacientes.value.length] = response.data.novo_paciente
             form.errors = []
             form.reset()
@@ -146,7 +145,7 @@ const submit = () => {
                         </a>
                     </div>
                     <div v-else class="mx-3">
-                        <p class="w-full mt-8 text-center">Você ainda não possui pacientes adicionados :(</p>
+                        <p class="w-full mt-8 text-center">Você ainda não possui pacientes adicionados <br> :(</p>
                     </div>
                 </div>
 
