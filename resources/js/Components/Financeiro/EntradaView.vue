@@ -10,7 +10,7 @@ import CardEntrada from '@/Components/Financeiro/CardEntrada.vue';
 
 const entradaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ entradas: Object, filtered_entradas: Object, show_filtered: Boolean })
-var data_entradas = ref(props.entradas)
+var data_entradas = ref(Object.values(props.entradas))
 
 const formAddEntrada = useForm({
     titulo: '',
@@ -68,7 +68,13 @@ const submitFormEntrada = () => {
         if(response.data.status == 'success'){
             formAddEntrada.reset()
             closeAddForm('entrada')
-            entradaViewEmit('stored', {origin: 'entrada', data: response.data.nova_entrada})
+
+            data_entradas.value[data_entradas.value.length] = response.data.nova_entrada
+            entradaViewEmit('stored', {
+                origin: 'entrada',
+                date: response.data.nova_entrada.date,
+                valor: response.data.nova_entrada.valor
+            })
         } else {
             formAddEntrada.errors = response.data.errors
         }
@@ -90,9 +96,17 @@ function handleUpdate(ev){
     entradaViewEmit('updated', {origin: 'entrada', data: ev.data, diff_value: ev.diff_value})
 }
 
-function handleDelete(val){
-    const entrada_excluida = data_entradas.value.find(entrada => entrada.id == val.id)
-    entradaViewEmit('deleted', {origin: 'entrada', data: entrada_excluida})
+function handleDelete(deleted_entrada_id){
+    const entrada_excluida = data_entradas.value.find(entrada => entrada.id == deleted_entrada_id)
+
+    entradaViewEmit('deleted', {
+        origin: 'entrada',
+        date: entrada_excluida.date,
+        valor: entrada_excluida.valor
+    })
+
+    const index = data_entradas.value.indexOf(entrada_excluida)
+    data_entradas.value.splice(index, 1)
 }
 </script>
 

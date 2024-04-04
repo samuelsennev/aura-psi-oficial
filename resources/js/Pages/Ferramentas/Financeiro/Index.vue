@@ -154,18 +154,14 @@ function errorFormat(errors) {
 }
 
 function handleStore(ev){
-    const ev_data = ev.data
-
-    if (estaContidoNoIntervalo(ev_data.date)){
+    if (estaContidoNoIntervalo(ev.date)){
         switch (ev.origin) {
             case 'entrada':
-                loaded_entradas.value.push(ev_data)
-                total_entradas.value += ev_data.valor
+                total_entradas.value += ev.valor
                 break;
 
             case 'saida':
-                loaded_saidas.value.push(ev_data)
-                total_saidas.value += ev_data.valor
+                total_saidas.value += ev.valor
                 break;
         }
     }

@@ -69,11 +69,11 @@ const submitFormSaida = () => {
             formAddSaida.reset();
             closeAddForm('saida');
 
-            data_saidas.value[data_saidas.value.length] = response.data.nova_saida
-            // saidaViewEmit('stored', {
-            //     origin: 'saida',
-            //     data: response.data.nova_saida
-            // })
+            data_saidas.value[data_saidas.value.length] = response.data.nova_saida;
+            saidaViewEmit('stored', {
+                origin: 'saida',
+                valor: response.data.nova_saida.valor
+            })
         } else {
             formAddSaida.errors = response.data.errors;
         }
@@ -98,7 +98,12 @@ function handleUpdate(ev){
 
 function handleDelete(deleted_saida_id){
     const saida_excluida = data_saidas.value.find(saida => saida.id == deleted_saida_id)
-    saidaViewEmit('deleted', {origin: 'saida', valor_saida_excluida: saida_excluida.valor})
+
+    saidaViewEmit('deleted', {
+        origin: 'saida',
+        date: saida_excluida.date,
+        valor: saida_excluida.valor
+    })
 
     const index = data_saidas.value.indexOf(saida_excluida)
     data_saidas.value.splice(index, 1)
