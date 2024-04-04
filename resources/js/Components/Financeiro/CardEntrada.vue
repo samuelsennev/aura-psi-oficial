@@ -91,7 +91,7 @@ function deleteEntrada(){
         closeEditEntrada()
 
         setTimeout(() => {
-            entradaEmit('deleted', {id: props.entrada.id})
+            entradaEmit('deleted', props.entrada.id)
         }, 301)
     })
 }
