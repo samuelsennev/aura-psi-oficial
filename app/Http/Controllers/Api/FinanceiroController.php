@@ -180,6 +180,11 @@ class FinanceiroController extends Controller
         }
 
         $entrada->delete();
+
+        return response()->json([
+            'message' => 'Entrada deletada com sucesso!',
+            'status' => 'success'
+        ], 200);
     }
 
     public function deleteSaida($id_saida){
@@ -193,6 +198,11 @@ class FinanceiroController extends Controller
         }
 
         $saida->delete();
+
+        return response()->json([
+            'message' => 'Saída deletada com sucesso!',
+            'status' => 'success'
+        ], 200);
     }
 
     public function filtrarDados($data_inicial, $data_final){

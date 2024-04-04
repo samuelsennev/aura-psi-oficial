@@ -92,11 +92,11 @@ function errorFormat(errors) {
 }
 
 function handleUpdate(ev){
-    console.log(ev)
     saidaViewEmit('updated', {origin: 'saida', data: ev.data, diff_value: ev.diff_value})
 }
 
 function handleDelete(val){
+    console.log(val)
     const saida_excluida = data_saidas.value.find(saida => saida.id == val.id)
     saidaViewEmit('deleted', {origin: 'saida', data: saida_excluida})
 }
