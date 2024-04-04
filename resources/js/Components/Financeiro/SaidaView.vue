@@ -98,9 +98,8 @@ function handleUpdate(ev){
 
 function handleDelete(val){
     const saida_excluida = data_saidas.value.find(saida => saida.id == val.id)
-    console.log('handleDelete', saida_excluida)
+    saidaViewEmit('deleted', {origin: 'saida', data: saida_excluida})
     // data_saidas.value = data_saidas.value.filter(saida => saida.id != val.id)
-    // saidaViewEmit('deleted', {origin: 'saida', data: saida_excluida})
 }
 </script>
 
