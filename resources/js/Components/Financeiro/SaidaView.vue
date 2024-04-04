@@ -7,7 +7,6 @@ import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import InputError from '@/Components/InputError.vue';
 import CardSaida from '@/Components/Financeiro/CardSaida.vue'
-import { data } from 'autoprefixer';
 
 const saidaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ saidas: Object, filtered_saidas: Object, show_filtered: Boolean })
