@@ -173,7 +173,6 @@ function handleStore(ev){
 
 function handleUpdate(ev){
     const ev_data = ev.data
-    console.log(ev_data)
 
     if (estaContidoNoIntervalo(ev_data.date)){
         switch (ev.origin) {
@@ -190,6 +189,7 @@ function handleUpdate(ev){
 
 function handleDelete(ev){
     const ev_data = ev.data
+    console.log(ev_data.date)
 
     if (estaContidoNoIntervalo(ev_data.date)){
         switch (ev.origin) {

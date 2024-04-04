@@ -10,7 +10,7 @@ import CardSaida from '@/Components/Financeiro/CardSaida.vue'
 
 const saidaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ saidas: Object, filtered_saidas: Object, show_filtered: Boolean })
-var data_saidas = ref(props.saidas)
+var data_saidas = ref(Object.values(props.saidas))
 
 const formAddSaida = useForm({
     titulo: '',
@@ -98,7 +98,9 @@ function handleUpdate(ev){
 
 function handleDelete(val){
     const saida_excluida = data_saidas.value.find(saida => saida.id == val.id)
-    saidaViewEmit('deleted', {origin: 'saida', data: saida_excluida})
+    console.log('handleDelete', saida_excluida)
+    // data_saidas.value = data_saidas.value.filter(saida => saida.id != val.id)
+    // saidaViewEmit('deleted', {origin: 'saida', data: saida_excluida})
 }
 </script>
 
