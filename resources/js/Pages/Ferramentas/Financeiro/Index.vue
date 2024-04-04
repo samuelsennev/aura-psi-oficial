@@ -194,26 +194,16 @@ function handleDelete(ev){
         switch (ev.origin) {
             case 'entrada':
                 const index_entrada = loaded_entradas.value.indexOf(ev_data)
-                loaded_entradas.value.splice(index_entrada, 1)
+                loaded_entradas.value.slice(index_entrada, 1)
                 total_entradas.value -= ev_data.valor
                 break;
 
             case 'saida':
                 const index_saida = loaded_saidas.value.indexOf(ev_data)
-
-                if(index_saida == 0 && loaded_saidas.value.length == 1){
-                    loaded_saidas.value = []
-                    total_saidas.value = 0
-                } else {
-                    loaded_saidas.value.splice(index_saida, 1)
-                    total_saidas.value -= ev_data.valor
-                }
-
-                console.log('switch - saida', loaded_saidas.value)
+                loaded_saidas.value.slice(index_saida, 1)
+                total_saidas.value -= ev_data.valor
                 break;
         }
-
-        console.log('fora do switch', loaded_saidas.value)
     }
 }
 
