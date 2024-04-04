@@ -205,12 +205,15 @@ function handleDelete(ev){
                     loaded_saidas.value = []
                     total_saidas.value = 0
                 } else {
-                    loaded_saidas.value = loaded_saidas.value.splice(index_saida, 1)
+                    loaded_saidas.value.splice(index_saida, 1)
                     total_saidas.value -= ev_data.valor
                 }
-                console.log(loaded_saidas.value)
+
+                console.log('switch - saida', loaded_saidas.value)
                 break;
         }
+
+        console.log('fora do switch', loaded_saidas.value)
     }
 }
 
