@@ -194,7 +194,7 @@ function handleDelete(ev){
         switch (ev.origin) {
             case 'entrada':
                 const index_entrada = loaded_entradas.value.indexOf(ev_data)
-                loaded_entradas.value = loaded_entradas.value.slice(index_entrada, 1)
+                loaded_entradas.value = loaded_entradas.value.splice(index_entrada, 1)
                 total_entradas.value -= ev_data.valor
                 break;
 
@@ -203,7 +203,9 @@ function handleDelete(ev){
                 console.log(index_saida)
                 console.log(loaded_saidas.value[index_saida])
                 console.log('antes', loaded_saidas.value)
-                loaded_saidas.value.slice(index_saida, 1)
+
+                loaded_saidas.value.splice(index_saida, 1)
+
                 console.log('depois', loaded_saidas.value)
                 total_saidas.value -= ev_data.valor
                 break;
