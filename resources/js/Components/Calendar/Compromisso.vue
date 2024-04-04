@@ -171,7 +171,7 @@ function errorFormat(errors) {
                     </AuraRegularButton>
                 </div>
             </form>
-            <div class="w-full flex justify-end space-x-2 border-t">
+            <div class="w-full flex justify-start space-x-2 border-t">
                 <DangerButton @click="openDeleteCompromissoModal" class="mt-4">
                     <p>Excluir</p>
                 </DangerButton>
