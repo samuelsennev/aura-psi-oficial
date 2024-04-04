@@ -200,9 +200,15 @@ function handleDelete(ev){
 
             case 'saida':
                 const index_saida = loaded_saidas.value.indexOf(ev_data)
-                console.log(index_saida)
-                loaded_saidas.value = loaded_saidas.value.splice(index_saida, 1)
-                total_saidas.value -= ev_data.valor
+
+                if(index_saida == 0 && loaded_saidas.value.length == 1){
+                    loaded_saidas.value = []
+                    total_saidas.value = 0
+                } else {
+                    loaded_saidas.value = loaded_saidas.value.splice(index_saida, 1)
+                    total_saidas.value -= ev_data.valor
+                }
+                console.log(loaded_saidas.value)
                 break;
         }
     }
