@@ -134,7 +134,7 @@ const submit = () => {
                             <p>Adicionar Paciente</p>
                         </AuraRegularButton>
                     </div>
-                    <div v-if="pacientes.length > 0" class="grid sm:grid-cols-3 grid-cols-1 gap-3 mx-3">
+                    <div v-if="loadedPacientes.length > 0" class="grid sm:grid-cols-3 grid-cols-1 gap-3 mx-3">
                         <a v-for="paciente in loadedPacientes" :key="paciente" :href="route('web.paciente', paciente.id)"
                         class="bg-white shadow-md rounded-2xl sm:mx-0 p-2 hover:bg-gray-200 hover:shadow-none transition duration-300">
                             <div class="w-full flex flex-row justify-start items-center space-x-4">
