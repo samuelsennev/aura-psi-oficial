@@ -187,26 +187,20 @@ function handleUpdate(ev){
     }
 }
 
-function handleDelete(ev){
+const handleDelete = (ev) => {
     const ev_data = ev.data
 
     if (estaContidoNoIntervalo(ev_data.date)){
-        switch (ev.origin) {
-            case 'entrada':
-                const index_entrada = loaded_entradas.value.indexOf(ev_data)
-                loaded_entradas.value = loaded_entradas.value.splice(index_entrada, 1)
-                total_entradas.value -= ev_data.valor
-                break;
-
-            case 'saida':
-                const index_saida = loaded_saidas.value.indexOf(ev_data)
-                loaded_saidas.value.splice(index_saida, 1)
-                total_saidas.value -= ev_data.valor
-                break;
+        if(ev.origin == 'entrada'){
+            const index_entrada = loaded_entradas.value.indexOf(ev_data)
+            loaded_entradas.value.splice(index_entrada, 1)
+            total_entradas.value -= ev_data.valor
+        } else if(ev.origin == 'saida'){
+            total_saidas.value -= ev_data.valor
+        } else {
+            console.log('Erro ao deletar registro - nem saida, nem entrada (?)')
         }
     }
-
-    console.log(loaded_saidas.value)
 }
 
 onBeforeUnmount(() => {

@@ -7,6 +7,7 @@ import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import InputError from '@/Components/InputError.vue';
 import CardSaida from '@/Components/Financeiro/CardSaida.vue'
+import { data } from 'autoprefixer';
 
 const saidaViewEmit = defineEmits(['stored', 'updated', 'deleted'])
 const props = defineProps({ saidas: Object, filtered_saidas: Object, show_filtered: Boolean })
@@ -69,10 +70,11 @@ const submitFormSaida = () => {
             formAddSaida.reset();
             closeAddForm('saida');
 
-            saidaViewEmit('stored', {
-                origin: 'saida',
-                data: response.data.nova_saida
-            })
+            data_saidas.value[data_saidas.value.length] = response.data.nova_saida
+            // saidaViewEmit('stored', {
+            //     origin: 'saida',
+            //     data: response.data.nova_saida
+            // })
         } else {
             formAddSaida.errors = response.data.errors;
         }
@@ -97,7 +99,10 @@ function handleUpdate(ev){
 
 function handleDelete(deleted_saida_id){
     const saida_excluida = data_saidas.value.find(saida => saida.id == deleted_saida_id)
-    saidaViewEmit('deleted', {origin: 'saida', data: saida_excluida})
+    saidaViewEmit('deleted', {origin: 'saida', valor_saida_excluida: saida_excluida.valor})
+
+    const index = data_saidas.value.indexOf(saida_excluida)
+    data_saidas.value.splice(index, 1)
 }
 </script>
 
