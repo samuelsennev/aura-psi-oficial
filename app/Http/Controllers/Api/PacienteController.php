@@ -125,7 +125,20 @@ class PacienteController extends Controller
         $historico->save();
 
         // Delete everything related to this paciente
-        $paciente->anotacoes()->delete();
+        // 1 - Excluir todas as anotações das sessões e as sessões
+        $sessoes = $paciente->sessoes()->get();
+        foreach($sessoes as $sessao){
+            $sessao->anotacoes()->delete();
+            $sessao->delete();
+        }
+
+        // 2 - Excluir todas as anotações gerais
+        $anotacoes = $paciente->anotacoes()->get();
+        foreach($anotacoes as $anotacao){
+            $anotacao->delete();
+        }
+
+        // 3 - Excluir o paciente
         $paciente->delete();
 
         return response()->json([
