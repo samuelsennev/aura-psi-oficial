@@ -11,8 +11,8 @@ const form = useForm({
     nome: '',
     data_nascimento: '',
     email: '',
-    cpf: '',
-    crp: '',
+    // cpf: '',
+    // crp: '',
     telefone: '',
     cidade: '',
     estado: '',
@@ -77,7 +77,7 @@ const submit = () => {
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4">
+            <!-- <div class="mt-4">
                 <InputLabel for="cpf" value="CPF" />
                 <TextInput
                     id="cpf"
@@ -103,7 +103,7 @@ const submit = () => {
                     autocomplete="crp"
                 />
                 <InputError class="mt-2" :message="form.errors.crp" />
-            </div>
+            </div> -->
 
             <div class="mt-4">
                 <InputLabel for="telefone" value="Telefone/Celular" />

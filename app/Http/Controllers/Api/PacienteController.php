@@ -19,7 +19,7 @@ class PacienteController extends Controller
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
             'data_nascimento' => ['required', 'string', 'max:10'],
-            'cpf' => ['required', 'string', 'max:14'],
+            // 'cpf' => ['required', 'string', 'max:14'],
             'estado_civil' => ['required', 'string'],
             'cidade' => ['required', 'string'],
             'estado' => ['required', 'string'],
@@ -33,7 +33,11 @@ class PacienteController extends Controller
             $paciente->user_id = Auth::id();
             $paciente->nome = $request->input('nome');
             $paciente->data_nascimento = $request->input('data_nascimento');
-            $paciente->cpf = $request->input('cpf');
+
+            $fake_cpf = "000.000.000-00";
+            $paciente->cpf = $fake_cpf;
+            // $paciente->cpf = $request->input('cpf');
+
             $paciente->estado_civil = $request->input('estado_civil');
             $paciente->cidade = $request->input('cidade');
             $paciente->estado = $request->input('estado');
@@ -64,7 +68,7 @@ class PacienteController extends Controller
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
             'data_nascimento' => ['required', 'string', 'max:10'],
-            'cpf' => ['required', 'string', 'max:14'],
+            // 'cpf' => ['required', 'string', 'max:14'],
             'estado_civil' => ['required', 'string'],
             'cidade' => ['required', 'string'],
             'estado' => ['required', 'string'],
@@ -91,7 +95,11 @@ class PacienteController extends Controller
         $paciente->user_id = Auth::id();
         $paciente->nome = $request->input('nome');
         $paciente->data_nascimento = $request->input('data_nascimento');
-        $paciente->cpf = $request->input('cpf');
+
+        $fake_cpf = "000.000.000-00";
+        $paciente->cpf = $fake_cpf;
+        // $paciente->cpf = $request->input('cpf');
+
         $paciente->estado_civil = $request->input('estado_civil');
         $paciente->cidade = $request->input('cidade');
         $paciente->estado = $request->input('estado');

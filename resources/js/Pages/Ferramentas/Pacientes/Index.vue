@@ -17,7 +17,7 @@ var loadedPacientes = ref(Object.values(props.pacientes))
 const form = useForm({
     nome: '',
     data_nascimento: '',
-    cpf: '',
+    // cpf: '',
     estado_civil: '',
     cidade: '',
     estado: '',
@@ -97,7 +97,7 @@ const submit = () => {
     axios.post(route('api.add.paciente'), {
         nome: form.nome,
         data_nascimento: form.data_nascimento,
-        cpf: form.cpf,
+        // cpf: form.cpf,
         estado_civil: form.estado_civil,
         cidade: form.cidade,
         estado: form.estado,
@@ -188,7 +188,7 @@ const submit = () => {
                             </div>
 
                             <!-- CPF -->
-                            <div class="mt-4">
+                            <!-- <div class="mt-4">
                                 <InputLabel for="cpf" value="CPF" />
                                 <TextInput
                                     id="cpf"
@@ -201,7 +201,7 @@ const submit = () => {
                                     autocomplete="cpf"
                                 />
                                 <InputError class="mt-2" :message="errorFormat(form.errors.cpf)" />
-                            </div>
+                            </div> -->
 
                             <!-- Estado Civil -->
                             <div class="mt-4">

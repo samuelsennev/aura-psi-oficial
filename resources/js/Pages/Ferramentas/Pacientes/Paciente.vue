@@ -58,7 +58,7 @@ function showCard(card_name){
 const formUpdatePaciente = useForm({
     nome: paciente.nome,
     data_nascimento: paciente.data_nascimento,
-    cpf: paciente.cpf,
+    // cpf: paciente.cpf,
     estado_civil: paciente.estado_civil,
     cidade: paciente.cidade,
     estado: paciente.estado,
@@ -77,7 +77,7 @@ const updatePaciente = () => {
     axios.put(route('api.update.paciente', paciente.id), {
         nome: formUpdatePaciente.nome,
         data_nascimento: formUpdatePaciente.data_nascimento,
-        cpf: formUpdatePaciente.cpf,
+        // cpf: formUpdatePaciente.cpf,
         estado_civil: formUpdatePaciente.estado_civil,
         cidade: formUpdatePaciente.cidade,
         estado: formUpdatePaciente.estado,
@@ -89,7 +89,7 @@ const updatePaciente = () => {
             formUpdatePaciente.errors = []
             formUpdatePaciente.nome = response.data.paciente_atualizado.nome
             formUpdatePaciente.data_nascimento = response.data.paciente_atualizado.data_nascimento
-            formUpdatePaciente.cpf = response.data.paciente_atualizado.cpf
+            // formUpdatePaciente.cpf = response.data.paciente_atualizado.cpf
             formUpdatePaciente.estado_civil = response.data.paciente_atualizado.estado_civil
             formUpdatePaciente.cidade = response.data.paciente_atualizado.cidade
             formUpdatePaciente.estado = response.data.paciente_atualizado.estado
@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
                                     </div>
 
                                     <!-- CPF -->
-                                    <div class="mt-4">
+                                    <!-- <div class="mt-4">
                                         <InputLabel for="cpf" value="CPF" />
                                         <TextInput
                                             id="cpf"
@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
                                             autocomplete="cpf"
                                         />
                                         <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.cpf)" />
-                                    </div>
+                                    </div> -->
 
                                     <!-- Estado Civil -->
                                     <div class="mt-4">
