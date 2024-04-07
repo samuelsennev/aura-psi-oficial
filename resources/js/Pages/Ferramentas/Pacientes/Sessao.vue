@@ -41,21 +41,21 @@ function showCard(card_name){
             }, 300)
 
             button.classList.replace('text-white', 'text-gray-500')
-            button.classList.remove('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
+            button.classList.remove('bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-indigo-400', 'hover:bg-gray-200')
         } else if(card.id == 'card_'+card_name){
             setTimeout(() => {
                 card.classList.remove('hidden')
             }, 300)
 
             button.classList.replace('text-gray-500', 'text-white')
-            button.classList.add('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-500')
+            button.classList.add('bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-400')
         } else {
             card.classList.add('hidden')
             button.classList.replace('text-white', 'text-gray-500')
-            button.classList.remove('text-white', 'bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
+            button.classList.remove('text-white', 'bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-indigo-400', 'hover:bg-gray-200')
         }
     }
 }
@@ -93,7 +93,7 @@ function handleSessaoUpdated(sessao){
                         <!-- Botôes dos cards -->
                         <div class="w-full grid grid-cols-2 gap-2 p-3" id="info_buttons">
                             <button id="button_anotacoes" @click="showCard('anotacoes')"
-                                class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
+                                class="w-full text-white bg-aura shadow-md rounded-2xl p-2 hover:bg-indigo-400 hover:shadow-none transition duration-300">
                                 <p class="w-full text-sm sm:text-md">Anotações</p>
                             </button>
                             <button id="button_detalhes" @click="showCard('detalhes')"

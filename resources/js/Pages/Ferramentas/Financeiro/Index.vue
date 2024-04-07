@@ -73,21 +73,21 @@ function showCard(card_name){
             }, 300)
 
             button.classList.replace('text-white', 'text-gray-500')
-            button.classList.remove('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
+            button.classList.remove('bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-indigo-400', 'hover:bg-gray-200')
         } else if(card.id == 'card_'+card_name){
             setTimeout(() => {
                 card.classList.remove('hidden')
             }, 300)
 
             button.classList.replace('text-gray-500', 'text-white')
-            button.classList.add('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-500')
+            button.classList.add('bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-400')
         } else {
             card.classList.add('hidden')
             button.classList.replace('text-white', 'text-gray-500')
             button.classList.remove('text-white', 'bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
+            button.classList.replace('hover:bg-aura', 'hover:bg-gray-200')
         }
     }
 }
@@ -252,7 +252,7 @@ onBeforeUnmount(() => {
 
                 <div class="w-full grid grid-cols-3 justify-between gap-x-2" id="info_buttons">
                     <button id="button_informacoes" @click="showCard('entradas')"
-                        class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
+                        class="w-full text-white bg-aura shadow-md rounded-2xl p-2 hover:bg-indigo-400 hover:shadow-none transition duration-300">
                         <p class="w-full text-md sm:text-md">Entradas</p>
                     </button>
                     <button id="button_prontuarios" @click="showCard('saidas')"

@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
 
                 <button @click="selected(d)" class="w-9 h-9 rounded-2xl text-center text-gray-500 hover:bg-gray-300 transition duration-300"
                 :class="{
-                    'bg-aura-light text-white font-bold shadow-md hover:shadow-none':
+                    'bg-aura text-white font-bold shadow-md hover:shadow-none':
                         d.date == dayjs().date() &&
                         selectedValues.month == dayjs().month() &&
                         selectedValues.year == dayjs().year(),

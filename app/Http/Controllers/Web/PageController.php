@@ -33,8 +33,16 @@ class PageController extends Controller
             ->where('data_inicio', '>=', date('Y-m-d', strtotime('last sunday')))
             ->where('data_termino', '<=', date('Y-m-d', strtotime('this saturday')));
 
-        $comeco_semana = date('Y-m-d', strtotime('last sunday'));
-        $fim_semana = date('Y-m-d', strtotime('this saturday'));
+
+        $today = date('D', strtotime('today'));
+
+        if($today == 'Sun'){
+            $comeco_semana = date('Y-m-d', strtotime('today'));
+            $fim_semana = date('Y-m-d', strtotime('this saturday'));
+        } else {
+            $comeco_semana = date('Y-m-d', strtotime('last sunday'));
+            $fim_semana = date('Y-m-d', strtotime('this saturday'));
+        }
 
         $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())
             ->where('data_inicio', '>=', $comeco_semana)
@@ -94,6 +102,7 @@ class PageController extends Controller
             $compromissos = Compromisso::all()->where('user_id', '=', Auth::id())
                 ->where('data_inicio', '>=', $comeco_semana)
                 ->where('data_termino', '<=', $fim_semana);
+
 
             return Inertia::render('Ferramentas/Agenda/Index', [
                 'compromissos' => $compromissos

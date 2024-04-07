@@ -11,8 +11,10 @@ import SessaoView from '@/Components/Pacientes/Sessoes/SessaoView.vue';
 import Anotacoes from '@/Components/Pacientes/AnotacoesGerais/Anotacoes.vue';
 
 const pageProps = defineProps({paciente: Object});
-const paciente = pageProps.paciente
+var paciente = pageProps.paciente
 const sessoes = paciente.sessoes
+
+var idade_paciente = calcularIdade()
 
 // General Functions
 function showCard(card_name){
@@ -35,21 +37,21 @@ function showCard(card_name){
             }, 300)
 
             button.classList.replace('text-white', 'text-gray-500')
-            button.classList.remove('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
+            button.classList.remove('bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-indigo-400', 'hover:bg-gray-200')
         } else if(card.id == 'card_'+card_name){
             setTimeout(() => {
                 card.classList.remove('hidden')
             }, 300)
 
             button.classList.replace('text-gray-500', 'text-white')
-            button.classList.add('bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-500')
+            button.classList.add('bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-gray-200', 'hover:bg-indigo-400')
         } else {
             card.classList.add('hidden')
             button.classList.replace('text-white', 'text-gray-500')
-            button.classList.remove('text-white', 'bg-indigo-400', 'shadow-md', 'hover:shadow-none')
-            button.classList.replace('hover:bg-indigo-500', 'hover:bg-gray-200')
+            button.classList.remove('text-white', 'bg-aura', 'shadow-md', 'hover:shadow-none')
+            button.classList.replace('hover:bg-indigo-400', 'hover:bg-gray-200')
         }
     }
 }
@@ -98,6 +100,9 @@ const updatePaciente = () => {
             formUpdatePaciente.nivel_escolaridade = response.data.paciente_atualizado.nivel_escolaridade
 
             formUpdatePaciente.processing = false
+
+            paciente = response.data.paciente_atualizado
+            idade_paciente = calcularIdade()
         } else {
             formUpdatePaciente.errors = response.data.errors
         }
@@ -152,20 +157,17 @@ function errorFormat(errors) {
     return error
 }
 
-function calcularIdade(data_nascimento){
+function calcularIdade(){
     // Calcule a idade em anos, meses e dias a partir da data de nascimento e retorne a idade no formato "X anos, Y meses e Z dias"
-    var data_nascimento = new Date(data_nascimento)
-    var data_atual = new Date()
-    var idade = data_atual.getFullYear() - data_nascimento.getFullYear() - 1
-    var mes = data_nascimento.getMonth() - data_atual.getMonth() - 1
+    let idade_anos = new Date().getFullYear() - Number(paciente.data_nascimento.split('/')[2])
+    let idade_meses = new Date().getMonth() - Number(paciente.data_nascimento.split('/')[1])
 
-    if(mes < 0 || (mes === 0 && dia < 0)){
-        idade--
-    } else if(mes === 0 && dia === 0){
-        return idade + ' anos'
-    } else {
-        return idade + ' anos e ' + mes + ' meses'
+    if(idade_meses < 0){
+        idade_anos -= 1
+        idade_meses = 12 + idade_meses
     }
+
+    return idade_anos + ' anos e ' + idade_meses + ' meses'
 }
 
 onBeforeUnmount(() => {
@@ -200,14 +202,14 @@ onBeforeUnmount(() => {
                                 class="h-20 w-20 rounded-lg inline-block object-cover flex-shrink-0">
                             <div class="w-full">
                                 <p class="w-full font-bold text-lg text-black">{{ paciente.nome }}</p>
-                                <p class="w-full font-light text-base text-gray-500">{{ calcularIdade(paciente.data_nascimento) }}</p>
+                                <p class="w-full font-light text-base text-gray-500">{{ calcularIdade() }}</p>
                             </div>
                         </div>
 
                         <!-- Botôes dos cards -->
                         <div class="w-full grid grid-cols-3 gap-2 pt-2" id="info_buttons">
                             <button id="button_sessoes" @click="showCard('sessoes')"
-                                class="w-full text-white bg-indigo-400 shadow-md rounded-2xl p-2 hover:bg-indigo-500 hover:shadow-none transition duration-300">
+                                class="w-full text-white bg-aura shadow-md rounded-2xl p-2 hover:bg-indigo-400 hover:shadow-none transition duration-300">
                                 <p class="w-full text-sm sm:text-md">Sessões</p>
                             </button>
                             <button id="button_anotacoes" @click="showCard('anotacoes')"
