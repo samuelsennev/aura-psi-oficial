@@ -21,7 +21,7 @@ Route::middleware(['admin'])->group(function () {
 });
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
-    Route::get('/home', [PageController::class, 'home'])->name('web.home');
+    // Route::get('/home', [PageController::class, 'home'])->name('web.home');
 
     Route::get('/', [PageController::class, 'agenda'])->name('web.agenda');
 
