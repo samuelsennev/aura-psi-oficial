@@ -52,7 +52,7 @@ class AdminController extends Controller
 
         return response()->json([
             'message' => 'Admin criado com sucesso!',
-            'admin' => $admin,
-        ], 201);
+            'status' => 'success',
+        ], 200);
     }
 }
