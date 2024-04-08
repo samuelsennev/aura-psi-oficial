@@ -317,7 +317,7 @@ async function handleCompromissoDeleted(codigo_compromisso){
             <thead>
                 <tr>
                     <th></th>
-                    <th class="text-xs sm:text-sm text-center text-gray-500 p-3" v-for="(day, index) in days" :key="day"
+                    <th class="text-xs sm:text-sm text-center p-3" v-for="(day, index) in days" :key="day"
                         :class="{'text-aura font-bold': dayjs().date() == weekDays[index], 'text-gray-500 font-light': dayjs().date() != weekDays[index]}">
                         <p class="w-full text-center">{{ day }}</p>
                         <p class="w-full text-center">{{ weekDays[index] }}</p>
