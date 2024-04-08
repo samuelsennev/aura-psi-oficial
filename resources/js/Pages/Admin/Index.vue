@@ -124,7 +124,6 @@ function errorFormat(errors) {
                                 v-model="formAddAdmin.email"
                                 type="email"
                                 class="mt-1 block w-full"
-                                maxlength="25"
                                 required
                             />
                             <InputError class="mt-2" :message="errorFormat(formAddAdmin.errors.email)" />
