@@ -90,7 +90,7 @@ function errorFormat(errors) {
             </h2>
         </template>
 
-        <div class="sm:py-8 py-4">
+        <div class="sm:py-8 py-4 mx-4">
             <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-4">
                 <!-- Add new admin -->
                 <div class="flex justify-end space-x-2">
