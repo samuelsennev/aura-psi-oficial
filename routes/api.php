@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\Api\AdminController;
 use App\Http\Controllers\Api\AgendaController;
 use App\Http\Controllers\Api\PacienteController;
 use App\Http\Controllers\Api\FinanceiroController;
@@ -15,6 +16,14 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+
+Route::middleware(['admin'])->group(function() {
+    Route::prefix('/admin')->group(function () {
+        Route::post('/adicionar', [AdminController::class, 'storeAdmin'])->name('api.add.admin');
+        // Route::put('/{id_admin}/atualizar', [AdminController::class, 'updateAdmin'])->name('api.update.admin');
+        // Route::delete('/{id_admin}/excluir', [AdminController::class, 'deleteAdmin'])->name('api.delete.admin');
+    });
+});
 
 Route::middleware(['auth'])->group(function () {
     Route::prefix('/agenda')->group(function (){
