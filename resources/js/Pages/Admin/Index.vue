@@ -63,11 +63,11 @@ const submitFormAdmin = () => {
     }).then(response => {
         if(response.data.status == 'success'){
             formAddAdmin.reset()
+            closeAddForm('admin')
         } else {
             formAddAdmin.errors = response.data.errors
         }
     }).finally(() => {
-        closeAddForm('admin')
         formAddAdmin.processing = false;
     });
 }
