@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\Web\AdminController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -15,6 +16,9 @@ use App\Http\Controllers\Web\PageController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::middleware(['admin'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])->name('web.admin');
+});
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
     Route::get('/home', [PageController::class, 'home'])->name('web.home');
