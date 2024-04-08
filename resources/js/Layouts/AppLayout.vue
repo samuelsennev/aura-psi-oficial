@@ -42,7 +42,7 @@ const logout = () => {
                             <!-- Logo -->
                             <div class="shrink-0 flex items-center">
                                 <Link :href="route('web.agenda')">
-                                    <ApplicationMark class="block h-12 w-12" />
+                                    <ApplicationMark class="block h-10 w-10" />
                                 </Link>
                             </div>
 
