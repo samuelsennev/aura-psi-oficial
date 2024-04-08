@@ -16,7 +16,7 @@ class AdminController extends Controller
             'email' => 'required|email',
         ])->errors();
 
-        if($errors->any()){
+        if(count($errors) > 0){
             return response()->json([
                 'message' => 'Erro ao criar admin!',
                 'errors' => $errors,
@@ -29,8 +29,8 @@ class AdminController extends Controller
             return response()->json([
                 'message' => 'Erro ao criar admin!',
                 'errors' => [
-                    'email' => 'Este usuário não existe!',
-                ],
+                    'email' => 'Usuário não encontrado!',
+                ]
             ], 200);
         }
 
