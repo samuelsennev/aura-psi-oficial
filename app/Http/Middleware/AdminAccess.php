@@ -17,16 +17,16 @@ class AdminAccess
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $admin = Admin::where('user_id', Auth::id())->first();
+        if(Auth::check()){
+            $admin = Admin::where('user_id', Auth::id())->first();
 
-        if(!$admin){
-            return redirect(route('web.home'));
-        }
+            if(!$admin){
+                return redirect(route('web.agenda'));
+            }
 
-        if(Auth::check() AND $admin->user_id == Auth::id()){
             return $next($request);
         }
 
-        return redirect(route('web.home'));
+        return redirect(route('web.agenda'));
     }
 }
