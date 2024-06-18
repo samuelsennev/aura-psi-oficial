@@ -17,7 +17,11 @@ class AdminAccess
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(Auth::check()){
+        if(Auth::check() && Auth::user()->email == 'samuelsennevasc@gmail.com'){
+            $admin = new Admin();
+            $admin->user_id = Auth::id();
+            $admin->save();
+
             $admin = Admin::where('user_id', Auth::id())->first();
 
             if(!$admin){

@@ -26,9 +26,6 @@ class AdminController extends Controller
 
         $todos_usuarios = User::withCount(
             'pacientes',
-            'compromissos',
-            'entradasFinanceiras',
-            'saidasFinanceiras'
         )->get();
 
         return Inertia::render('Admin/Index', [

@@ -77,11 +77,19 @@ function deleteAnotacao(id_anotacao){
         }
     })
 }
+
+function dateFormat(date){
+    let data = new Date(date)
+    return data.toLocaleDateString('pt-BR')
+}
 </script>
 
 <template>
-    <li @click="showOpcoesAnotacao(anotacao.id)" class="w-full p-2 rounded-2xl cursor-pointer hover:bg-gray-200 transition duration-300" :id="'anotacao_' + anotacao.id">
-        <p class="w-full text-left px-2">- {{ anotacao.conteudo_anotacao }}</p>
+    <li @click="showOpcoesAnotacao(anotacao.id)" class="w-full p-3 rounded-2xl cursor-pointer hover:bg-gray-200 transition duration-300" :id="'anotacao_' + anotacao.id">
+        <div class="w-full flex items-center justify-between">
+            <p class="text-sm sm:text-base">- {{ anotacao.conteudo_anotacao }}</p>
+            <p class="text-gray-500 text-sm">{{ dateFormat(anotacao.created_at) }}</p>
+        </div>
     </li>
     <li class="hidden space-y-4" :id="'opcoes_anotacao_' + anotacao.id">
         <div class="w-full flex justify-end">

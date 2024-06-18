@@ -66,15 +66,15 @@ function handleSessaoUpdated(sessao){
 </script>
 
 <template>
-    <AppLayout title="Sessão 1">
+    <AppLayout :title="loaded_sessao.titulo">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Sessão 1
+                {{ loaded_sessao.titulo }}
             </h2>
         </template>
 
         <div class="sm:py-8 py-4">
-            <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-4">
+            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
                 <div class="p-3 space-y-2">
                     <div class="flex justify-between">
                         <Link :href="route('web.paciente', id_paciente)"

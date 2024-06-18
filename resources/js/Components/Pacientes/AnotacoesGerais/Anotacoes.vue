@@ -14,6 +14,10 @@ const props = defineProps({
 
 var anotacoes = props.anotacoes
 
+anotacoes.sort((a, b) => {
+    return new Date(b.created_at) - new Date(a.created_at)
+})
+
 const formAnotacao = useForm({conteudo_anotacao: '', processing: false})
 
 function showForm(form_sufix){
@@ -100,28 +104,32 @@ function errorFormat(errors) {
 
 <template>
     <div class="space-y-4 hidden transition duration-300" id="card_anotacoes">
-        <div class="w-full flex justify-end">
-            <AuraRegularButton @click="showForm('anotacoes')" id="botao_abrir_anotacoes">
-                <p>Nova Anotação</p>
-            </AuraRegularButton>
+        <div class="w-full space-y-4">
+            <div class="w-full flex justify-between">
+                <p class="font-bold text-lg text-black">Suas Anotações</p>
 
-            <button @click="closeForm('anotacoes')"
-                class="hidden rounded-full p-1 bg-gray-200 text-gray-500 hover:bg-gray-400 hover:text-gray-600 transition duration-300"
-                id="botao_fechar_anotacoes">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                </svg>
-            </button>
+                <AuraRegularButton @click="showForm('anotacoes')" id="botao_abrir_anotacoes">
+                    <p>Nova Anotação</p>
+                </AuraRegularButton>
+
+                <button @click="closeForm('anotacoes')"
+                    class="hidden rounded-full p-1 bg-gray-200 text-gray-500 hover:bg-gray-400 hover:text-gray-600 transition duration-300"
+                    id="botao_fechar_anotacoes">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <!-- Form Anotações -->
-        <div class="w-full hidden" id="form_anotacoes">
+        <div class="w-full hidden bg-white rounded-2xl p-3 border" id="form_anotacoes">
             <form @submit.prevent="submitAnotacoes" class="w-full space-y-4">
                 <div>
                     <InputLabel for="anotacao" value="Nova anotação"/>
@@ -146,8 +154,6 @@ function errorFormat(errors) {
 
         <!-- Stored Anotações -->
         <div class="w-full space-y-2" id="anotacoes_adicionadas">
-            <p class="font-bold text-black">Suas Anotações</p>
-
             <ul v-if="anotacoes.length > 0" class="w-full space-y-1">
                 <Anotacao @updated="anotacaoUpdatedHandler" @deleted="anotacaoDeletedHandler" v-for="nota in anotacoes" :key="nota" :anotacao="nota"/>
             </ul>

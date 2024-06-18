@@ -16,6 +16,10 @@ var sessoes = props.sessoes.sort((a, b) => {
     return new Date(b.created_at) - new Date(a.created_at)
 })
 
+sessoes.sort((a, b) => {
+    return new Date(b.created_at) - new Date(a.created_at)
+})
+
 const formSessao = useForm({titulo: '', processing: false, errors: {}})
 
 const submitSessao = () => {
@@ -44,10 +48,13 @@ function showForm(form_sufix){
     let form = document.getElementById('form_' + form_sufix)
     let botao_abrir = document.getElementById('botao_abrir_' + form_sufix)
     let botao_fechar = document.getElementById('botao_fechar_' + form_sufix)
+    let card_sessoes_title = document.getElementById('card_sessoes_title')
 
     botao_abrir.classList.add('opacity-0')
 
     setTimeout(() => {
+        card_sessoes_title.textContent = 'Nova Sessão'
+
         botao_abrir.classList.add('hidden')
         botao_abrir.classList.remove('opacity-0')
 
@@ -60,11 +67,13 @@ function closeForm(form_sufix){
     let form = document.getElementById('form_' + form_sufix)
     let botao_abrir = document.getElementById('botao_abrir_' + form_sufix)
     let botao_fechar = document.getElementById('botao_fechar_' + form_sufix)
+    let card_sessoes_title = document.getElementById('card_sessoes_title')
 
     form.classList.add('opacity-0', 'transition', 'duration-300')
     botao_fechar.classList.add('opacity-0')
 
     setTimeout(() => {
+        card_sessoes_title.textContent = 'Sessões realizadas'
         form.classList.add('hidden')
         botao_fechar.classList.add('hidden')
 
@@ -87,8 +96,10 @@ function errorFormat(errors) {
 
 <template>
     <div class="transition duration-300" id="card_sessoes">
-        <div class="w-full space-y-3">
-            <div class="w-full flex justify-end">
+        <div class="w-full space-y-4">
+            <div class="w-full flex items-center justify-between">
+                <p class="font-bold text-lg text-black" id="card_sessoes_title">Sessões realizadas</p>
+
                 <AuraRegularButton @click="showForm('sessoes')" id="botao_abrir_sessoes">
                     <p>Nova Sessão</p>
                 </AuraRegularButton>
@@ -109,7 +120,7 @@ function errorFormat(errors) {
             </div>
 
             <!-- Form Add Sessão -->
-            <div class="w-full hidden" id="form_sessoes">
+            <div class="w-full hidden bg-white rounded-2xl p-3 border" id="form_sessoes">
                 <form @submit.prevent="submitSessao" class="w-full space-y-4">
                     <div>
                         <InputLabel for="sessao" value="Título"/>
@@ -133,7 +144,14 @@ function errorFormat(errors) {
                 </form>
             </div>
 
-            <CardSessao v-for="sessao in sessoes" :key="sessao" :sessao="sessao" :id_paciente="id_paciente"/>
+            <div class="w-full space-y-2" id="anotacoes_adicionadas">
+                <ul v-if="sessoes.length > 0" class="w-full space-y-1">
+                    <CardSessao v-for="sessao in sessoes" :key="sessao" :sessao="sessao" :id_paciente="id_paciente"/>
+                </ul>
+                <div v-else>
+                    <p class="w-full text-center text-gray-600">Nenhuma sessão foi realizada :(</p>
+                </div>
+            </div>
         </div>
     </div>
 </template>

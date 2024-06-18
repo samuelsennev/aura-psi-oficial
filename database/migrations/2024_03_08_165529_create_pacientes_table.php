@@ -15,14 +15,11 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->string('nome');
-            $table->string('data_nascimento');
-            $table->string('cpf');
-            $table->string('estado_civil');
-            $table->string('cidade');
-            $table->string('estado');
-            $table->string('celular');
-            $table->string('profissao');
-            $table->string('nivel_escolaridade');
+            $table->string('recorrencia_consulta');
+            $table->string('dia_da_semana');
+            $table->string('horario_inicio');
+            $table->string('horario_termino');
+            $table->string('valor_sessao');
             $table->string('profile_photo_path', 2048)->nullable();
             $table->timestamps();
 

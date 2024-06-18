@@ -1,5 +1,9 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
+
+const props = defineProps({
+    pacientes: Object,
+});
 </script>
 
 <template>
@@ -10,10 +14,11 @@ import AppLayout from '@/Layouts/AppLayout.vue';
             </h2>
         </template>
 
-        <div class="sm:py-8 py-4">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-md rounded-2xl sm:mx-0 mx-3">
-                    Teste
+        <div class="sm:py-8 py-4 mx-3">
+            <div class="max-w-2xl mx-auto sm:px-6 lg:px-8 space-y-2">
+                <p class="text-lg">Compromissos de hoje:</p>
+                <div class="w-full bg-white rounded-2xl shadow-md p-3" v-for="paciente in pacientes" :key="paciente">
+                    {{ paciente.nome }}
                 </div>
             </div>
         </div>

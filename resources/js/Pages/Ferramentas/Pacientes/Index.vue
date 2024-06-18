@@ -16,14 +16,11 @@ var loadedPacientes = ref(Object.values(props.pacientes))
 
 const form = useForm({
     nome: '',
-    data_nascimento: '',
-    // cpf: '',
-    estado_civil: '',
-    cidade: '',
-    estado: '',
-    celular: '',
-    profissao: '',
-    nivel_escolaridade: '',
+    recorrencia_consulta: '0',
+    dia_da_semana: '',
+    horario_inicio: '',
+    horario_termino: '',
+    valor_sessao: '',
 });
 
 function showForm(){
@@ -94,24 +91,31 @@ function errorFormat(errors) {
 }
 
 const submit = () => {
+    form.processing = true
+
+    if(form.recorrencia_pagamento == '3'){
+        form.tipo_chave_pix = 'NA'
+        form.chave_pix = 'NA'
+        form.ocasiao_pagamento = 'NA'
+    }
+
     axios.post(route('api.add.paciente'), {
         nome: form.nome,
-        data_nascimento: form.data_nascimento,
-        // cpf: form.cpf,
-        estado_civil: form.estado_civil,
-        cidade: form.cidade,
-        estado: form.estado,
-        celular: form.celular,
-        profissao: form.profissao,
-        nivel_escolaridade: form.nivel_escolaridade,
+        recorrencia_consulta: form.recorrencia_consulta,
+        dia_da_semana: form.dia_da_semana,
+        horario_inicio: form.horario_inicio,
+        horario_termino: form.horario_termino,
+        valor_sessao: form.valor_sessao,
     }).then(response => {
         if(response.data.status == 'success'){
             loadedPacientes.value[loadedPacientes.value.length] = response.data.novo_paciente
             form.errors = []
             form.reset()
+            form.processing = false
             closeForm()
         } else {
             form.errors = response.data.errors
+            form.processing = false
         }
     })
 };
@@ -134,7 +138,7 @@ const submit = () => {
                             <p>Adicionar Paciente</p>
                         </AuraRegularButton>
                     </div>
-                    <div v-if="loadedPacientes.length > 0" class="grid sm:grid-cols-3 grid-cols-1 gap-3 mx-3">
+                    <div v-if="loadedPacientes.length > 0" class="grid sm:grid-cols-3 grid-cols-1 gap-3 mx-3 sm:mx-0">
                         <a v-for="paciente in loadedPacientes" :key="paciente" :href="route('web.paciente', paciente.id)"
                         class="bg-white shadow-md rounded-2xl sm:mx-0 p-2 hover:bg-gray-200 hover:shadow-none transition duration-300">
                             <div class="w-full flex flex-row justify-start items-center space-x-4">
@@ -173,130 +177,82 @@ const submit = () => {
                                 <InputError class="mt-2" :message="errorFormat(form.errors.nome)" />
                             </div>
 
-                            <!-- Data de nascimento -->
+                            <!-- Recorrência da consulta -->
                             <div class="mt-4">
-                                <InputLabel for="data_nascimento" value="Data de nascimento" />
-                                <TextInput
-                                    id="data_nascimento"
-                                    v-model="form.data_nascimento"
-                                    type="text"
-                                    class="mt-1 block w-full"
-                                    v-mask-date.br
-                                    required
-                                />
-                                <InputError class="mt-2" :message="errorFormat(form.errors.data_nascimento)" />
+                                <InputLabel for="recorrencia_consulta" value="Recorrência da consulta" />
+                                <select v-model="form.recorrencia_consulta" class="w-full rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Semanal</option>
+                                    <option value="2">Quinzenal</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_consulta)" />
                             </div>
 
-                            <!-- CPF -->
-                            <!-- <div class="mt-4">
-                                <InputLabel for="cpf" value="CPF" />
+                            <!-- Dia da sessão -->
+                            <div class="mt-4">
+                                <InputLabel for="dia_da_semana" value="Dia da sessão" />
+                                <select v-model="form.dia_da_semana" class="w-full rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Segunda-feira</option>
+                                    <option value="2">Terça-feira</option>
+                                    <option value="3">Quarta-feira</option>
+                                    <option value="4">Quinta-feira</option>
+                                    <option value="5">Sexta-feira</option>
+                                    <option value="6">Sábado</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.dia_da_semana)" />
+                            </div>
+
+                            <!-- Horário de início/término -->
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+                                <div class="w-full">
+                                    <InputLabel for="horario_inicio" value="Horário de início da sessão (formato 24h)" />
+                                    <TextInput
+                                        id="horario_inicio"
+                                        v-model="form.horario_inicio"
+                                        type="text"
+                                        class="mt-1 block w-full"
+                                        required
+                                        autofocus
+                                        autocomplete="horario_inicio"
+                                        placeholder="Ex.: 17:00"
+                                        maxlength="5"
+                                    />
+                                    <InputError class="mt-2" :message="errorFormat(form.errors.horario_inicio)" />
+                                </div>
+
+                                <!-- Horário de término -->
+                                <div class="w-full">
+                                    <InputLabel for="horario_termino" value="Horário de término da sessão (formato 24h)" />
+                                    <TextInput
+                                        id="horario_termino"
+                                        v-model="form.horario_termino"
+                                        type="text"
+                                        class="mt-1 block w-full"
+                                        required
+                                        autofocus
+                                        autocomplete="horario_termino"
+                                        placeholder="Ex.: 18:00"
+                                        maxlength="5"
+                                    />
+                                    <InputError class="mt-2" :message="errorFormat(form.errors.horario_termino)" />
+                                </div>
+                            </div>
+
+                            <!-- Valor da sessão -->
+                            <div class="mt-4">
+                                <InputLabel for="valor_sessao" value="Valor da sessão" />
                                 <TextInput
-                                    id="cpf"
-                                    v-model="form.cpf"
-                                    v-mask-cpf
+                                    id="valor_sessao"
+                                    v-model="form.valor_sessao"
                                     type="text"
                                     class="mt-1 block w-full"
                                     required
                                     autofocus
-                                    autocomplete="cpf"
+                                    autocomplete="valor_sessao"
+                                    placeholder="Somente o valor - ex.: 100,00"
                                 />
-                                <InputError class="mt-2" :message="errorFormat(form.errors.cpf)" />
-                            </div> -->
-
-                            <!-- Estado Civil -->
-                            <div class="mt-4">
-                                <InputLabel for="estado_civil" value="Estado Civil" />
-                                <TextInput
-                                    id="estado_civil"
-                                    v-model="form.estado_civil"
-                                    type="text"
-                                    class="mt-1 block w-full"
-                                    required
-                                    autofocus
-                                    autocomplete="estado_civil"
-                                />
-                                <InputError class="mt-2" :message="errorFormat(form.errors.estado_civil)" />
+                                <InputError class="mt-2" :message="errorFormat(form.errors.valor_sessao)" />
                             </div>
 
-                            <div class="mt-4 w-full grid grid-cols-2 items-center gap-4">
-                                <!-- Cidade -->
-                                <div class="w-full">
-                                    <InputLabel for="cidade" value="Cidade" />
-                                    <TextInput
-                                        id="cidade"
-                                        v-model="form.cidade"
-                                        type="text"
-                                        class="mt-1 block w-full"
-                                        required
-                                        autofocus
-                                        autocomplete="cidade"
-                                    />
-                                    <InputError class="mt-2" :message="errorFormat(form.errors.cidade)" />
-                                </div>
-
-                                <!-- Estado -->
-                                <div class="w-full">
-                                    <InputLabel for="estado" value="Estado" />
-                                    <TextInput
-                                        id="estado"
-                                        v-model="form.estado"
-                                        type="text"
-                                        class="mt-1 block w-full"
-                                        required
-                                        autofocus
-                                        autocomplete="estado"
-                                    />
-                                    <InputError class="mt-2" :message="errorFormat(form.errors.estado)" />
-                                </div>
-                            </div>
-
-                            <!-- Celular -->
-                            <div class="mt-4">
-                                <InputLabel for="celular" value="Telefone/Celular" />
-                                <TextInput
-                                    id="celular"
-                                    v-model="form.celular"
-                                    v-mask-phone.br
-                                    type="text"
-                                    class="mt-1 block w-full"
-                                    required
-                                    autofocus
-                                    autocomplete="celular"
-                                />
-                                <InputError class="mt-2" :message="errorFormat(form.errors.celular)" />
-                            </div>
-
-                            <div class="mt-4 w-full grid grid-cols-1 sm:grid-cols-2 items-center gap-4">
-                                <!-- Profissão -->
-                                <div class="w-full">
-                                    <InputLabel for="profissao" value="Profissão" />
-                                    <TextInput
-                                        id="profissao"
-                                        v-model="form.profissao"
-                                        type="text"
-                                        class="mt-1 block w-full"
-                                        required
-                                        autofocus
-                                        autocomplete="profissao"
-                                    />
-                                    <InputError class="mt-2" :message="errorFormat(form.errors.profissao)" />
-                                </div>
-
-                                <!-- Nível escolaridade -->
-                                <div class="w-full">
-                                    <InputLabel for="nivel_escolaridade" value="Nível de escolaridade" />
-                                    <TextInput
-                                        id="nivel_escolaridade"
-                                        v-model="form.nivel_escolaridade"
-                                        type="text"
-                                        class="mt-1 block w-full"
-                                        required
-                                        autofocus
-                                        autocomplete="nivel_escolaridade"
-                                    />
-                                    <InputError class="mt-2" :message="errorFormat(form.errors.nivel_escolaridade)" />
-                                </div>
-                            </div>
                             <div class="flex items-center justify-end mt-4">
                                 <AuraRegularButton type="submit" class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                                     Adicionar

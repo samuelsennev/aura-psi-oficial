@@ -18,63 +18,44 @@ class PacienteController extends Controller
     public function storePaciente(Request $request){
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
-            'data_nascimento' => ['required', 'string', 'max:10'],
-            // 'cpf' => ['required', 'string', 'max:14'],
-            'estado_civil' => ['required', 'string'],
-            'cidade' => ['required', 'string'],
-            'estado' => ['required', 'string'],
-            'celular' => ['required', 'string'],
-            'profissao' => ['required', 'string'],
-            'nivel_escolaridade' => ['required', 'string'],
+            'recorrencia_consulta' => ['required', 'string'],
+            'dia_da_semana' => ['required', 'string'],
+            'horario_inicio' => ['required', 'string', 'max:5'],
+            'horario_termino' => ['required', 'string', 'max:5'],
+            'valor_sessao' => ['required', 'string'],
         ])->errors();
 
-        if(!count($errors) > 0){
-            $paciente = new Paciente();
-            $paciente->user_id = Auth::id();
-            $paciente->nome = $request->input('nome');
-            $paciente->data_nascimento = $request->input('data_nascimento');
-
-            $fake_cpf = "000.000.000-00";
-            $paciente->cpf = $fake_cpf;
-            // $paciente->cpf = $request->input('cpf');
-
-            $paciente->estado_civil = $request->input('estado_civil');
-            $paciente->cidade = $request->input('cidade');
-            $paciente->estado = $request->input('estado');
-            $paciente->celular = $request->input('celular');
-            $paciente->profissao = $request->input('profissao');
-            $paciente->nivel_escolaridade = $request->input('nivel_escolaridade');
-            $paciente->save();
-
-            // Salvar em histórico_pacientes
-            $historico = new HistoricoPaciente();
-            $historico->user_id = Auth::id();
-            $historico->acao = 1;
-            $historico->save();
-
-            return response()->json([
-                'message' => 'Paciente adicionado com sucesso!',
-                'status' => 'success',
-                'novo_paciente' => $paciente
-            ], 200);
-        } else {
+        if(count($errors) > 0){
             return response()->json([
                 'errors' => $errors
             ], 200);
         }
+
+        $paciente = new Paciente();
+        $paciente->user_id = Auth::id();
+        $paciente->nome = $request->input('nome');
+        $paciente->recorrencia_consulta = $request->input('recorrencia_consulta');
+        $paciente->dia_da_semana = $request->input('dia_da_semana');
+        $paciente->horario_inicio = $request->input('horario_inicio');
+        $paciente->horario_termino = $request->input('horario_termino');
+        $paciente->valor_sessao = $request->input('valor_sessao');
+        $paciente->save();
+
+        return response()->json([
+            'message' => 'Paciente adicionado com sucesso!',
+            'status' => 'success',
+            'novo_paciente' => $paciente
+        ], 200);
     }
 
     public function updatePaciente(Request $request, $id_paciente){
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
-            'data_nascimento' => ['required', 'string', 'max:10'],
-            // 'cpf' => ['required', 'string', 'max:14'],
-            'estado_civil' => ['required', 'string'],
-            'cidade' => ['required', 'string'],
-            'estado' => ['required', 'string'],
-            'celular' => ['required', 'string'],
-            'profissao' => ['required', 'string'],
-            'nivel_escolaridade' => ['required', 'string'],
+            'recorrencia_consulta' => ['required', 'string'],
+            'dia_da_semana' => ['required', 'string'],
+            'horario_inicio' => ['required', 'string', 'max:5'],
+            'horario_termino' => ['required', 'string', 'max:5'],
+            'valor_sessao' => ['required', 'string'],
         ])->errors();
 
         if(count($errors) > 0){
@@ -92,20 +73,12 @@ class PacienteController extends Controller
             ], 200);
         }
 
-        $paciente->user_id = Auth::id();
         $paciente->nome = $request->input('nome');
-        $paciente->data_nascimento = $request->input('data_nascimento');
-
-        $fake_cpf = "000.000.000-00";
-        $paciente->cpf = $fake_cpf;
-        // $paciente->cpf = $request->input('cpf');
-
-        $paciente->estado_civil = $request->input('estado_civil');
-        $paciente->cidade = $request->input('cidade');
-        $paciente->estado = $request->input('estado');
-        $paciente->celular = $request->input('celular');
-        $paciente->profissao = $request->input('profissao');
-        $paciente->nivel_escolaridade = $request->input('nivel_escolaridade');
+        $paciente->recorrencia_consulta = $request->input('recorrencia_consulta');
+        $paciente->dia_da_semana = $request->input('dia_da_semana');
+        $paciente->horario_inicio = $request->input('horario_inicio');
+        $paciente->horario_termino = $request->input('horario_termino');
+        $paciente->valor_sessao = $request->input('valor_sessao');
         $paciente->save();
 
         return response()->json([
@@ -115,7 +88,7 @@ class PacienteController extends Controller
         ], 200);
     }
 
-    public function deletePaciente(Request $request, $id_paciente){
+    public function deletePaciente($id_paciente){
         $paciente = Paciente::all()->where('id', '=', $id_paciente)->where('user_id', '=', Auth::id())->first();
 
         if(!$paciente){
@@ -124,13 +97,6 @@ class PacienteController extends Controller
                 'status' => 'error'
             ], 200);
         }
-
-        // Adicionar esta ação no histórico
-        $historico = new HistoricoPaciente();
-        $historico->user_id = Auth::id();
-        $historico->acao = 2;
-        $historico->motivo = $request->input('motivo_exclusao');
-        $historico->save();
 
         // Delete everything related to this paciente
         // 1 - Excluir todas as anotações das sessões e as sessões
