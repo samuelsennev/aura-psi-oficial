@@ -16,11 +16,16 @@ var loadedPacientes = ref(Object.values(props.pacientes))
 
 const form = useForm({
     nome: '',
+    email: '',
+    whatsapp: '',
     recorrencia_consulta: '0',
     dia_da_semana: '',
     horario_inicio: '',
     horario_termino: '',
     valor_sessao: '',
+    recorrencia_pagamento: '1',
+    ocasiao_pagamento: '',
+    chave_pix: '',
 });
 
 function showForm(){
@@ -93,19 +98,18 @@ function errorFormat(errors) {
 const submit = () => {
     form.processing = true
 
-    if(form.recorrencia_pagamento == '3'){
-        form.tipo_chave_pix = 'NA'
-        form.chave_pix = 'NA'
-        form.ocasiao_pagamento = 'NA'
-    }
-
     axios.post(route('api.add.paciente'), {
         nome: form.nome,
+        email: form.email,
+        whatsapp: form.whatsapp,
         recorrencia_consulta: form.recorrencia_consulta,
         dia_da_semana: form.dia_da_semana,
         horario_inicio: form.horario_inicio,
         horario_termino: form.horario_termino,
         valor_sessao: form.valor_sessao,
+        recorrencia_pagamento: form.recorrencia_pagamento,
+        ocasiao_pagamento: form.ocasiao_pagamento,
+        chave_pix: form.chave_pix,
     }).then(response => {
         if(response.data.status == 'success'){
             loadedPacientes.value[loadedPacientes.value.length] = response.data.novo_paciente
@@ -160,106 +164,179 @@ const submit = () => {
                         </svg>
                     </button>
 
-                    <div class="bg-white rounded-2xl shadow-md p-4 mx-3 space-y-4">
-                        <form @submit.prevent="submit">
-                            <!-- Nome -->
-                            <div>
-                                <InputLabel for="nome" value="Nome do Paciente" />
+                    <form @submit.prevent="submit" class="space-y-4 bg-white rounded-2xl shadow-md p-4 mx-3">
+                        <!-- Nome -->
+                        <div>
+                            <InputLabel for="nome" value="Nome do Paciente" />
+                            <TextInput
+                                id="nome"
+                                v-model="form.nome"
+                                type="text"
+                                class="mt-1 block w-full"
+                                required
+                                autofocus
+                                autocomplete="name"
+                            />
+                            <InputError class="mt-2" :message="errorFormat(form.errors.nome)" />
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <InputLabel for="email" value="E-mail do Paciente (Opcional)" />
+                            <TextInput
+                                id="email"
+                                v-model="form.email"
+                                type="email"
+                                class="mt-1 block w-full"
+                                autofocus
+                                autocomplete="email"
+                            />
+                            <InputError class="mt-2" :message="errorFormat(form.errors.email)" />
+                        </div>
+
+                        <!-- Whatsapp -->
+                        <div>
+                            <InputLabel for="whatsapp" value="Whatsapp do Paciente" />
+                            <TextInput
+                                id="whatsapp"
+                                v-model="form.whatsapp"
+                                type="text"
+                                class="mt-1 block w-full"
+                                required
+                                autofocus
+                                autocomplete="whatsapp"
+                                placeholder="Somente números - ex.: 5511999999999"
+                                maxlength="13"
+                            />
+                            <InputError class="mt-2" :message="errorFormat(form.errors.whatsapp)" />
+                        </div>
+
+                        <!-- Recorrência da consulta -->
+                        <div>
+                            <InputLabel for="recorrencia_consulta" value="Recorrência da consulta" />
+                            <select v-model="form.recorrencia_consulta" class="w-full rounded-xl bg-gray-200 border-none">
+                                <option value="1">Semanal</option>
+                            </select>
+                            <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_consulta)" />
+                        </div>
+
+                        <!-- Dia da sessão -->
+                        <div>
+                            <InputLabel for="dia_da_semana" value="Dia da sessão" />
+                            <select v-model="form.dia_da_semana" class="w-full rounded-xl bg-gray-200 border-none">
+                                <option value="1">Segunda-feira</option>
+                                <option value="2">Terça-feira</option>
+                                <option value="3">Quarta-feira</option>
+                                <option value="4">Quinta-feira</option>
+                                <option value="5">Sexta-feira</option>
+                                <option value="6">Sábado</option>
+                            </select>
+                            <InputError class="mt-2" :message="errorFormat(form.errors.dia_da_semana)" />
+                        </div>
+
+                        <!-- Horário de início/término -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="w-full">
+                                <InputLabel for="horario_inicio" value="Horário de início da sessão (formato 24h)" />
                                 <TextInput
-                                    id="nome"
-                                    v-model="form.nome"
+                                    id="horario_inicio"
+                                    v-model="form.horario_inicio"
                                     type="text"
                                     class="mt-1 block w-full"
                                     required
                                     autofocus
-                                    autocomplete="name"
+                                    autocomplete="horario_inicio"
+                                    placeholder="Ex.: 17:00"
+                                    maxlength="5"
                                 />
-                                <InputError class="mt-2" :message="errorFormat(form.errors.nome)" />
+                                <InputError class="mt-2" :message="errorFormat(form.errors.horario_inicio)" />
                             </div>
 
-                            <!-- Recorrência da consulta -->
-                            <div class="mt-4">
-                                <InputLabel for="recorrencia_consulta" value="Recorrência da consulta" />
-                                <select v-model="form.recorrencia_consulta" class="w-full rounded-xl bg-gray-200 border-none">
-                                    <option value="1">Semanal</option>
-                                    <option value="2">Quinzenal</option>
-                                </select>
-                                <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_consulta)" />
-                            </div>
-
-                            <!-- Dia da sessão -->
-                            <div class="mt-4">
-                                <InputLabel for="dia_da_semana" value="Dia da sessão" />
-                                <select v-model="form.dia_da_semana" class="w-full rounded-xl bg-gray-200 border-none">
-                                    <option value="1">Segunda-feira</option>
-                                    <option value="2">Terça-feira</option>
-                                    <option value="3">Quarta-feira</option>
-                                    <option value="4">Quinta-feira</option>
-                                    <option value="5">Sexta-feira</option>
-                                    <option value="6">Sábado</option>
-                                </select>
-                                <InputError class="mt-2" :message="errorFormat(form.errors.dia_da_semana)" />
-                            </div>
-
-                            <!-- Horário de início/término -->
-                            <div class="mt-4 grid grid-cols-2 gap-4">
-                                <div class="w-full">
-                                    <InputLabel for="horario_inicio" value="Horário de início da sessão (formato 24h)" />
-                                    <TextInput
-                                        id="horario_inicio"
-                                        v-model="form.horario_inicio"
-                                        type="text"
-                                        class="mt-1 block w-full"
-                                        required
-                                        autofocus
-                                        autocomplete="horario_inicio"
-                                        placeholder="Ex.: 17:00"
-                                        maxlength="5"
-                                    />
-                                    <InputError class="mt-2" :message="errorFormat(form.errors.horario_inicio)" />
-                                </div>
-
-                                <!-- Horário de término -->
-                                <div class="w-full">
-                                    <InputLabel for="horario_termino" value="Horário de término da sessão (formato 24h)" />
-                                    <TextInput
-                                        id="horario_termino"
-                                        v-model="form.horario_termino"
-                                        type="text"
-                                        class="mt-1 block w-full"
-                                        required
-                                        autofocus
-                                        autocomplete="horario_termino"
-                                        placeholder="Ex.: 18:00"
-                                        maxlength="5"
-                                    />
-                                    <InputError class="mt-2" :message="errorFormat(form.errors.horario_termino)" />
-                                </div>
-                            </div>
-
-                            <!-- Valor da sessão -->
-                            <div class="mt-4">
-                                <InputLabel for="valor_sessao" value="Valor da sessão" />
+                            <!-- Horário de término -->
+                            <div class="w-full">
+                                <InputLabel for="horario_termino" value="Horário de término da sessão (formato 24h)" />
                                 <TextInput
-                                    id="valor_sessao"
-                                    v-model="form.valor_sessao"
+                                    id="horario_termino"
+                                    v-model="form.horario_termino"
                                     type="text"
                                     class="mt-1 block w-full"
                                     required
                                     autofocus
-                                    autocomplete="valor_sessao"
-                                    placeholder="Somente o valor - ex.: 100,00"
+                                    autocomplete="horario_termino"
+                                    placeholder="Ex.: 18:00"
+                                    maxlength="5"
                                 />
-                                <InputError class="mt-2" :message="errorFormat(form.errors.valor_sessao)" />
+                                <InputError class="mt-2" :message="errorFormat(form.errors.horario_termino)" />
                             </div>
+                        </div>
 
-                            <div class="flex items-center justify-end mt-4">
-                                <AuraRegularButton type="submit" class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                                    Adicionar
-                                </AuraRegularButton>
-                            </div>
-                        </form>
-                    </div>
+                        <!-- Valor da sessão -->
+                        <div>
+                            <InputLabel for="valor_sessao" value="Valor da sessão" />
+                            <TextInput
+                                id="valor_sessao"
+                                v-model="form.valor_sessao"
+                                type="text"
+                                class="mt-1 block w-full"
+                                required
+                                autofocus
+                                autocomplete="valor_sessao"
+                                placeholder="Somente o valor - ex.: 100,00"
+                            />
+                            <InputError class="mt-2" :message="errorFormat(form.errors.valor_sessao)" />
+                        </div>
+
+                        <!-- Recorrência do pagamento -->
+                        <div>
+                            <InputLabel for="recorrencia_pagamento" value="Recorrência do pagamento" />
+                            <select v-model="form.recorrencia_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                                <option value="1">Por sessão</option>
+                                <option value="2">Mensal</option>
+                            </select>
+                            <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_pagamento)" />
+                        </div>
+
+                        <!-- Ocasião do pagamento -->
+                        <div v-if="form.recorrencia_pagamento == '1'">
+                            <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
+                            <select v-model="form.ocasiao_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                                <option value="1">Antes da sessão</option>
+                            </select>
+                            <InputError class="mt-2" :message="errorFormat(form.errors.ocasiao_pagamento)" />
+                        </div>
+
+                        <div v-else>
+                            <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
+                            <select v-model="form.ocasiao_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                                <option value="1">Início do mês (mesmo mês das sessões)</option>
+                                <option value="2">Final do mês (mesmo mês das sessões)</option>
+                                <option value="3">Início do mês seguinte</option>
+                            </select>
+                            <InputError class="mt-2" :message="errorFormat(form.errors.ocasiao_pagamento)" />
+                        </div>
+
+                        <!-- Chave PIX -->
+                        <div>
+                            <InputLabel for="chave_pix" value="Chave PIX" />
+                            <TextInput
+                                id="chave_pix"
+                                v-model="form.chave_pix"
+                                type="text"
+                                class="mt-1 block w-full"
+                                autofocus
+                                required
+                                autocomplete="chave_pix"
+                                placeholder="Sua chave PIX para receber os pagamentos"
+                            />
+                            <InputError class="mt-2" :message="errorFormat(form.errors.chave_pix)" />
+                        </div>
+
+                        <div class="flex items-center justify-end mt-4">
+                            <AuraRegularButton type="submit" class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                                Adicionar
+                            </AuraRegularButton>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

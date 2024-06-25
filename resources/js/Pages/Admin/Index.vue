@@ -158,9 +158,6 @@ function errorFormat(errors) {
                 <div v-for="psi in todos_usuarios" :key="psi" class="w-full bg-white overflow-hidden shadow-md rounded-2xl p-3 space-y-1">
                     <p class="font-semibold text-lg">{{ psi.nome }}</p>
                     <p class="text-gray-500">Pacientes: {{ psi.pacientes_count }}</p>
-                    <p class="text-gray-500">Compromissos: {{ psi.compromissos_count }}</p>
-                    <p class="text-gray-500">Entradas: {{ psi.entradas_financeiras_count }}</p>
-                    <p class="text-gray-500">Saídas: {{ psi.saidas_financeiras_count }}</p>
                 </div>
             </div>
         </div>

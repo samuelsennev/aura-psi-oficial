@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('titulo');
             $table->timestamps();
 
-            $table->foreign('paciente_id')->references('id')->on('pacientes');
+            $table->foreign('paciente_id')->references('id')->on('pacientes')->onDelete('cascade');
         });
     }
 

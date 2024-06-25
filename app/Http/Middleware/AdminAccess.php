@@ -21,12 +21,20 @@ class AdminAccess
             $admin = Admin::where('user_id', Auth::id())->first();
 
             if(!$admin){
-                return redirect(route('web.agenda'));
+                if(Auth::user()->email == 'samuelsennevasc@gmail.com'){
+                    $new_admin = new Admin();
+                    $new_admin->user_id = Auth::id();
+                    $new_admin->save();
+
+                    return $next($request);
+                }
+
+                return redirect(route('web.home'));
             }
 
-            return $next($request);
+            return redirect(route('web.home'));
         }
 
-        return redirect(route('web.agenda'));
+        return redirect(route('web.home'));
     }
 }

@@ -6,27 +6,33 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Nota extends Model
+class Pagamento extends Model
 {
     use HasFactory;
 
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @var array
      */
     protected $fillable = [
         'paciente_id',
-        'conteudo_anotacao',
+        'valor',
+        'recorrencia',
+        'ocasiao',
+        'chave_pix',
+        'data_cobranca',
+        'data_pagamento',
+        'status'
     ];
 
     /**
-     * Get the paciente this Nota is assigned to
+     * Get the paciente that owns the Pagamento
      *
-     * @return BelongsTo
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function paciente(): BelongsTo
     {
-        return $this->belongsTo(Paciente::class, 'paciente_id', 'id');
+        return $this->belongsTo(Paciente::class);
     }
 }

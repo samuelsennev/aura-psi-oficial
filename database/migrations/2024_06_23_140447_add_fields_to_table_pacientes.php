@@ -11,13 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('notas', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('paciente_id');
-            $table->text('conteudo_anotacao');
-            $table->timestamps();
-
-            $table->foreign('paciente_id')->references('id')->on('pacientes');
+        Schema::table('pacientes', function (Blueprint $table) {
+            $table->string('email')->nullable()->after('nome');
+            $table->string('whatsapp')->nullable()->after('email');
         });
     }
 
@@ -26,6 +22,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('notas');
+        Schema::table('pacientes', function (Blueprint $table) {
+            $table->dropColumn('email');
+            $table->dropColumn('whatsapp');
+        });
     }
 };

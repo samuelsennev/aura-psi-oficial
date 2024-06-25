@@ -18,14 +18,8 @@ class Paciente extends Model
      */
     protected $fillable = [
         'nome',
-        'data_nascimento',
-        'cpf',
-        'estado_civil',
-        'cidade',
-        'estado',
-        'celular',
-        'profissao',
-        'nivel_escolaridade',
+        'email',
+        'whatsapp',
         'profile_photo_url'
     ];
 

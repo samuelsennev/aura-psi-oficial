@@ -26,6 +26,12 @@ class Sessao extends Model
     protected $fillable = [
         'paciente_id',
         'titulo',
+        'recorrencia',
+        'dia_da_semana',
+        'horario_inicio',
+        'horario_termino',
+        'data_formatada',
+        'status',
     ];
 
     /**
@@ -34,13 +40,5 @@ class Sessao extends Model
     public function paciente(): BelongsTo
     {
         return $this->belongsTo(Paciente::class, 'paciente_id', 'id');
-    }
-
-    /**
-     * Get the anotacoes of this sessao.
-     */
-    public function anotacoes(): HasMany
-    {
-        return $this->hasMany(AnotacaoSessao::class, 'sessao_id', 'id');
     }
 }
