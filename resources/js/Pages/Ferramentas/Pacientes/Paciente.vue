@@ -22,7 +22,7 @@ const formUpdatePaciente = useForm({
     ocasiao_pagamento: paciente.pagamentos[0].ocasiao,
     valor_sessao: paciente.pagamentos[0].valor,
     chave_pix: paciente.pagamentos[0].chave_pix,
-    automatizar: paciente.automatizado != null ? '1' : '2',
+    automatizar: paciente.automatizado != null ? '1' : '0',
 })
 
 const updatePaciente = () => {
