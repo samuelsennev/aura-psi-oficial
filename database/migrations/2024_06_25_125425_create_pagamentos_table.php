@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('pagamentos', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('paciente_id');
+            $table->unsignedBigInteger('sessao_id');
             $table->string('valor');
             $table->string('recorrencia');
             $table->string('ocasiao');
@@ -26,6 +27,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('paciente_id')->references('id')->on('pacientes')->onDelete('cascade');
+            $table->foreign('sessao_id')->references('id')->on('sessoes')->onDelete('cascade');
         });
     }
 

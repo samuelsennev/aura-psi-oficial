@@ -50,13 +50,16 @@ onMounted(() => {
                         <div class="flex">
                             <!-- Logo -->
                             <div class="shrink-0 flex items-center">
-                                <Link :href="route('web.pacientes')">
+                                <Link :href="route('web.home')">
                                     <ApplicationMark class="block h-10 w-10" />
                                 </Link>
                             </div>
 
                             <!-- Navigation Links -->
                             <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                                <NavLink :href="route('web.home')" :active="route().current('web.home')">
+                                    Home
+                                </NavLink>
                                 <NavLink :href="route('web.pacientes')" :active="route().current('web.pacientes')">
                                     Meus Pacientes
                                 </NavLink>
@@ -143,6 +146,9 @@ onMounted(() => {
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
                     <div class="pt-2 pb-3 space-y-1">
+                        <ResponsiveNavLink :href="route('web.home')" :active="route().current('web.home')">
+                            Home
+                        </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.pacientes')" :active="route().current('web.pacientes')">
                             Meus Pacientes
                         </ResponsiveNavLink>

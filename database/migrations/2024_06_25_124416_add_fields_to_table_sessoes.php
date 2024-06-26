@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('horario_inicio')->after('dia_da_semana');
             $table->string('horario_termino')->after('horario_inicio');
             $table->string('data_formatada')->after('horario_termino')->nullable();
+
+            // 0 = Não notificada, 1 = Notificada, 2 = Confirmada, 3 = Reagendamento, 4 = Cancelada
             $table->string('status')->default('0')->after('data_formatada');
         });
     }

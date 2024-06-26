@@ -39,6 +39,7 @@ class PacienteController extends Controller
     }
 
     public function criarSessoes($paciente, $dados_sessao, $datas_sessao){
+        $sessoes = [];
         foreach($datas_sessao as $data){
             $sessao = new Sessao();
             $sessao->paciente_id = $paciente->id;
@@ -48,33 +49,25 @@ class PacienteController extends Controller
             $sessao->horario_inicio = $dados_sessao['horario_inicio'];
             $sessao->horario_termino = $dados_sessao['horario_termino'];
             $sessao->data_formatada = $data;
-            $sessao->status = $dados_sessao['status']; // 0 = Não notificada, 1 = Notificada, 2 = Realizada, 3 = Reagendamento, 4 = Cancelada
+            $sessao->status = $dados_sessao['status'];
             $sessao->save();
+
+            array_push($sessoes, $sessao);
         }
+
+        return $sessoes;
     }
 
-    public function criarPagamentos($paciente, $dados_pagamento, $datas_sessoes){
-        switch ($dados_pagamento['recorrencia']) {
-            case '1': // Por sessão
-                foreach($datas_sessoes as $data_sessao){
-                    $pagamento = new Pagamento();
-                    $pagamento->paciente_id = $paciente->id;
-                    $pagamento->valor = $dados_pagamento['valor'];
-                    $pagamento->recorrencia = $dados_pagamento['recorrencia'];
-                    $pagamento->ocasiao = $dados_pagamento['ocasiao'];
-                    $pagamento->chave_pix = $dados_pagamento['chave_pix'];
-                    $pagamento->data_cobranca = $data_sessao;
-                    $pagamento->save();
-                }
-                break;
-            case '2': // Mensal
-                $pagamento = new Pagamento();
-                $pagamento->paciente_id = $paciente->id;
-                $pagamento->valor = strval(intval($dados_pagamento['valor']) * count($datas_sessoes));
-                $pagamento->recorrencia = $dados_pagamento['recorrencia'];
-                $pagamento->ocasiao = $dados_pagamento['ocasiao'];
-                $pagamento->chave_pix = $dados_pagamento['chave_pix'];
+    public function criarPagamentos($paciente, $dados_pagamento, $sessoes){
+        foreach($sessoes as $sessao){
+            $pagamento = new Pagamento();
+            $pagamento->paciente_id = $paciente->id;
+            $pagamento->sessao_id = $sessao->id;
+            $pagamento->valor = $dados_pagamento['valor'];
+            $pagamento->recorrencia = $dados_pagamento['recorrencia'];
+            $pagamento->ocasiao = $dados_pagamento['ocasiao'];
 
+            if($dados_pagamento['recorrencia'] == '2'){
                 $data_cobranca = null;
                 switch ($dados_pagamento['ocasiao']) {
                     case '1':
@@ -92,48 +85,13 @@ class PacienteController extends Controller
                 }
 
                 $pagamento->data_cobranca = $data_cobranca;
-                $pagamento->save();
-                break;
-        }
-    }
-
-    public function automatizarPaciente($paciente, $action){
-        $paciente_automatizado = $paciente->automatizado()->first();
-
-        if($paciente_automatizado){
-            switch ($action) {
-                case '1':
-                    return response()->json([
-                        'message' => 'Esse paciente já está automatizado...',
-                        'status' => 'error'
-                    ], 200);
-                    break;
-                case '2':
-                    $paciente_automatizado->delete();
-                    return response()->json([
-                        'message' => 'Paciente desautomatizado com sucesso!',
-                        'status' => 'success'
-                    ], 200);
-                    break;
+            } else {
+                $pagamento->data_cobranca = $sessao->data_formatada;
             }
+
+            $pagamento->chave_pix = $dados_pagamento['chave_pix'];
+            $pagamento->save();
         }
-
-        if($action == '2'){
-            return response()->json([
-                'message' => 'Esse paciente não está automatizado...',
-                'status' => 'error'
-            ], 200);
-        }
-
-        $automacao = new Automacao();
-        $automacao->paciente_id = $paciente->id;
-        $automacao->save();
-
-        return response()->json([
-            'message' => 'Paciente automatizado com sucesso!',
-            'status' => 'success',
-            'paciente_automatizado' => $paciente_automatizado
-        ], 200);
     }
 
     public function storePaciente(Request $request){
@@ -187,7 +145,16 @@ class PacienteController extends Controller
             'horario_termino' => $request->input('horario_termino'),
             'status' => 0
         ];
-        $this->criarSessoes($paciente, $dados_sessao, $datas_sessoes);
+        $sessoes = $this->criarSessoes($paciente, $dados_sessao, $datas_sessoes);
+
+        // Criar presenças nas sessoes - default = '0' (ausente)
+        foreach($sessoes as $sessao){
+            $sessao->presencas()->create([
+                'paciente_id' => $paciente->id,
+                'sessao_id' => $sessao->id,
+                'status' => 0
+            ]);
+        }
 
         // Criar pagamentos pendentes
         $dados_pagamento = [
@@ -196,10 +163,23 @@ class PacienteController extends Controller
             'ocasiao' => $request->input('ocasiao_pagamento'),
             'chave_pix' => $request->input('chave_pix')
         ];
-        $this->criarPagamentos($paciente, $dados_pagamento, $datas_sessoes);
+        $this->criarPagamentos($paciente, $dados_pagamento, $sessoes);
 
         // Automatizar paciente
-        $this->automatizarPaciente($paciente, $request->input('automatizar'));
+        if($request->input('automatizar') == '1'){
+            $automacao = Automacao::all()->where('paciente_id', '=', $paciente->id)->first();
+
+            if(!$automacao){
+                $automacao = new Automacao();
+                $automacao->paciente_id = $paciente->id;
+                $automacao->save();
+            }
+        } else {
+            $automacao = Automacao::all()->where('paciente_id', '=', $paciente->id)->first();
+            if($automacao){
+                $automacao->delete();
+            }
+        }
 
         return response()->json([
             'message' => 'Paciente adicionado com sucesso!',
@@ -257,41 +237,65 @@ class PacienteController extends Controller
         $paciente->save();
 
         // Atualizar sessões
-        // Apagar sessões antigas
         $sessoes = $paciente->sessoes()->get();
         foreach($sessoes as $sessao){
-            $sessao->delete();
+            $sessao->titulo = $paciente->nome;
+            $sessao->recorrencia = $request->input('recorrencia_consulta');
+            $sessao->dia_da_semana = $request->input('dia_da_semana');
+            $sessao->horario_inicio = $request->input('horario_inicio');
+            $sessao->horario_termino = $request->input('horario_termino');
+            $sessao->status = 0;
+            $sessao->save();
         }
-
-        // Criar novas sessões
-        $datas_sessoes = $this->consultarDatasNoMes($request->input('dia_da_semana'));
-        $dados_sessao = [
-            'recorrencia' => $request->input('recorrencia_consulta'),
-            'dia_da_semana' => $request->input('dia_da_semana'),
-            'horario_inicio' => $request->input('horario_inicio'),
-            'horario_termino' => $request->input('horario_termino'),
-            'status' => 0
-        ];
-        $this->criarSessoes($paciente, $dados_sessao, $datas_sessoes);
 
         // Atualizar pagamentos pendentes
-        // Apagar pagamentos antigos
         $pagamentos = $paciente->pagamentos()->get();
-        foreach($pagamentos as $pagamento){
-            $pagamento->delete();
+        for($i = 0; $i < count($pagamentos); $i++){
+            $pagamentos[$i]->valor = $request->input('valor_sessao');
+            $pagamentos[$i]->recorrencia = $request->input('recorrencia_pagamento');
+            $pagamentos[$i]->ocasiao = $request->input('ocasiao_pagamento');
+            $pagamentos[$i]->chave_pix = $request->input('chave_pix');
+
+            if($request->input('recorrencia_pagamento') == '2'){
+                $data_cobranca = null;
+                switch ($request->input('ocasiao_pagamento')) {
+                    case '1':
+                        $data_cobranca = date('Y-m-5');
+                        break;
+                    case '2':
+                        $data_cobranca = date('Y-m-30');
+                        break;
+                    case '3':
+                        $data_cobranca = date('Y-m-5', strtotime("+1 month"));
+                        break;
+                    default:
+                        $data_cobranca = date('Y-m-5');
+                        break;
+                }
+
+                $pagamentos[$i]->data_cobranca = $data_cobranca;
+            } else {
+                $pagamentos[$i]->data_cobranca = $sessoes[$i]->data_formatada;
+            }
+
+            $pagamentos[$i]->save();
         }
 
-        // Criar pagamentos pendentes
-        $dados_pagamento = [
-            'valor' => $request->input('valor_sessao'),
-            'recorrencia' => $request->input('recorrencia_pagamento'),
-            'ocasiao' => $request->input('ocasiao_pagamento'),
-            'chave_pix' => $request->input('chave_pix')
-        ];
-        $this->criarPagamentos($paciente, $dados_pagamento, $datas_sessoes);
-
         // Automatizar paciente
-        $this->automatizarPaciente($paciente, $request->input('automatizar'));
+        if($request->input('automatizar') == '1'){
+            $automacao = Automacao::all()->where('paciente_id', '=', $paciente->id)->first();
+
+            if(!$automacao){
+                $automacao = new Automacao();
+                $automacao->paciente_id = $paciente->id;
+                $automacao->save();
+            }
+        } else {
+            $automacao = Automacao::all()->where('paciente_id', '=', $paciente->id)->first();
+            if($automacao){
+                $automacao->delete();
+            }
+        }
 
         $paciente->sessoes = $paciente->sessoes()->get();
         $paciente->pagamentos = $paciente->pagamentos()->get();
@@ -332,6 +336,80 @@ class PacienteController extends Controller
 
         return response()->json([
             'message' => 'Paciente excluído(a) com sucesso!',
+            'status' => 'success'
+        ], 200);
+    }
+
+    public function storeFrequencia($id_paciente, $sessao_id){
+        $paciente = Paciente::all()->where('id', '=', $id_paciente)->where('user_id', '=', Auth::id())->first();
+
+        if(!$paciente){
+            return response()->json([
+                'message' => 'Esse paciente não existe ou não é seu...',
+                'status' => 'error'
+            ], 200);
+        }
+
+        $sessao = $paciente->sessoes()->where('id', '=', $sessao_id)->first();
+
+        if(!$sessao){
+            return response()->json([
+                'message' => 'Essa sessão não existe ou não é desse paciente...',
+                'status' => 'error'
+            ], 200);
+        }
+
+        $presenca = $sessao->presencas()->where('paciente_id', '=', $paciente->id)->first();
+
+        $message = '';
+        switch ($presenca->presente) {
+            case '1':
+                $presenca->presente = '0';
+                $presenca->save();
+                $message = 'Frequência removida com sucesso!';
+                break;
+            case '0':
+                $presenca->presente = '1';
+                $presenca->save();
+                $message = 'Frequência registrada com sucesso!';
+                break;
+        }
+
+        return response()->json([
+            'message' => $message,
+            'status' => 'success'
+        ], 200);
+    }
+
+    public function adicionarPacienteNaAutomacao($id_paciente){
+        $paciente = Paciente::all()->where('id', '=', $id_paciente)->where('user_id', '=', Auth::id())->first();
+
+        if(!$paciente){
+            return response()->json([
+                'message' => 'Esse paciente não existe ou não é seu...',
+                'status' => 'error'
+            ], 200);
+        }
+
+        $paciente_automatizado = Automacao::all()->where('paciente_id', '=', $paciente->id)->first();
+
+        if($paciente_automatizado){
+            $paciente_automatizado->delete();
+
+            return response()->json([
+                'message' => 'Paciente removido da automação com sucesso!',
+                'action' => 'remove',
+                'status' => 'success'
+            ], 200);
+        }
+
+        $automacao = new Automacao();
+        $automacao->paciente_id = $paciente->id;
+        $automacao->save();
+
+        return response()->json([
+            'message' => 'Paciente adicionado na automação com sucesso!',
+            'action' => 'add',
             'status' => 'success'
         ], 200);
     }

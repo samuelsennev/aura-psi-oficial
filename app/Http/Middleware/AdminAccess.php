@@ -21,12 +21,12 @@ class AdminAccess
             $admin = Admin::where('user_id', Auth::id())->first();
 
             if(!$admin){
-                return redirect(route('web.pacientes'));
+                return redirect(route('web.home'));
             }
 
             return $next($request);
         }
 
-        return redirect(route('web.pacientes'));
+        return redirect(route('web.home'));
     }
 }

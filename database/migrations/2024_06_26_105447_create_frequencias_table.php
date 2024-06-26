@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('paciente_id');
             $table->unsignedBigInteger('sessao_id');
-            $table->boolean('presente')->default(false);
+            $table->string('presente')->default('0');
             $table->timestamps();
 
             $table->foreign('paciente_id')->references('id')->on('pacientes')->onDelete('cascade');

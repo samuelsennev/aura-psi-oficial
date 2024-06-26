@@ -169,7 +169,7 @@ const submit = () => {
                     <form @submit.prevent="submit" class="space-y-4 bg-white rounded-2xl shadow-md p-4 mx-3">
                         <!-- Nome -->
                         <div>
-                            <InputLabel for="nome" value="Nome do Paciente" />
+                            <InputLabel for="nome" value="Nome do Paciente (apenas primeiro e último)" />
                             <TextInput
                                 id="nome"
                                 v-model="form.nome"
@@ -337,8 +337,8 @@ const submit = () => {
                         <div>
                             <InputLabel for="automatizar" value="Gostaria de adicionar esse(a) paciente à automação?" />
                             <select v-model="form.automatizar" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
+                                <option value="0">Não</option>
                                 <option value="1">Sim</option>
-                                <option value="2">Não</option>
                             </select>
                             <InputError class="mt-2" :message="errorFormat(form.errors.automatizar)" />
                         </div>

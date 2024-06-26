@@ -32,7 +32,7 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="nome" value="Nome" />
+                <InputLabel for="nome" value="Nome completo" />
                 <TextInput
                     id="nome"
                     v-model="form.nome"

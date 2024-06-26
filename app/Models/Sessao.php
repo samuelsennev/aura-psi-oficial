@@ -41,4 +41,12 @@ class Sessao extends Model
     {
         return $this->belongsTo(Paciente::class, 'paciente_id', 'id');
     }
+
+    /**
+     * Get the presenças of the sessao.
+     */
+    public function presencas(): HasMany
+    {
+        return $this->hasMany(Frequencia::class, 'sessao_id', 'id');
+    }
 }
