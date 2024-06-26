@@ -9,13 +9,8 @@ import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 
 const form = useForm({
     nome: '',
-    data_nascimento: '',
     email: '',
-    // cpf: '',
-    // crp: '',
     telefone: '',
-    cidade: '',
-    estado: '',
     password: '',
     terms: false,
 });
@@ -51,20 +46,6 @@ const submit = () => {
             </div>
 
             <div class="mt-4">
-                <InputLabel for="data_nascimento" value="Data de Nascimento" />
-                <TextInput
-                    id="data_nascimento"
-                    v-model="form.data_nascimento"
-                    v-mask-date.br
-                    type="text"
-                    class="mt-1 block w-full"
-                    required
-                    autocomplete="data_nascimento"
-                />
-                <InputError class="mt-2" :message="form.errors.data_nascimento" />
-            </div>
-
-            <div class="mt-4">
                 <InputLabel for="email" value="Email" />
                 <TextInput
                     id="email"
@@ -76,34 +57,6 @@ const submit = () => {
                 />
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
-
-            <!-- <div class="mt-4">
-                <InputLabel for="cpf" value="CPF" />
-                <TextInput
-                    id="cpf"
-                    v-model="form.cpf"
-                    v-mask-cpf
-                    type="text"
-                    class="mt-1 block w-full"
-                    required
-                    autocomplete="cpf"
-                />
-                <InputError class="mt-2" :message="form.errors.cpf" />
-            </div>
-
-            <div class="mt-4">
-                <InputLabel for="crp" value="CRP (Somente os números)" />
-                <TextInput
-                    id="crp"
-                    v-model="form.crp"
-                    type="text"
-                    class="mt-1 block w-full"
-                    required
-                    maxlength="7"
-                    autocomplete="crp"
-                />
-                <InputError class="mt-2" :message="form.errors.crp" />
-            </div> -->
 
             <div class="mt-4">
                 <InputLabel for="telefone" value="Telefone/Celular" />
@@ -117,33 +70,6 @@ const submit = () => {
                     autocomplete="telefone"
                 />
                 <InputError class="mt-2" :message="form.errors.telefone" />
-            </div>
-
-            <div class="w-full flex flex-row items-center mt-4 space-x-3">
-                <div>
-                    <InputLabel for="cidade" value="Cidade" />
-                    <TextInput
-                        id="cidade"
-                        v-model="form.cidade"
-                        type="text"
-                        class="mt-1 block w-full"
-                        required
-                        autocomplete="cidade"
-                    />
-                    <InputError class="mt-2" :message="form.errors.cidade" />
-                </div>
-                <div>
-                    <InputLabel for="estado" value="Estado" />
-                    <TextInput
-                        id="estado"
-                        v-model="form.estado"
-                        type="text"
-                        class="mt-1 block w-full"
-                        required
-                        autocomplete="estado"
-                    />
-                    <InputError class="mt-2" :message="form.errors.estado" />
-                </div>
             </div>
 
             <div class="mt-4">

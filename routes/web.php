@@ -21,8 +21,6 @@ Route::middleware(['admin'])->group(function () {
 });
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
-    // Route::get('/home', [PageController::class, 'home'])->name('web.home');
-
     Route::prefix('/')->group(function() {
         Route::get('/', [PageController::class, 'pacientes'])->name('web.pacientes');
         Route::get('/{id}', [PageController::class, 'paciente'])->name('web.paciente');

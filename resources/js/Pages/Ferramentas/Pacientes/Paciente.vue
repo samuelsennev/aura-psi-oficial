@@ -14,14 +14,15 @@ const formUpdatePaciente = useForm({
     nome: paciente.nome,
     email: paciente.email,
     whatsapp: paciente.whatsapp,
-    recorrencia_consulta: paciente.recorrencia_consulta,
-    dia_da_semana: paciente.dia_da_semana,
-    horario_inicio: paciente.horario_inicio,
-    horario_termino: paciente.horario_termino,
-    recorrencia_pagamento: paciente.recorrencia_pagamento,
-    ocasiao_pagamento: paciente.ocasiao_pagamento,
-    valor_sessao: paciente.valor_sessao,
-    chave_pix: paciente.chave_pix,
+    recorrencia_consulta: paciente.sessoes[0].recorrencia,
+    dia_da_semana: paciente.sessoes[0].dia_da_semana,
+    horario_inicio: paciente.sessoes[0].horario_inicio,
+    horario_termino: paciente.sessoes[0].horario_termino,
+    recorrencia_pagamento: paciente.pagamentos[0].recorrencia,
+    ocasiao_pagamento: paciente.pagamentos[0].ocasiao,
+    valor_sessao: paciente.pagamentos[0].valor,
+    chave_pix: paciente.pagamentos[0].chave_pix,
+    automatizar: paciente.automatizado != null ? '1' : '2',
 })
 
 const updatePaciente = () => {
@@ -39,6 +40,7 @@ const updatePaciente = () => {
         ocasiao_pagamento: formUpdatePaciente.ocasiao_pagamento,
         valor_sessao: formUpdatePaciente.valor_sessao,
         chave_pix: formUpdatePaciente.chave_pix,
+        automatizar: formUpdatePaciente.automatizar,
     }).then(response => {
         if(response.data.status == 'success'){
             formUpdatePaciente.errors = []
@@ -46,17 +48,16 @@ const updatePaciente = () => {
             formUpdatePaciente.nome = response.data.paciente_atualizado.nome
             formUpdatePaciente.email = response.data.paciente_atualizado.email
             formUpdatePaciente.whatsapp = response.data.paciente_atualizado.whatsapp
-            formUpdatePaciente.recorrencia_consulta = response.data.paciente_atualizado.recorrencia_consulta
-            formUpdatePaciente.dia_da_semana = response.data.paciente_atualizado.dia_da_semana
-            formUpdatePaciente.horario_inicio = response.data.paciente_atualizado.horario_inicio
-            formUpdatePaciente.horario_termino = response.data.paciente_atualizado.horario_termino
-            formUpdatePaciente.recorrencia_pagamento = response.data.paciente_atualizado.recorrencia_pagamento
-            formUpdatePaciente.ocasiao_pagamento = response.data.paciente_atualizado.ocasiao_pagamento
-            formUpdatePaciente.valor_sessao = response.data.paciente_atualizado.valor_sessao
-            formUpdatePaciente.chave_pix = response.data.paciente_atualizado.chave_pix
+            formUpdatePaciente.recorrencia_consulta = response.data.paciente_atualizado.sessoes[0].recorrencia
+            formUpdatePaciente.dia_da_semana = response.data.paciente_atualizado.sessoes[0].dia_da_semana
+            formUpdatePaciente.horario_inicio = response.data.paciente_atualizado.sessoes[0].horario_inicio
+            formUpdatePaciente.horario_termino = response.data.paciente_atualizado.sessoes[0].horario_termino
+            formUpdatePaciente.recorrencia_pagamento = response.data.paciente_atualizado.pagamentos[0].recorrencia
+            formUpdatePaciente.ocasiao_pagamento = response.data.paciente_atualizado.pagamentos[0].ocasiao
+            formUpdatePaciente.valor_sessao = response.data.paciente_atualizado.pagamentos[0].valor
+            formUpdatePaciente.chave_pix = response.data.paciente_atualizado.pagamentos[0].chave_pix
 
             formUpdatePaciente.processing = false
-
             paciente = response.data.paciente_atualizado
         } else {
             formUpdatePaciente.processing = false
@@ -147,7 +148,7 @@ function errorFormat(errors) {
                             <!-- Recorrência da consulta -->
                             <div>
                                 <InputLabel for="recorrencia_consulta" value="Recorrência da consulta" />
-                                <select v-model="formUpdatePaciente.recorrencia_consulta" class="w-full rounded-xl bg-gray-200 border-none">
+                                <select v-model="formUpdatePaciente.recorrencia_consulta" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                     <option value="1">Semanal</option>
                                 </select>
                                 <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.recorrencia_consulta)" />
@@ -156,7 +157,7 @@ function errorFormat(errors) {
                             <!-- Dia da sessão -->
                             <div>
                                 <InputLabel for="dia_da_semana" value="Dia da sessão" />
-                                <select v-model="formUpdatePaciente.dia_da_semana" class="w-full rounded-xl bg-gray-200 border-none">
+                                <select v-model="formUpdatePaciente.dia_da_semana" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                     <option value="1">Segunda-feira</option>
                                     <option value="2">Terça-feira</option>
                                     <option value="3">Quarta-feira</option>
@@ -219,7 +220,7 @@ function errorFormat(errors) {
                             <!-- Recorrência do pagamento -->
                             <div>
                                 <InputLabel for="recorrencia_pagamento" value="Recorrência do pagamento" />
-                                <select v-model="formUpdatePaciente.recorrencia_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                                <select v-model="formUpdatePaciente.recorrencia_pagamento" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                     <option value="1">Por sessão</option>
                                     <option value="2">Mensal</option>
                                 </select>
@@ -229,16 +230,15 @@ function errorFormat(errors) {
                             <!-- Ocasião do pagamento -->
                             <div v-if="formUpdatePaciente.recorrencia_pagamento == '1'">
                                 <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
-                                <select v-model="formUpdatePaciente.ocasiao_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                                <select v-model="formUpdatePaciente.ocasiao_pagamento" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                     <option value="1">Antes da sessão</option>
-                                    <option value="2">Depois da sessão</option>
                                 </select>
                                 <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.ocasiao_pagamento)" />
                             </div>
 
                             <div v-else>
                                 <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
-                                <select v-model="formUpdatePaciente.ocasiao_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                                <select v-model="formUpdatePaciente.ocasiao_pagamento" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                     <option value="1">Início do mês (mesmo mês das sessões)</option>
                                     <option value="2">Final do mês (mesmo mês das sessões)</option>
                                     <option value="3">Início do mês seguinte</option>
@@ -259,6 +259,16 @@ function errorFormat(errors) {
                                     placeholder="Sua chave PIX para receber os pagamentos"
                                 />
                                 <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.chave_pix)" />
+                            </div>
+
+                            <!-- Automatizar Paciente -->
+                            <div>
+                                <InputLabel for="automatizar" value="Gostaria de adicionar esse(a) paciente à automação?" />
+                                <select v-model="formUpdatePaciente.automatizar" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Sim</option>
+                                    <option value="2">Não</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.automatizar)" />
                             </div>
 
                             <div class="flex items-center justify-end mt-4">

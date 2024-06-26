@@ -26,7 +26,7 @@ class PageController extends Controller
     }
 
     public function paciente($id){
-        $paciente = Paciente::where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
+        $paciente = Paciente::with(['sessoes', 'pagamentos', 'automatizado'])->where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
 
         if(!$paciente){
             return redirect()->route('web.pacientes');

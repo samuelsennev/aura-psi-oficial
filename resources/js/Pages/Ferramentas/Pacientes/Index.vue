@@ -26,6 +26,7 @@ const form = useForm({
     recorrencia_pagamento: '1',
     ocasiao_pagamento: '',
     chave_pix: '',
+    automatizar: '0',
 });
 
 function showForm(){
@@ -110,6 +111,7 @@ const submit = () => {
         recorrencia_pagamento: form.recorrencia_pagamento,
         ocasiao_pagamento: form.ocasiao_pagamento,
         chave_pix: form.chave_pix,
+        automatizar: form.automatizar,
     }).then(response => {
         if(response.data.status == 'success'){
             loadedPacientes.value[loadedPacientes.value.length] = response.data.novo_paciente
@@ -214,7 +216,7 @@ const submit = () => {
                         <!-- Recorrência da consulta -->
                         <div>
                             <InputLabel for="recorrencia_consulta" value="Recorrência da consulta" />
-                            <select v-model="form.recorrencia_consulta" class="w-full rounded-xl bg-gray-200 border-none">
+                            <select v-model="form.recorrencia_consulta" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                 <option value="1">Semanal</option>
                             </select>
                             <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_consulta)" />
@@ -289,7 +291,7 @@ const submit = () => {
                         <!-- Recorrência do pagamento -->
                         <div>
                             <InputLabel for="recorrencia_pagamento" value="Recorrência do pagamento" />
-                            <select v-model="form.recorrencia_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                            <select v-model="form.recorrencia_pagamento" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                 <option value="1">Por sessão</option>
                                 <option value="2">Mensal</option>
                             </select>
@@ -299,7 +301,7 @@ const submit = () => {
                         <!-- Ocasião do pagamento -->
                         <div v-if="form.recorrencia_pagamento == '1'">
                             <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
-                            <select v-model="form.ocasiao_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                            <select v-model="form.ocasiao_pagamento" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                 <option value="1">Antes da sessão</option>
                             </select>
                             <InputError class="mt-2" :message="errorFormat(form.errors.ocasiao_pagamento)" />
@@ -307,7 +309,7 @@ const submit = () => {
 
                         <div v-else>
                             <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
-                            <select v-model="form.ocasiao_pagamento" class="w-full rounded-xl bg-gray-200 border-none">
+                            <select v-model="form.ocasiao_pagamento" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                 <option value="1">Início do mês (mesmo mês das sessões)</option>
                                 <option value="2">Final do mês (mesmo mês das sessões)</option>
                                 <option value="3">Início do mês seguinte</option>
@@ -329,6 +331,16 @@ const submit = () => {
                                 placeholder="Sua chave PIX para receber os pagamentos"
                             />
                             <InputError class="mt-2" :message="errorFormat(form.errors.chave_pix)" />
+                        </div>
+
+                        <!-- Automatizar Paciente -->
+                        <div>
+                            <InputLabel for="automatizar" value="Gostaria de adicionar esse(a) paciente à automação?" />
+                            <select v-model="form.automatizar" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
+                                <option value="1">Sim</option>
+                                <option value="2">Não</option>
+                            </select>
+                            <InputError class="mt-2" :message="errorFormat(form.errors.automatizar)" />
                         </div>
 
                         <div class="flex items-center justify-end mt-4">

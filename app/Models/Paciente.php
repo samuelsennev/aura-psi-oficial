@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Paciente extends Model
 {
@@ -32,18 +33,35 @@ class Paciente extends Model
     }
 
     /**
-     * Get the anotações assigned to this paciente. (Comes from the psicólogo)
-    */
-    public function anotacoes(): HasMany
-    {
-        return $this->hasMany(Nota::class, 'paciente_id', 'id');
-    }
-
-    /**
      * Get the sessões assigned to this paciente. (Comes from the psicólogo)
     */
     public function sessoes(): HasMany
     {
         return $this->hasMany(Sessao::class, 'paciente_id', 'id');
     }
+
+    /**
+     * Get the pagamentos assigned to this paciente. (Comes from the psicólogo)
+    */
+    public function pagamentos(): HasMany
+    {
+        return $this->hasMany(Pagamento::class, 'paciente_id', 'id');
+    }
+
+    /**
+     * Get the frequencias assigned to this paciente. (Comes from the psicólogo)
+    */
+    public function frequencias(): HasMany
+    {
+        return $this->hasMany(Frequencia::class, 'paciente_id', 'id');
+    }
+
+    /**
+     * Get the automacoes assigned to this paciente. (Comes from the psicólogo)
+    */
+    public function automatizado(): HasOne
+    {
+        return $this->hasOne(Automacao::class, 'paciente_id', 'id');
+    }
+
 }
