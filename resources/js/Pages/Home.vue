@@ -6,10 +6,9 @@ const props = defineProps({
     pacientes: Object,
 });
 
-const converterParaDiaDaSemana = (data) => {
-    const daysOfWeek = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-    const date = new Date(data);
-    return daysOfWeek[date.getUTCDay()];
+const converterParaDiaDaSemana = (i) => {
+    const daysOfWeek = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    return daysOfWeek[i];
 };
 
 const getStatusPagamento = (pacienteId, sessaoId) => {
@@ -97,7 +96,7 @@ const adicionarPacienteNaAutomacao = (pacienteId) => {
                                 <p class="text-center">{{ paciente.nome }}</p>
                             </div>
                             <div class="border p-1">
-                                <p class="text-center">{{ converterParaDiaDaSemana(sessao.data_formatada) + ' - ' + sessao.horario_inicio }}</p>
+                                <p class="text-center">{{ converterParaDiaDaSemana(sessao.dia_da_semana) + ' - ' + sessao.horario_inicio }}</p>
                             </div>
                             <div class="border p-1">
                                 <div v-if="sessao.status == '0'" class="bg-gray-200 rounded-md">
