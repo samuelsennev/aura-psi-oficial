@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Psychologist::factory(20)->create();
+        // \App\Models\Psychologist::factory(20)->create();
 
         // \App\Models\Psychologist::factory(10)->create([
         //     'name' => '',
