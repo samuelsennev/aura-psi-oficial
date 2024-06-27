@@ -56,6 +56,31 @@ const adicionarPacienteNaAutomacao = (pacienteId) => {
         }
     })
 }
+
+const pacientesOrdenados = () => {
+    // Create a copy of pacientes to avoid mutating the original array
+    const pacientesCopy = [...props.pacientes];
+
+    // Sort pacientes by sessao.dia_da_semana and sessao.horario_inicio
+    pacientesCopy.sort((a, b) => {
+        const sessaoA = a.sessoes[0];
+        const sessaoB = b.sessoes[0];
+
+        // Compare days of the week
+        const diasSemana = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
+        const indexA = diasSemana.indexOf(sessaoA.dia_da_semana);
+        const indexB = diasSemana.indexOf(sessaoB.dia_da_semana);
+
+        if (indexA !== indexB) {
+            return indexA - indexB; // Sort by day of the week index
+        } else {
+            // If days are the same, sort by horario_inicio (assuming it's a time string like 'HH:mm')
+            return sessaoA.horario_inicio.localeCompare(sessaoB.horario_inicio);
+        }
+    });
+
+    return pacientesCopy;
+};
 </script>
 
 <template>
@@ -90,7 +115,7 @@ const adicionarPacienteNaAutomacao = (pacienteId) => {
                         </div>
                     </div>
 
-                    <div v-for="paciente in pacientes" :key="paciente" class="w-full">
+                    <div v-for="paciente in pacientesOrdenados" :key="paciente" class="w-full">
                         <div v-for="sessao in paciente.sessoes" :key="sessao" class="w-full grid grid-cols-6 items-center">
                             <div class="border p-1">
                                 <p class="text-center">{{ paciente.nome }}</p>
