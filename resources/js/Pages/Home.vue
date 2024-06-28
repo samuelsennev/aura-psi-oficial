@@ -64,6 +64,33 @@ const adicionarPacienteNaAutomacao = (pacienteId) => {
     })
 }
 
+const pacientesOrdenados = () => {
+    // Ordenar os pacientes por data e horário da sessão
+    return props.pacientes.sort((a, b) => {
+        const sessaoA = a.sessoes[0];
+        const sessaoB = b.sessoes[0];
+
+        const dataA = new Date(sessaoA.data_formatada);
+        const dataB = new Date(sessaoB.data_formatada);
+
+        if (dataA < dataB) {
+            return -1;
+        }
+        if (dataA > dataB) {
+            return 1;
+        }
+
+        if (sessaoA.horario_inicio < sessaoB.horario_inicio) {
+            return -1;
+        }
+        if (sessaoA.horario_inicio > sessaoB.horario_inicio) {
+            return 1;
+        }
+
+        return 0;
+    });
+};
+
 var showCalendar = ref(false);
 const formUpdateSessao = useForm({
     sessao_id: null,
@@ -240,13 +267,16 @@ function errorFormat(errors) {
                         </div>
                     </div>
 
-                    <div v-for="paciente in pacientes" :key="paciente" class="w-full">
+                    <div v-for="paciente in pacientesOrdenados()" :key="paciente" class="w-full">
                         <div v-for="sessao in paciente.sessoes" :key="sessao" class="w-full grid grid-cols-6 items-center">
                             <div class="border p-1">
                                 <p class="text-center">{{ paciente.nome }}</p>
                             </div>
                             <div class="border p-1 hover:cursor-pointer hover:bg-gray-200 transition duration-300" @click="openCalendar(sessao.id)">
-                                <p class="text-center">{{ converterParaDiaDaSemana(sessao.dia_da_semana) + ' - ' + sessao.horario_inicio }}</p>
+                                <p class="text-center">{{
+                                    converterParaDiaDaSemana(sessao.dia_da_semana)
+                                    + ' (' + sessao.data_formatada.split('-')['2'] + '/' + sessao.data_formatada.split('-')['1']
+                                    + ') - ' + sessao.horario_inicio }}</p>
                             </div>
                             <div class="border p-1">
                                 <div v-if="sessao.status == '0'" class="bg-gray-200 rounded-md">
