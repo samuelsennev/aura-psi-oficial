@@ -97,7 +97,7 @@ class PacienteController extends Controller
     public function storePaciente(Request $request){
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
-            'email' => ['email'],
+            'email' => ['nullable', 'email'],
             'whatsapp' => ['string', 'max_digits:13'],
             'recorrencia_consulta' => ['required', 'string'],
             'dia_da_semana' => ['required', 'string'],
@@ -124,6 +124,18 @@ class PacienteController extends Controller
             return response()->json([
                 'errors' => [
                     'horario_inicio' => 'O horário de início deve ser menor que o horário de término...'
+                ]
+            ], 200);
+        }
+
+        // Verifica se já tem algum outro paciente na mesma data e horario
+        $datas_sessoes = $this->consultarDatasNoMes($request->input('dia_da_semana'));
+        $sessoes = Sessao::all()->where('dia_da_semana', '=', $request->input('dia_da_semana'))->where('horario_inicio', '=', $request->input('horario_inicio'))->where('horario_termino', '=', $request->input('horario_termino'))->whereIn('data_formatada', $datas_sessoes)->first();
+
+        if($sessoes){
+            return response()->json([
+                'errors' => [
+                    'horario_inicio' => 'Já existe um paciente nesse horário e nesse dia...'
                 ]
             ], 200);
         }
@@ -191,7 +203,7 @@ class PacienteController extends Controller
     public function updatePaciente(Request $request, $id_paciente){
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
-            'email' => ['email'],
+            'email' => ['nullable', 'email'],
             'whatsapp' => ['string', 'max_digits:13'],
             'recorrencia_consulta' => ['required', 'string'],
             'dia_da_semana' => ['required', 'string'],
@@ -221,6 +233,24 @@ class PacienteController extends Controller
             ], 200);
         }
 
+        // Verifica se já tem algum outro paciente na mesma data e horario
+        $datas_sessoes = $this->consultarDatasNoMes($request->input('dia_da_semana'));
+        $sessoes = Sessao::all()
+                            ->where('dia_da_semana', '=', $request->input('dia_da_semana'))
+                            ->where('horario_inicio', '=', $request->input('horario_inicio'))
+                            ->where('horario_termino', '=', $request->input('horario_termino'))
+                            ->whereIn('data_formatada', $datas_sessoes)
+                            ->where('paciente_id', '!=', $id_paciente)
+                            ->first();
+
+        if($sessoes){
+            return response()->json([
+                'errors' => [
+                    'horario_inicio' => 'Já existe um paciente nesse horário e nesse dia...'
+                ]
+            ], 200);
+        }
+
         $paciente = Paciente::all()->where('id', '=', $id_paciente)->where('user_id', '=', Auth::id())->first();
 
         if(!$paciente){
@@ -237,49 +267,47 @@ class PacienteController extends Controller
         $paciente->save();
 
         // Atualizar sessões
+        // Apagar as sessões antigas
         $sessoes = $paciente->sessoes()->get();
         foreach($sessoes as $sessao){
-            $sessao->titulo = $paciente->nome;
-            $sessao->recorrencia = $request->input('recorrencia_consulta');
-            $sessao->dia_da_semana = $request->input('dia_da_semana');
-            $sessao->horario_inicio = $request->input('horario_inicio');
-            $sessao->horario_termino = $request->input('horario_termino');
-            $sessao->status = 0;
-            $sessao->save();
+            $sessao->delete();
+        }
+
+        // Criar novas sessões
+        $datas_sessoes = $this->consultarDatasNoMes($request->input('dia_da_semana'));
+        $dados_sessao = [
+            'recorrencia' => $request->input('recorrencia_consulta'),
+            'dia_da_semana' => $request->input('dia_da_semana'),
+            'horario_inicio' => $request->input('horario_inicio'),
+            'horario_termino' => $request->input('horario_termino'),
+            'status' => 0
+        ];
+        $sessoes = $this->criarSessoes($paciente, $dados_sessao, $datas_sessoes);
+
+        // Criar presenças nas sessoes - default = '0' (ausente)
+        foreach($sessoes as $sessao){
+            $sessao->presencas()->create([
+                'paciente_id' => $paciente->id,
+                'sessao_id' => $sessao->id,
+                'status' => 0
+            ]);
         }
 
         // Atualizar pagamentos pendentes
+        // Apagar os pagamentos antigos
         $pagamentos = $paciente->pagamentos()->get();
-        for($i = 0; $i < count($pagamentos); $i++){
-            $pagamentos[$i]->valor = $request->input('valor_sessao');
-            $pagamentos[$i]->recorrencia = $request->input('recorrencia_pagamento');
-            $pagamentos[$i]->ocasiao = $request->input('ocasiao_pagamento');
-            $pagamentos[$i]->chave_pix = $request->input('chave_pix');
-
-            if($request->input('recorrencia_pagamento') == '2'){
-                $data_cobranca = null;
-                switch ($request->input('ocasiao_pagamento')) {
-                    case '1':
-                        $data_cobranca = date('Y-m-5');
-                        break;
-                    case '2':
-                        $data_cobranca = date('Y-m-30');
-                        break;
-                    case '3':
-                        $data_cobranca = date('Y-m-5', strtotime("+1 month"));
-                        break;
-                    default:
-                        $data_cobranca = date('Y-m-5');
-                        break;
-                }
-
-                $pagamentos[$i]->data_cobranca = $data_cobranca;
-            } else {
-                $pagamentos[$i]->data_cobranca = $sessoes[$i]->data_formatada;
-            }
-
-            $pagamentos[$i]->save();
+        foreach($pagamentos as $pagamento){
+            $pagamento->delete();
         }
+
+        // Criar novos pagamentos
+        $dados_pagamento = [
+            'valor' => $request->input('valor_sessao'),
+            'recorrencia' => $request->input('recorrencia_pagamento'),
+            'ocasiao' => $request->input('ocasiao_pagamento'),
+            'chave_pix' => $request->input('chave_pix')
+        ];
+        $this->criarPagamentos($paciente, $dados_pagamento, $sessoes);
 
         // Automatizar paciente
         if($request->input('automatizar') == '1'){
@@ -411,6 +439,80 @@ class PacienteController extends Controller
             'message' => 'Paciente adicionado na automação com sucesso!',
             'action' => 'add',
             'status' => 'success'
+        ], 200);
+    }
+
+    public function updateSessao(Request $request, $paciente_id, $sessao_id){
+        $errors = Validator::make($request->all(), [
+            'data_sessao' => ['required', 'string'],
+            'horario_inicio' => ['required', 'string', 'max:5'],
+            'horario_termino' => ['required', 'string', 'max:5'],
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'errors' => $errors
+            ], 200);
+        }
+
+        // Verifica se o horário de início é menor que o horário de término
+        $horario_inicio = $request->input('horario_inicio');
+        $horario_termino = $request->input('horario_termino');
+
+        if($horario_inicio >= $horario_termino){
+            return response()->json([
+                'errors' => [
+                    'horario_inicio' => 'O horário de início deve ser menor que o horário de término...'
+                ]
+            ], 200);
+        }
+
+        // Verificar se já tem algum outro paciente na mesma data e horario
+        $datas_sessoes = $this->consultarDatasNoMes($request->input('dia_da_semana'));
+        $sessoes = Sessao::all()
+                            ->where('dia_da_semana', '=', $request->input('dia_da_semana'))
+                            ->where('horario_inicio', '=', $request->input('horario_inicio'))
+                            ->where('horario_termino', '=', $request->input('horario_termino'))
+                            ->whereIn('data_formatada', $datas_sessoes)
+                            ->where('paciente_id', '!=', $paciente_id)
+                            ->first();
+
+        if($sessoes){
+            return response()->json([
+                'errors' => [
+                    'horario_inicio' => 'Já existe um paciente nesse horário e nesse dia...'
+                ]
+            ], 200);
+        }
+
+        $paciente = Paciente::all()->where('id', '=', $paciente_id)->where('user_id', '=', Auth::id())->first();
+
+        if(!$paciente){
+            return response()->json([
+                'message' => 'Esse paciente não existe ou não é seu...',
+                'status' => 'error'
+            ], 200);
+        }
+
+        $sessao = $paciente->sessoes()->where('id', '=', $sessao_id)->first();
+
+        if(!$sessao){
+            return response()->json([
+                'message' => 'Essa sessão não existe ou não é desse paciente...',
+                'status' => 'error'
+            ], 200);
+        }
+
+        $sessao->dia_da_semana = date('N', strtotime($request->input('data_sessao')));
+        $sessao->data_formatada = $request->input('data_sessao');
+        $sessao->horario_inicio = $request->input('horario_inicio');
+        $sessao->horario_termino = $request->input('horario_termino');
+        $sessao->save();
+
+        return response()->json([
+            'message' => 'Sessão atualizada com sucesso!',
+            'status' => 'success',
+            'sessao_atualizada' => $sessao
         ], 200);
     }
 }

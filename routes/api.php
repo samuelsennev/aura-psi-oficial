@@ -35,5 +35,7 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('/painel')->group(function () {
         Route::put('/paciente/{id_paciente}/sessao/{id_sessao}/adicionar/frequencia', [PacienteController::class, 'storeFrequencia'])->name('api.add.frequencia');
         Route::post('/automacao/adicionar/paciente/{id_paciente}', [PacienteController::class, 'adicionarPacienteNaAutomacao'])->name('api.add.automacao');
+
+        Route::put('/paciente/{id_paciente}/sessao/{id_sessao}/atualizar', [PacienteController::class, 'updateSessao'])->name('api.update.sessao');
     });
 });

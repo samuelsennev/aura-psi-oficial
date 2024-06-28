@@ -123,7 +123,6 @@ function errorFormat(errors) {
                                     v-model="formUpdatePaciente.email"
                                     type="email"
                                     class="mt-1 block w-full"
-                                    required
                                     autocomplete="email"
                                 />
                                 <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.email)" />

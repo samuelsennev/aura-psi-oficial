@@ -1,6 +1,13 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import axios from 'axios';
+import Modal from '@/Components/Modal.vue';
+import { ref } from 'vue';
+import { useForm } from '@inertiajs/vue3';
+import InputError from '@/Components/InputError.vue';
+import InputLabel from '@/Components/InputLabel.vue';
+import TextInput from '@/Components/TextInput.vue';
+import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 
 const props = defineProps({
     pacientes: Object,
@@ -57,30 +64,84 @@ const adicionarPacienteNaAutomacao = (pacienteId) => {
     })
 }
 
-const pacientesOrdenados = () => {
-    // Create a copy of pacientes to avoid mutating the original array
-    const pacientesCopy = [...props.pacientes];
+var showCalendar = ref(false);
+const formUpdateSessao = useForm({
+    sessao_id: null,
+    data_sessao: null,
+    horario_inicio: null,
+    horario_termino: null,
+});
 
-    // Sort pacientes by sessao.dia_da_semana and sessao.horario_inicio
-    pacientesCopy.sort((a, b) => {
-        const sessaoA = a.sessoes[0];
-        const sessaoB = b.sessoes[0];
+const openCalendar = (sessaoId) => {
+    showCalendar.value = true;
 
-        // Compare days of the week
-        const diasSemana = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
-        const indexA = diasSemana.indexOf(sessaoA.dia_da_semana);
-        const indexB = diasSemana.indexOf(sessaoB.dia_da_semana);
+    // Find the sessao with the given sessaoId
+    const sessao = props.pacientes.reduce((acc, paciente) => {
+        const sessao = paciente.sessoes.find(sessao => sessao.id == sessaoId);
+        if (sessao) {
+            return sessao;
+        }
+        return acc;
+    }, null);
 
-        if (indexA !== indexB) {
-            return indexA - indexB; // Sort by day of the week index
+    formUpdateSessao.sessao_id = sessao.id;
+    let data_sessao = new Date(sessao.data_formatada);
+    data_sessao = data_sessao.toISOString().split('T')[0];
+    formUpdateSessao.data_sessao = data_sessao;
+    formUpdateSessao.horario_inicio = sessao.horario_inicio;
+    formUpdateSessao.horario_termino = sessao.horario_termino;
+};
+
+const updateSessao = () => {
+    const sessao = props.pacientes.reduce((acc, paciente) => {
+        const sessao = paciente.sessoes.find(sessao => sessao.id == formUpdateSessao.sessao_id);
+        if (sessao) {
+            return sessao;
+        }
+        return acc;
+    }, null);
+
+    formUpdateSessao.processing = true;
+
+    axios.put(route('api.update.sessao', {'id_paciente': sessao.paciente_id, 'id_sessao': sessao.id}), {
+        data_sessao: formUpdateSessao.data_sessao,
+        horario_inicio: formUpdateSessao.horario_inicio,
+        horario_termino: formUpdateSessao.horario_termino,
+    }).then(response => {
+        if (response.data.status == 'success') {
+            // Update the sessao in the pacientes array
+            const paciente = props.pacientes.find(paciente => paciente.id == sessao.paciente_id);
+            const sessaoIndex = paciente.sessoes.findIndex(sessao => sessao.id == sessao.id);
+            paciente.sessoes[sessaoIndex].dia_da_semana = response.data.sessao_atualizada.dia_da_semana;
+            paciente.sessoes[sessaoIndex].data_formatada = formUpdateSessao.data_sessao;
+            paciente.sessoes[sessaoIndex].horario_inicio = formUpdateSessao.horario_inicio;
+            paciente.sessoes[sessaoIndex].horario_termino = formUpdateSessao.horario_termino;
+
+            closeCalendar();
+            formUpdateSessao.processing = false;
         } else {
-            // If days are the same, sort by horario_inicio (assuming it's a time string like 'HH:mm')
-            return sessaoA.horario_inicio.localeCompare(sessaoB.horario_inicio);
+            formUpdateSessao.processing = false;
         }
     });
-
-    return pacientesCopy;
 };
+
+const closeCalendar = () => {
+    formUpdateSessao.processing = false;
+    formUpdateSessao.data_sessao = null;
+    formUpdateSessao.horario_inicio = null;
+    formUpdateSessao.horario_termino = null;
+
+    showCalendar.value = false;
+};
+
+function errorFormat(errors) {
+    let error = ""
+    for (const message in errors) {
+        error += errors[message];
+    }
+
+    return error
+}
 </script>
 
 <template>
@@ -93,6 +154,70 @@ const pacientesOrdenados = () => {
 
         <div class="sm:py-8 py-4 mx-3">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-2">
+                <!-- Modal Add Compromisso -->
+                <Modal :show="showCalendar" @close="showCalendar=false">
+                    <div class="w-full p-4 bg-white rounded-2xl space-y-4">
+                        <p class="w-full font-bold">Editar sessão</p>
+                        <form @submit.prevent="updateSessao" class="space-y-4">
+                            <!-- Dia da semana -->
+                            <div>
+                                <InputLabel for="nova_data" :value="'Nova data da sessão'" />
+                                <input
+                                    id="nova_data"
+                                    v-model="formUpdateSessao.data_sessao"
+                                    type="date"
+                                    class="w-full mt-1 rounded-xl bg-gray-200 border-none"
+                                    autofocus
+                                    required
+                                />
+                                <InputError class="mt-2" :message="errorFormat(formUpdateSessao.errors.data_sessao)" />
+                            </div>
+
+                            <!-- Horário de início/término -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="w-full">
+                                    <InputLabel for="horario_inicio" value="Horário de início da sessão (formato 24h)" />
+                                    <TextInput
+                                        id="horario_inicio"
+                                        v-model="formUpdateSessao.horario_inicio"
+                                        type="text"
+                                        class="mt-1 block w-full"
+                                        required
+                                        autocomplete="horario_inicio"
+                                        placeholder="Ex.: 17:00"
+                                        maxlength="5"
+                                    />
+                                    <InputError class="mt-2" :message="errorFormat(formUpdateSessao.errors.horario_inicio)" />
+                                </div>
+
+                                <!-- Horário de término -->
+                                <div class="w-full">
+                                    <InputLabel for="horario_termino" value="Horário de término da sessão (formato 24h)" />
+                                    <TextInput
+                                        id="horario_termino"
+                                        v-model="formUpdateSessao.horario_termino"
+                                        type="text"
+                                        class="mt-1 block w-full"
+                                        required
+                                        autocomplete="horario_termino"
+                                        placeholder="Ex.: 18:00"
+                                        maxlength="5"
+                                    />
+                                    <InputError class="mt-2" :message="errorFormat(formUpdateSessao.errors.horario_termino)" />
+                                </div>
+                            </div>
+
+                            <div class="w-full flex justify-end space-x-2">
+                                <button type="button" class="p-3 bg-gray-200 text-sm hover:bg-gray-300 rounded-xl transition duration-300" @click="closeCalendar()">
+                                    <p>Cancelar Alterações</p>
+                                </button>
+                                <AuraRegularButton type="submit" :class="{ 'opacity-25': formUpdateSessao.processing }" :disabled="formUpdateSessao.processing">
+                                    <p>Salvar</p>
+                                </AuraRegularButton>
+                            </div>
+                        </form>
+                    </div>
+                </Modal>
                 <div class="w-full bg-white rounded-2xl shadow-md p-4">
                     <div class="w-full grid grid-cols-6">
                         <div>
@@ -115,12 +240,12 @@ const pacientesOrdenados = () => {
                         </div>
                     </div>
 
-                    <div v-for="paciente in pacientesOrdenados" :key="paciente" class="w-full">
+                    <div v-for="paciente in pacientes" :key="paciente" class="w-full">
                         <div v-for="sessao in paciente.sessoes" :key="sessao" class="w-full grid grid-cols-6 items-center">
                             <div class="border p-1">
                                 <p class="text-center">{{ paciente.nome }}</p>
                             </div>
-                            <div class="border p-1">
+                            <div class="border p-1 hover:cursor-pointer hover:bg-gray-200 transition duration-300" @click="openCalendar(sessao.id)">
                                 <p class="text-center">{{ converterParaDiaDaSemana(sessao.dia_da_semana) + ' - ' + sessao.horario_inicio }}</p>
                             </div>
                             <div class="border p-1">
@@ -156,7 +281,7 @@ const pacientesOrdenados = () => {
                             </div>
                             <div class="border p-1">
                                 <input type="checkbox"
-                                    class="text-center m-1 mx-auto rounded-md flex items-center appearance-none checked:bg-blue-500"
+                                    class="text-center hover:cursor-pointer m-1 mx-auto rounded-md flex items-center appearance-none checked:bg-blue-500"
                                     :checked="getPresenca(paciente.id, sessao.id) == '1' ? true : false"
                                     @change="adicionarPresenca(paciente.id, sessao.id)"
                                     />
@@ -164,7 +289,7 @@ const pacientesOrdenados = () => {
                             <div class="border p-1">
                                 <input type="checkbox"
                                     :data-paciente-id="paciente.id"
-                                    class="text-center m-1 mx-auto rounded-md flex items-center appearance-none checked:bg-blue-500"
+                                    class="text-center hover:cursor-pointer m-1 mx-auto rounded-md flex items-center appearance-none checked:bg-blue-500"
                                     :checked="getStatusAutomacao(paciente.id) == '1' ? true : false"
                                     @change="adicionarPacienteNaAutomacao(paciente.id)"
                                     />
