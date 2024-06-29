@@ -503,7 +503,7 @@ class PacienteController extends Controller
             ], 200);
         }
 
-        $sessao->dia_da_semana = date('N', strtotime($request->input('data_sessao')));
+        $sessao->dia_da_semana = date('N', strtotime($request->input('data_sessao'))) - 1;
         $sessao->data_formatada = $request->input('data_sessao');
         $sessao->horario_inicio = $request->input('horario_inicio');
         $sessao->horario_termino = $request->input('horario_termino');

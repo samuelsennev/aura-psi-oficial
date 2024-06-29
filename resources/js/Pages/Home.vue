@@ -14,7 +14,7 @@ const props = defineProps({
 });
 
 const converterParaDiaDaSemana = (i) => {
-    const daysOfWeek = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    const daysOfWeek = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
     return daysOfWeek[i];
 };
 
@@ -140,9 +140,9 @@ const updateSessao = () => {
             const paciente = props.pacientes.find(paciente => paciente.id == sessao.paciente_id);
             const sessaoIndex = paciente.sessoes.findIndex(sessao => sessao.id == sessao.id);
             paciente.sessoes[sessaoIndex].dia_da_semana = response.data.sessao_atualizada.dia_da_semana;
-            paciente.sessoes[sessaoIndex].data_formatada = formUpdateSessao.data_sessao;
-            paciente.sessoes[sessaoIndex].horario_inicio = formUpdateSessao.horario_inicio;
-            paciente.sessoes[sessaoIndex].horario_termino = formUpdateSessao.horario_termino;
+            paciente.sessoes[sessaoIndex].data_formatada = response.data.sessao_atualizada.data_formatada;
+            paciente.sessoes[sessaoIndex].horario_inicio = response.data.sessao_atualizada.horario_inicio;
+            paciente.sessoes[sessaoIndex].horario_termino = response.data.sessao_atualizada.horario_termino;
 
             closeCalendar();
             formUpdateSessao.processing = false;
