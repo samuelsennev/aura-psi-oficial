@@ -138,7 +138,7 @@ const updateSessao = () => {
         if (response.data.status == 'success') {
             // Update the sessao in the pacientes array
             const paciente = props.pacientes.find(paciente => paciente.id == sessao.paciente_id);
-            const sessaoIndex = paciente.sessoes.findIndex(sessao => sessao.id == sessao.id);
+            const sessaoIndex = paciente.sessoes.findIndex(sessao_paciente => sessao.id == sessao_paciente.id);
             paciente.sessoes[sessaoIndex].dia_da_semana = response.data.sessao_atualizada.dia_da_semana;
             paciente.sessoes[sessaoIndex].data_formatada = response.data.sessao_atualizada.data_formatada;
             paciente.sessoes[sessaoIndex].horario_inicio = response.data.sessao_atualizada.horario_inicio;
