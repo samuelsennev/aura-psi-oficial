@@ -507,7 +507,16 @@ class PacienteController extends Controller
         $sessao->data_formatada = $request->input('data_sessao');
         $sessao->horario_inicio = $request->input('horario_inicio');
         $sessao->horario_termino = $request->input('horario_termino');
+        $sessao->status = 0;
         $sessao->save();
+
+        // Atualizar presenças
+        $presenca = $sessao->presencas()->where('paciente_id', '=', $paciente->id)->first();
+
+        if($presenca){
+            $presenca->status = 0;
+            $presenca->save();
+        }
 
         return response()->json([
             'message' => 'Sessão atualizada com sucesso!',
