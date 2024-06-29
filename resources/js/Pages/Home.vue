@@ -14,7 +14,7 @@ const props = defineProps({
 });
 
 const converterParaDiaDaSemana = (i) => {
-    const daysOfWeek = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+    const daysOfWeek = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
     return daysOfWeek[i];
 };
 
