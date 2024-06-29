@@ -143,6 +143,7 @@ const updateSessao = () => {
             paciente.sessoes[sessaoIndex].data_formatada = response.data.sessao_atualizada.data_formatada;
             paciente.sessoes[sessaoIndex].horario_inicio = response.data.sessao_atualizada.horario_inicio;
             paciente.sessoes[sessaoIndex].horario_termino = response.data.sessao_atualizada.horario_termino;
+            paciente.sessoes[sessaoIndex].status = response.data.sessao_atualizada.status;
 
             closeCalendar();
             formUpdateSessao.processing = false;
