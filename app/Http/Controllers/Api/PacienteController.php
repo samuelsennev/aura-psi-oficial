@@ -514,7 +514,7 @@ class PacienteController extends Controller
         $presenca = $sessao->presencas()->where('paciente_id', '=', $paciente->id)->first();
 
         if($presenca){
-            $presenca->status = 0;
+            $presenca->presente = 0;
             $presenca->save();
         }
 
