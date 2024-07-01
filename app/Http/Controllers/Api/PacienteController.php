@@ -134,7 +134,13 @@ class PacienteController extends Controller
 
         // Verifica se já tem algum outro paciente na mesma data e horario
         $datas_sessoes = $this->consultarDatasNoMes($request->input('dia_da_semana'));
-        $sessoes = Sessao::all()->where('dia_da_semana', '=', $request->input('dia_da_semana'))->where('horario_inicio', '=', $request->input('horario_inicio'))->where('horario_termino', '=', $request->input('horario_termino'))->whereIn('data_formatada', $datas_sessoes)->first();
+        $sessoes = Sessao::all()
+                            ->where('dia_da_semana', '=', $request->input('dia_da_semana'))
+                            ->where('horario_inicio', '=', $request->input('horario_inicio'))
+                            ->where('horario_termino', '=', $request->input('horario_termino'))
+                            ->whereIn('data_formatada', $datas_sessoes)
+                            ->where('user_id', '=', Auth::id())
+                            ->first();
 
         if($sessoes){
             return response()->json([
@@ -245,6 +251,7 @@ class PacienteController extends Controller
                             ->where('horario_termino', '=', $request->input('horario_termino'))
                             ->whereIn('data_formatada', $datas_sessoes)
                             ->where('paciente_id', '!=', $id_paciente)
+                            ->where('user_id', '=', Auth::id())
                             ->first();
 
         if($sessoes){
