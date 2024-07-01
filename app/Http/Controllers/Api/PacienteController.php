@@ -484,6 +484,7 @@ class PacienteController extends Controller
                             ->where('horario_termino', '=', $request->input('horario_termino'))
                             ->where('data_formatada', '=', $data_sessao)
                             ->where('paciente_id', '!=', $paciente_id)
+                            ->where('user_id', '=', Auth::id())
                             ->first();
 
         if($sessoes){
