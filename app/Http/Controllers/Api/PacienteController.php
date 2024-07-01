@@ -31,6 +31,10 @@ class PacienteController extends Controller
 
             // Verificar se o índice do dia da semana corresponde ao fornecido
             if ($indice_dia == $dia_da_semana) {
+                if($dia < 10){
+                    $dia = '0'.$dia;
+                }
+
                 $datas[] = "$ano_atual-$mes_atual-$dia";
             }
         }
@@ -467,13 +471,11 @@ class PacienteController extends Controller
             ], 200);
         }
 
-        // Verificar se já tem algum outro paciente na mesma data e horario
-        $datas_sessoes = $this->consultarDatasNoMes($request->input('dia_da_semana'));
+        $data_sessao = date('Y-m-d', strtotime($request->input('data_sessao')));
         $sessoes = Sessao::all()
-                            ->where('dia_da_semana', '=', $request->input('dia_da_semana'))
                             ->where('horario_inicio', '=', $request->input('horario_inicio'))
                             ->where('horario_termino', '=', $request->input('horario_termino'))
-                            ->whereIn('data_formatada', $datas_sessoes)
+                            ->where('data_formatada', '=', $data_sessao)
                             ->where('paciente_id', '!=', $paciente_id)
                             ->first();
 
@@ -504,7 +506,7 @@ class PacienteController extends Controller
         }
 
         $sessao->dia_da_semana = date('N', strtotime($request->input('data_sessao')));
-        $sessao->data_formatada = $request->input('data_sessao');
+        $sessao->data_formatada = $data_sessao;
         $sessao->horario_inicio = $request->input('horario_inicio');
         $sessao->horario_termino = $request->input('horario_termino');
         $sessao->status = 0;
