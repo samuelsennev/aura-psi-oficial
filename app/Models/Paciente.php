@@ -21,8 +21,11 @@ class Paciente extends Model
         'nome',
         'email',
         'whatsapp',
-        'profile_photo_url'
+        'profile_photo_url',
+        'notificar_sessao',
+        'notificar_pagamento'
     ];
+
 
     /**
      * Get the psicologo of this paciente.
