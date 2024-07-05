@@ -55,4 +55,37 @@ class AdminController extends Controller
             'status' => 'success',
         ], 200);
     }
+
+    public function searchPsi(Request $request){
+        $errors = Validator::make($request->all(), [
+            'input' => 'required|string',
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'message' => 'Erro ao buscar psicólogo!',
+                'errors' => $errors,
+            ], 200);
+        }
+
+        $user = User::where('nome', 'LIKE', '%'.$request->input('input').'%')->first();
+
+        if(!$user){
+            return response()->json([
+                'message' => 'Erro ao buscar psicólogo!',
+                'errors' => [
+                    'email' => 'Usuário não encontrado!',
+                ]
+            ], 200);
+        }
+
+        $user->pacientes = $user->pacientes;
+        $user->pacientes_automatizados = $user->pacientes_automatizados;
+
+        return response()->json([
+            'message' => 'Psicólogo encontrado!',
+            'status' => 'success',
+            'user' => $user,
+        ], 200);
+    }
 }

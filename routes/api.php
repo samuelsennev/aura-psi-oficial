@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['admin'])->group(function() {
     Route::prefix('/admin')->group(function () {
         Route::post('/adicionar', [AdminController::class, 'storeAdmin'])->name('api.add.admin');
+        Route::post('/buscar/psicologos', [AdminController::class, 'searchPsi'])->name('api.search.psi');
         // Route::put('/{id_admin}/atualizar', [AdminController::class, 'updateAdmin'])->name('api.update.admin');
         // Route::delete('/{id_admin}/excluir', [AdminController::class, 'deleteAdmin'])->name('api.delete.admin');
     });

@@ -24,15 +24,10 @@ class AdminController extends Controller
             ->where('sessions.last_activity', '>=', now()->subDays(1))
             ->count();
 
-        $todos_usuarios = User::withCount(
-            'pacientes',
-        )->get();
-
         return Inertia::render('Admin/Index', [
             'quantidade_contas' => $quantidade_contas,
             'contas_com_mais_de_um_acesso' => $contas_com_mais_de_um_acesso,
             'contas_acessadas_diariamente' => $contas_acessadas_diariamente,
-            'todos_usuarios' => $todos_usuarios,
         ]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
@@ -73,5 +74,11 @@ class User extends Authenticatable
     public function pacientes(): HasMany
     {
         return $this->hasMany(Paciente::class, 'user_id', 'id');
+    }
+
+    public function pacientes_automatizados(): HasManyThrough
+    {
+        // Relacionamento com a tabela de pacientes, depois, entre a tabela pacientes e a tabela pacientes_automatizados
+        return $this->hasManyThrough(Automacao::class, Paciente::class, 'user_id', 'paciente_id', 'id', 'id');
     }
 }
