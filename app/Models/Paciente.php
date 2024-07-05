@@ -26,6 +26,13 @@ class Paciente extends Model
         'notificar_pagamento'
     ];
 
+    public function casts()
+    {
+        return [
+            'notificar_sessao' => 'boolean',
+            'notificar_pagamento' => 'boolean'
+        ];
+    }
 
     /**
      * Get the psicologo of this paciente.

@@ -23,8 +23,8 @@ const formUpdatePaciente = useForm({
     valor_sessao: paciente.pagamentos[0].valor,
     chave_pix: paciente.pagamentos[0].chave_pix,
     automatizar: paciente.automatizado != null ? '1' : '0',
-    notificar_sessao: paciente.notificar_sessao,
-    notificar_pagamento: paciente.notificar_pagamento,
+    notificar_sessao: (paciente.notificar_sessao == 1),
+    notificar_pagamento: (paciente.notificar_pagamento == 1),
 })
 
 const updatePaciente = () => {
@@ -250,28 +250,43 @@ function errorFormat(errors) {
                                     :message="errorFormat(formUpdatePaciente.errors.automatizar)" />
                             </div>
 
-                          <!--Notificar Sessões-->
-                          <div>
-                            <InputLabel for="automatizar"
-                                value="Enviar alerta de confirmação de sessão para o cliente?" />
-                            <select v-model="formUpdatePaciente.notificar_sessao"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="0">Não</option>
-                                <option value="1">Sim</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.notificar_sessao)" />
-                        </div>
 
-                        <!--Lmebrete Pagamento-->
-                        <div>
-                            <InputLabel for="automatizar" value="Enviar lembrete de pagamento para o cliente?" />
-                            <select v-model="formUpdatePaciente.notificar_pagamento"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="0">Não</option>
-                                <option value="1">Sim</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(formUpdatePaciente.errors.notificar_pagamento)" />
-                        </div>
+                            <div v-show="formUpdatePaciente.automatizar">
+                                <!--Notificar Sessões-->
+                                <div class="mt-5">
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input v-model="formUpdatePaciente.notificar_sessao" type="checkbox"
+                                            class="sr-only peer">
+                                        <div
+                                            class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600">
+                                        </div>
+                                        <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300">Enviar
+                                            alerta de
+                                            confirmação de sessão para o paciente?</span>
+                                    </label>
+                                    <InputError class="mt-2"
+                                        :message="errorFormat(formUpdatePaciente.errors.notificar_sessao)" />
+                                </div>
+
+
+                                <!--Lmebrete Pagamento-->
+                                <div class="my-3">
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input v-model="formUpdatePaciente.notificar_pagamento" type="checkbox"
+                                            class="sr-only peer">
+                                        <div
+                                            class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600">
+                                        </div>
+                                        <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300">Enviar
+                                            lembrete de
+                                            pagamento para o paciente?</span>
+                                    </label>
+                                    <InputError class="mt-2"
+                                        :message="errorFormat(formUpdatePaciente.errors.notificar_pagamento)" />
+                                </div>
+                                <!--Lmebrete Pagamento-->
+                            </div>
+
 
                             <div class="flex items-center justify-end mt-4">
                                 <AuraRegularButton :type="'submit'" class="ms-4"

@@ -27,8 +27,8 @@ const form = useForm({
     ocasiao_pagamento: '',
     chave_pix: '',
     automatizar: '0',
-    notificar_sessao: '0',
-    notificar_pagamento: ''
+    notificar_sessao: false,
+    notificar_pagamento: false
 });
 
 function showForm() {
@@ -189,41 +189,44 @@ const submit = () => {
                             <InputError class="mt-2" :message="errorFormat(form.errors.email)" />
                         </div>
 
-                        <!-- Whatsapp -->
-                        <div>
-                            <InputLabel for="whatsapp" value="Whatsapp do Paciente" />
-                            <TextInput id="whatsapp" v-model="form.whatsapp" type="text" class="mt-1 block w-full"
-                                required autofocus autocomplete="whatsapp"
-                                placeholder="Somente números - ex.: 5511999999999" maxlength="13" />
-                            <InputError class="mt-2" :message="errorFormat(form.errors.whatsapp)" />
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 ">
+                            <!-- Whatsapp -->
+                            <div>
+                                <InputLabel for="whatsapp" value="Whatsapp do Paciente" />
+                                <TextInput id="whatsapp" v-model="form.whatsapp" type="text" class="mt-1 block w-full"
+                                    required autofocus autocomplete="whatsapp" placeholder="Somente números"
+                                    maxlength="13" />
+                                <InputError class="mt-2" :message="errorFormat(form.errors.whatsapp)" />
+                            </div>
+
+                            <!-- Recorrência da consulta -->
+                            <div>
+                                <InputLabel for="recorrencia_consulta" value="Recorrência da consulta" />
+                                <select v-model="form.recorrencia_consulta"
+                                    class="w-full mt-1 rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Semanal</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_consulta)" />
+                            </div>
+                            <!-- Dia da sessão -->
+                            <div>
+                                <InputLabel for="dia_da_semana" value="Dia da sessão" />
+                                <select v-model="form.dia_da_semana" class="w-full rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Segunda-feira</option>
+                                    <option value="2">Terça-feira</option>
+                                    <option value="3">Quarta-feira</option>
+                                    <option value="4">Quinta-feira</option>
+                                    <option value="5">Sexta-feira</option>
+                                    <option value="6">Sábado</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.dia_da_semana)" />
+                            </div>
                         </div>
 
-                        <!-- Recorrência da consulta -->
-                        <div>
-                            <InputLabel for="recorrencia_consulta" value="Recorrência da consulta" />
-                            <select v-model="form.recorrencia_consulta"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="1">Semanal</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_consulta)" />
-                        </div>
-
-                        <!-- Dia da sessão -->
-                        <div>
-                            <InputLabel for="dia_da_semana" value="Dia da sessão" />
-                            <select v-model="form.dia_da_semana" class="w-full rounded-xl bg-gray-200 border-none">
-                                <option value="1">Segunda-feira</option>
-                                <option value="2">Terça-feira</option>
-                                <option value="3">Quarta-feira</option>
-                                <option value="4">Quinta-feira</option>
-                                <option value="5">Sexta-feira</option>
-                                <option value="6">Sábado</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(form.errors.dia_da_semana)" />
-                        </div>
 
                         <!-- Horário de início/término -->
-                        <div class="grid grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
                             <div class="w-full">
                                 <InputLabel for="horario_inicio" value="Horário de início da sessão (formato 24h)" />
                                 <TextInput id="horario_inicio" v-model="form.horario_inicio" type="text"
@@ -242,58 +245,67 @@ const submit = () => {
                             </div>
                         </div>
 
-                        <!-- Valor da sessão -->
-                        <div>
-                            <InputLabel for="valor_sessao" value="Valor da sessão" />
-                            <TextInput id="valor_sessao" v-model="form.valor_sessao" type="text"
-                                class="mt-1 block w-full" required autofocus autocomplete="valor_sessao"
-                                placeholder="Somente o valor - ex.: 100,00" />
-                            <InputError class="mt-2" :message="errorFormat(form.errors.valor_sessao)" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Valor da sessão -->
+                            <div>
+                                <InputLabel for="valor_sessao" value="Valor da sessão" />
+                                <TextInput id="valor_sessao" v-model="form.valor_sessao" type="text"
+                                    class="mt-1 block w-full" required autofocus autocomplete="valor_sessao"
+                                    placeholder="Somente o valor - ex.: 100,00" />
+                                <InputError class="mt-2" :message="errorFormat(form.errors.valor_sessao)" />
+                            </div>
+
+                            <!-- Recorrência do pagamento -->
+                            <div>
+                                <InputLabel for="recorrencia_pagamento" value="Recorrência do pagamento" />
+                                <select v-model="form.recorrencia_pagamento"
+                                    class="w-full mt-1 rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Por sessão</option>
+                                    <option value="2">Mensal</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_pagamento)" />
+                            </div>
                         </div>
 
-                        <!-- Recorrência do pagamento -->
-                        <div>
-                            <InputLabel for="recorrencia_pagamento" value="Recorrência do pagamento" />
-                            <select v-model="form.recorrencia_pagamento"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="1">Por sessão</option>
-                                <option value="2">Mensal</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(form.errors.recorrencia_pagamento)" />
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Ocasião do pagamento -->
+                            <div v-if="form.recorrencia_pagamento == '1'">
+                                <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
+                                <select v-model="form.ocasiao_pagamento"
+                                    class="w-full mt-1 rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Antes da sessão</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.ocasiao_pagamento)" />
+                            </div>
+
+                            <div v-else>
+                                <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
+                                <select v-model="form.ocasiao_pagamento"
+                                    class="w-full mt-1 rounded-xl bg-gray-200 border-none">
+                                    <option value="1">Início do mês (mesmo mês das sessões)</option>
+                                    <option value="2">Final do mês (mesmo mês das sessões)</option>
+                                    <option value="3">Início do mês seguinte</option>
+                                </select>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.ocasiao_pagamento)" />
+                            </div>
+
+                            <!-- Chave PIX -->
+                            <div>
+                                <InputLabel for="chave_pix" value="Chave PIX" />
+                                <TextInput id="chave_pix" v-model="form.chave_pix" type="text" class="mt-1 block w-full"
+                                    autofocus required autocomplete="chave_pix"
+                                    placeholder="Sua chave PIX para receber os pagamentos" />
+                                <InputError class="mt-2" :message="errorFormat(form.errors.chave_pix)" />
+                            </div>
                         </div>
 
-                        <!-- Ocasião do pagamento -->
-                        <div v-if="form.recorrencia_pagamento == '1'">
-                            <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
-                            <select v-model="form.ocasiao_pagamento"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="1">Antes da sessão</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(form.errors.ocasiao_pagamento)" />
-                        </div>
 
-                        <div v-else>
-                            <InputLabel for="ocasiao_pagamento" value="Ocasião do pagamento" />
-                            <select v-model="form.ocasiao_pagamento"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="1">Início do mês (mesmo mês das sessões)</option>
-                                <option value="2">Final do mês (mesmo mês das sessões)</option>
-                                <option value="3">Início do mês seguinte</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(form.errors.ocasiao_pagamento)" />
-                        </div>
 
-                        <!-- Chave PIX -->
-                        <div>
-                            <InputLabel for="chave_pix" value="Chave PIX" />
-                            <TextInput id="chave_pix" v-model="form.chave_pix" type="text" class="mt-1 block w-full"
-                                autofocus required autocomplete="chave_pix"
-                                placeholder="Sua chave PIX para receber os pagamentos" />
-                            <InputError class="mt-2" :message="errorFormat(form.errors.chave_pix)" />
-                        </div>
 
+                        <hr>
                         <!-- Automatizar Paciente -->
-                        <div>
+                        <div class="my-5">
                             <InputLabel for="automatizar" value="Gostaria de adicionar esse(a) paciente à automação?" />
                             <select v-model="form.automatizar" class="w-full mt-1 rounded-xl bg-gray-200 border-none">
                                 <option value="0">Não</option>
@@ -302,27 +314,40 @@ const submit = () => {
                             <InputError class="mt-2" :message="errorFormat(form.errors.automatizar)" />
                         </div>
 
-                        <!--Notificar Sessões-->
                         <div>
-                            <InputLabel for="automatizar"
-                                value="Enviar alerta de confirmação de sessão para o cliente?" />
-                            <select v-model="form.notificar_sessao"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="0">Não</option>
-                                <option value="1">Sim</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(form.errors.notificar_sessao)" />
-                        </div>
+                            <!--Notificar Sessões-->
+                            <div class="mt-5">
 
-                        <!--Lmebrete Pagamento-->
-                        <div>
-                            <InputLabel for="automatizar" value="Enviar lembrete de pagamento para o cliente?" />
-                            <select v-model="form.notificar_pagamento"
-                                class="w-full mt-1 rounded-xl bg-gray-200 border-none">
-                                <option value="0">Não</option>
-                                <option value="1">Sim</option>
-                            </select>
-                            <InputError class="mt-2" :message="errorFormat(form.errors.notificar_pagamento)" />
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input v-model="form.notificar_sessao" type="checkbox" value=""
+                                        class="sr-only peer">
+                                    <div
+                                        class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600">
+                                    </div>
+                                    <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300">Enviar
+                                        alerta de
+                                        confirmação de sessão para o paciente?</span>
+                                </label>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.notificar_sessao)" />
+
+                            </div>
+
+
+                            <!--Lmebrete Pagamento-->
+                            <div class="my-3">
+
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input v-model="form.notificar_pagamento" type="checkbox" value=""
+                                        class="sr-only peer">
+                                    <div
+                                        class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600">
+                                    </div>
+                                    <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300">Enviar
+                                        lembrete de
+                                        pagamento para o paciente?</span>
+                                </label>
+                                <InputError class="mt-2" :message="errorFormat(form.errors.notificar_pagamento)" />
+                            </div>
                         </div>
 
 

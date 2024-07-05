@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('pacientes', function (Blueprint $table) {
-            $table->string('notificar_sessao')->default('1');
-            $table->string('notificar_pagamento')->default('1');
+            $table->boolean('notificar_sessao')->default(true);
+            $table->boolean('notificar_pagamento')->default(true);
         });
     }
 
