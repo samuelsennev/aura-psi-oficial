@@ -99,6 +99,7 @@ class PacienteController extends Controller
     }
 
     public function storePaciente(Request $request){
+       
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
             'email' => ['nullable', 'email'],
@@ -211,6 +212,7 @@ class PacienteController extends Controller
     }
 
     public function updatePaciente(Request $request, $id_paciente){
+       
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
             'email' => ['nullable', 'email'],
@@ -223,6 +225,8 @@ class PacienteController extends Controller
             'recorrencia_pagamento' => ['required', 'string'],
             'ocasiao_pagamento' => ['required', 'string'],
             'chave_pix' => ['required', 'string'],
+            'notificar_sessao' => ['required'],
+            'notificar_pagamento' => ['required']
         ])->errors();
 
         if(count($errors) > 0){
@@ -275,6 +279,8 @@ class PacienteController extends Controller
         $paciente->nome = $request->input('nome');
         $paciente->email = $request->input('email');
         $paciente->whatsapp = $request->input('whatsapp');
+        $paciente->notificar_sessao = $request->input('notificar_sessao');
+        $paciente->notificar_pagamento = $request->input('notificar_pagamento');
         $paciente->save();
 
         // Atualizar sessões
