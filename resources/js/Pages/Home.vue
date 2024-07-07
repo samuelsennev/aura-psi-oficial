@@ -45,17 +45,17 @@ const adicionarPresenca = (pacienteId, sessaoId) => {
 }
 
 const adicionarPacienteNaAutomacao = (pacienteId) => {
-    axios.post(route('api.add.automacao', {'id_paciente': pacienteId}), {
+    axios.put(route('api.update.paciente.automacao', {'id_paciente': pacienteId}), {
         paciente_id: pacienteId,
     }).then(response => {
         if(response.data.action == 'add'){
-            // Selecionar todos os checkboxes da automacao desse paciente
+            // Marcar todos os checkboxes da automacao desse paciente
             const checkboxes = document.querySelectorAll(`input[type="checkbox"][data-paciente-id="${pacienteId}"]`);
             checkboxes.forEach(checkbox => {
                 checkbox.checked = true;
             });
         } else {
-            // Selecionar todos os checkboxes da automacao desse paciente
+            // Desmarcar todos os checkboxes da automacao desse paciente
             const checkboxes = document.querySelectorAll(`input[type="checkbox"][data-paciente-id="${pacienteId}"]`);
             checkboxes.forEach(checkbox => {
                 checkbox.checked = false;
@@ -247,7 +247,7 @@ function errorFormat(errors) {
                     </div>
                 </Modal>
                 <div class="w-full bg-white rounded-2xl shadow-md p-4">
-                    <div class="w-full grid grid-cols-6">
+                    <div class="w-full grid grid-cols-6 border-b pb-1">
                         <div>
                             <p class="text-center">Paciente</p>
                         </div>
@@ -270,16 +270,16 @@ function errorFormat(errors) {
 
                     <div v-for="paciente in pacientesOrdenados()" :key="paciente" class="w-full">
                         <div v-for="sessao in paciente.sessoes" :key="sessao" class="w-full grid grid-cols-6 items-center">
-                            <div class="border p-1">
+                            <div class="p-1">
                                 <p class="text-center">{{ paciente.nome }}</p>
                             </div>
-                            <div class="border p-1 hover:cursor-pointer hover:bg-gray-200 transition duration-300" @click="openCalendar(sessao.id)">
+                            <div class="p-1 hover:cursor-pointer hover:bg-gray-200 transition duration-300" @click="openCalendar(sessao.id)">
                                 <p class="text-center">{{
                                     converterParaDiaDaSemana(sessao.dia_da_semana)
                                     + ' (' + sessao.data_formatada.split('-')['2'] + '/' + sessao.data_formatada.split('-')['1']
                                     + ') - ' + sessao.horario_inicio }}</p>
                             </div>
-                            <div class="border p-1">
+                            <div class="p-1">
                                 <div v-if="sessao.status == '0'" class="bg-gray-200 rounded-md">
                                     <p class="text-center">Não notificada</p>
                                 </div>
@@ -296,7 +296,7 @@ function errorFormat(errors) {
                                     <p class="text-center">Cancelada</p>
                                 </div>
                             </div>
-                            <div class="border p-1">
+                            <div class="p-1">
                                 <div v-if="getStatusPagamento(paciente.id, sessao.id) == '0'" class="bg-gray-200 rounded-md">
                                     <p class="text-center">Não notificado</p>
                                 </div>
@@ -309,19 +309,22 @@ function errorFormat(errors) {
                                 <div v-else-if="getStatusPagamento(paciente.id, sessao.id) == '3'" class="bg-amber-300 rounded-md">
                                     <p class="text-center">Pendente</p>
                                 </div>
+                                <div v-else-if="getStatusPagamento(paciente.id, sessao.id) == '4'" class="bg-red-300 rounded-md">
+                                    <p class="text-center">Abonado</p>
+                                </div>
                             </div>
-                            <div class="border p-1">
+                            <div class="p-1">
                                 <input type="checkbox"
                                     class="text-center hover:cursor-pointer m-1 mx-auto rounded-md flex items-center appearance-none checked:bg-blue-500"
                                     :checked="getPresenca(paciente.id, sessao.id) == '1' ? true : false"
                                     @change="adicionarPresenca(paciente.id, sessao.id)"
                                     />
                             </div>
-                            <div class="border p-1">
+                            <div class="p-1">
                                 <input type="checkbox"
                                     :data-paciente-id="paciente.id"
                                     class="text-center hover:cursor-pointer m-1 mx-auto rounded-md flex items-center appearance-none checked:bg-blue-500"
-                                    :checked="getStatusAutomacao(paciente.id) == '1' ? true : false"
+                                    :checked="paciente.automatizado == '1' ? true : false"
                                     @change="adicionarPacienteNaAutomacao(paciente.id)"
                                     />
                             </div>

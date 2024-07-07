@@ -23,6 +23,14 @@ Route::middleware(['admin'])->group(function() {
         Route::post('/buscar/psicologos', [AdminController::class, 'searchPsi'])->name('api.search.psi');
         // Route::put('/{id_admin}/atualizar', [AdminController::class, 'updateAdmin'])->name('api.update.admin');
         // Route::delete('/{id_admin}/excluir', [AdminController::class, 'deleteAdmin'])->name('api.delete.admin');
+
+        Route::prefix('/sessoes')->group(function () {
+            Route::put('/{id_sessao}/atualizar/status', [AdminController::class, 'updateStatusSessao'])->name('api.admin.update.sessao.status');
+        });
+
+        Route::prefix('/pagamentos')->group(function () {
+            Route::put('/{id_pagamento}/atualizar/status', [AdminController::class, 'updateStatusPagamento'])->name('api.admin.update.pagamento.status');
+        });
     });
 });
 
@@ -35,7 +43,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::prefix('/painel')->group(function () {
         Route::put('/paciente/{id_paciente}/sessao/{id_sessao}/adicionar/frequencia', [PacienteController::class, 'storeFrequencia'])->name('api.add.frequencia');
-        Route::post('/automacao/adicionar/paciente/{id_paciente}', [PacienteController::class, 'adicionarPacienteNaAutomacao'])->name('api.add.automacao');
+        Route::put('/{id_paciente}/atualizar/automacao', [PacienteController::class, 'adicionarPacienteNaAutomacao'])->name('api.update.paciente.automacao');
 
         Route::put('/paciente/{id_paciente}/sessao/{id_sessao}/atualizar', [PacienteController::class, 'updateSessao'])->name('api.update.sessao');
     });

@@ -12,8 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('pacientes', function (Blueprint $table) {
-            $table->boolean('notificar_sessao')->default(true);
-            $table->boolean('notificar_pagamento')->default(true);
+            $table->boolean('automatizado')->default(true)->after('profile_photo_path');
+            $table->boolean('notificar_sessao')->default(true)->after('automatizado');
+            $table->boolean('notificar_pagamento')->default(true)->after('notificar_sessao');
         });
     }
 
@@ -22,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('table_pacientes', function (Blueprint $table) {
-            //
+        Schema::table('pacientes', function (Blueprint $table) {
+            $table->dropColumn('automatizado');
+            $table->dropColumn('notificar_sessao');
+            $table->dropColumn('notificar_pagamento');
         });
     }
 };

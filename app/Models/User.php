@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
@@ -66,6 +68,7 @@ class User extends Authenticatable
      */
     protected $appends = [
         'profile_photo_url',
+        'is_admin'
     ];
 
     /**
@@ -80,5 +83,11 @@ class User extends Authenticatable
     {
         // Relacionamento com a tabela de pacientes, depois, entre a tabela pacientes e a tabela pacientes_automatizados
         return $this->hasManyThrough(Automacao::class, Paciente::class, 'user_id', 'paciente_id', 'id', 'id');
+    }
+
+    public function getIsAdminAttribute(): bool
+    {
+        $admin = Admin::where('user_id', Auth::id())->first();
+        return $admin !== null;
     }
 }

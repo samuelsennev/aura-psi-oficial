@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Models\Pagamento;
+use App\Models\Sessao;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -86,6 +88,70 @@ class AdminController extends Controller
             'message' => 'Psicólogo encontrado!',
             'status' => 'success',
             'user' => $user,
+        ], 200);
+    }
+
+    public function updateStatusSessao(Request $request, $id_sessao){
+        $errors = Validator::make($request->all(), [
+            'status' => 'required|integer',
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'message' => 'Erro ao atualizar status da sessão!',
+                'errors' => $errors,
+            ], 200);
+        }
+
+        $sessao = Sessao::find($id_sessao);
+
+        if(!$sessao){
+            return response()->json([
+                'message' => 'Erro ao atualizar status da sessão!',
+                'errors' => [
+                    'sessao' => 'Sessão não encontrada!',
+                ],
+            ], 200);
+        }
+
+        $sessao->status = $request->input('status');
+        $sessao->save();
+
+        return response()->json([
+            'message' => 'Status da sessão atualizado com sucesso!',
+            'status' => 'success',
+        ], 200);
+    }
+
+    public function updateStatusPagamento(Request $request, $id_pagamento){
+        $errors = Validator::make($request->all(), [
+            'status' => 'required|integer',
+        ])->errors();
+
+        if(count($errors) > 0){
+            return response()->json([
+                'message' => 'Erro ao atualizar status da sessão!',
+                'errors' => $errors,
+            ], 200);
+        }
+
+        $pagamento = Pagamento::find($id_pagamento);
+
+        if(!$pagamento){
+            return response()->json([
+                'message' => 'Erro ao atualizar status da sessão!',
+                'errors' => [
+                    'pagamento' => 'Sessão não encontrada!',
+                ],
+            ], 200);
+        }
+
+        $pagamento->status = $request->input('status');
+        $pagamento->save();
+
+        return response()->json([
+            'message' => 'Status do pagamento atualizado com sucesso!',
+            'status' => 'success',
         ], 200);
     }
 }

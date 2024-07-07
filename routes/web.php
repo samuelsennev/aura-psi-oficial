@@ -18,6 +18,8 @@ use App\Http\Controllers\Web\PageController;
 */
 Route::middleware(['admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('web.admin');
+    Route::get('/admin/sessoes', [AdminController::class, 'sessoes'])->name('web.admin.sessoes');
+    Route::get('/admin/pagamentos', [AdminController::class, 'pagamentos'])->name('web.admin.pagamentos');
 });
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {

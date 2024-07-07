@@ -99,7 +99,7 @@ class PacienteController extends Controller
     }
 
     public function storePaciente(Request $request){
-       
+
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
             'email' => ['nullable', 'email'],
@@ -212,7 +212,7 @@ class PacienteController extends Controller
     }
 
     public function updatePaciente(Request $request, $id_paciente){
-       
+
         $errors = Validator::make($request->all(), [
             'nome' => ['required', 'string'],
             'email' => ['nullable', 'email'],
@@ -436,10 +436,9 @@ class PacienteController extends Controller
             ], 200);
         }
 
-        $paciente_automatizado = Automacao::all()->where('paciente_id', '=', $paciente->id)->first();
-
-        if($paciente_automatizado){
-            $paciente_automatizado->delete();
+        if($paciente->automatizado == '1'){
+            $paciente->automatizado = '0';
+            $paciente->save();
 
             return response()->json([
                 'message' => 'Paciente removido da automação com sucesso!',
@@ -448,9 +447,8 @@ class PacienteController extends Controller
             ], 200);
         }
 
-        $automacao = new Automacao();
-        $automacao->paciente_id = $paciente->id;
-        $automacao->save();
+        $paciente->automatizado = '1';
+        $paciente->save();
 
         return response()->json([
             'message' => 'Paciente adicionado na automação com sucesso!',

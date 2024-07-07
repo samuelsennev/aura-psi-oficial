@@ -26,13 +26,21 @@ const logout = () => {
     router.post(route('logout'));
 };
 
+const in_array = (needle, haystack) => {
+    for (let i = 0; i < haystack.length; i++) {
+        if (haystack[i] === needle) {
+            return true;
+        }
+    }
+    return false;
+};
+
 onMounted(() => {
     // Google Tag Manager
     const gtmScript = document.createElement('script');
     gtmScript.async = true;
     gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=G-YC00FWE5S9';
     document.head.appendChild(gtmScript);
-
 });
 </script>
 
@@ -56,12 +64,26 @@ onMounted(() => {
                             </div>
 
                             <!-- Navigation Links -->
-                            <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                                <NavLink v-if="$page.props.auth.user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
+                                    Admin
+                                </NavLink>
                                 <NavLink :href="route('web.home')" :active="route().current('web.home')">
                                     Home
                                 </NavLink>
                                 <NavLink :href="route('web.pacientes')" :active="route().current('web.pacientes')">
                                     Meus Pacientes
+                                </NavLink>
+                            </div>
+                            <div v-else class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                                <NavLink :href="route('web.admin')" :active="route().current('web.admin')">
+                                    Admin
+                                </NavLink>
+                                <NavLink :href="route('web.admin.sessoes')" :active="route().current('web.admin.sessoes')">
+                                    Sessões
+                                </NavLink>
+                                <NavLink :href="route('web.admin.pagamentos')" :active="route().current('web.admin.pagamentos')">
+                                    Pagamentos
                                 </NavLink>
                             </div>
                         </div>
@@ -146,6 +168,9 @@ onMounted(() => {
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
                     <div class="pt-2 pb-3 space-y-1">
+                        <ResponsiveNavLink v-if="$page.props.auth.user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
+                            Admin
+                        </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.home')" :active="route().current('web.home')">
                             Home
                         </ResponsiveNavLink>

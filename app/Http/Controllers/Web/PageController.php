@@ -10,7 +10,7 @@ use Inertia\Inertia;
 class PageController extends Controller
 {
     public function home(){
-        $pacientes = Paciente::with(['sessoes', 'pagamentos', 'frequencias', 'automatizado'])->where('user_id', '=', Auth::id())->get()->all();
+        $pacientes = Paciente::with(['sessoes', 'pagamentos', 'frequencias'])->where('user_id', '=', Auth::id())->get()->all();
 
         return Inertia::render('Home', [
             'pacientes' => $pacientes
@@ -26,7 +26,7 @@ class PageController extends Controller
     }
 
     public function paciente($id){
-        $paciente = Paciente::with(['sessoes', 'pagamentos', 'automatizado'])->where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
+        $paciente = Paciente::with(['sessoes', 'pagamentos'])->where('id', '=', $id)->where('user_id', '=', Auth::id())->first();
 
         if(!$paciente){
             return redirect()->route('web.pacientes');
