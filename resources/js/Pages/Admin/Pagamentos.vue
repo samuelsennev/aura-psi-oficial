@@ -70,7 +70,7 @@ const changeStatusPagamento = () => {
                 <!-- Modal Add Compromisso -->
                 <Modal :show="showStatusModal" @close="showStatusModal=false">
                     <div class="w-full p-4 bg-white rounded-2xl space-y-4">
-                        <p class="w-full font-bold">Status dessa sessao</p>
+                        <p class="w-full font-bold">Status desse pagamento</p>
 
                         <form @submit.prevent="changeStatusPagamento()" class="space-y-4">
                             <InputLabel for="status" label="Status">
