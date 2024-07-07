@@ -77,7 +77,7 @@ const changeStatusPagamento = () => {
                                 <select v-model="form.status" id="status" name="status" class="w-full hover:cursor-pointer rounded-md border-gray-300 focus:ring-0">
                                     <option value="0">Não notificado</option>
                                     <option value="1">Notificado</option>
-                                    <option value="2">Confirmado</option>
+                                    <option value="2">Realizado</option>
                                     <option value="3">Pendente</option>
                                     <option value="4">Abonado</option>
                                 </select>
@@ -142,7 +142,7 @@ const changeStatusPagamento = () => {
                                 <p class="text-center">Notificado</p>
                             </div>
                             <div v-else-if="pagamento.status == '2'" class="bg-green-500 text-white rounded-md hover:cursor-pointer hover:bg-green-700 transition duration-300" @click="openStatusModal(pagamento.id)">
-                                <p class="text-center">Confirmado</p>
+                                <p class="text-center">Realizado</p>
                             </div>
                             <div v-else-if="pagamento.status == '3'" class="bg-amber-500 text-white rounded-md hover:cursor-pointer hover:bg-amber-700 transition duration-300" @click="openStatusModal(pagamento.id)">
                                 <p class="text-center">Pendente</p>

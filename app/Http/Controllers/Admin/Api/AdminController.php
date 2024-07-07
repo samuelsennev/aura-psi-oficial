@@ -147,7 +147,11 @@ class AdminController extends Controller
         }
 
         $pagamento->status = $request->input('status');
-        $pagamento->data_pagamento = now();
+
+        if($request->input('status') == '2'){
+            $pagamento->data_pagamento = now();
+        }
+
         $pagamento->save();
 
         return response()->json([
