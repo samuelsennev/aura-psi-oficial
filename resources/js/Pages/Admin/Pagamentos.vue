@@ -131,7 +131,7 @@ const changeStatusPagamento = () => {
                             <p class="text-center">{{ formatarData(pagamento.data_cobranca) }}</p>
                         </div>
                         <div class="p-1">
-                            <p v-if="pagamento.data_pagamento != null" class="text-center">{{ pagamento.data_pagamento }}</p>
+                            <p v-if="pagamento.data_pagamento != null" class="text-center">{{ formatarData(pagamento.data_pagamento) }}</p>
                             <p v-else class="text-center">Não realizado</p>
                         </div>
                         <div class="p-1">
