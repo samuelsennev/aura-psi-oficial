@@ -149,7 +149,7 @@ class AdminController extends Controller
         $pagamento->status = $request->input('status');
 
         if($request->input('status') == '2'){
-            $pagamento->data_pagamento = now();
+            $pagamento->data_pagamento = now()->format('Y-m-d');
         }
 
         $pagamento->save();
