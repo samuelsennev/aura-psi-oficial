@@ -21,8 +21,8 @@ const formatarData = (i, data_completa, horario_inicio) => {
 
 const formatarNomePsi = (nome_completo) => {
     // primeiro nome + ultimo nome
-    var nome_completo = nome_completo.split(' ')[0] + ' ' + nome_completo.split(' ')[nome_completo.split(' ').length - 1];
-    return nome_completo.split(' ')[0];
+    var nome_completo = nome_completo.split(' ');
+    return nome_completo[0] + ' ' + nome_completo[nome_completo.length - 1];
 };
 
 const form = useForm({
