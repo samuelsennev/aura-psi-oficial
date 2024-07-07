@@ -33,7 +33,7 @@ class AdminController extends Controller
     }
 
     public function sessoes() {
-        $sessoes = Sessao::with(['paciente', 'paciente.psicologo'])->get();
+        $sessoes = Sessao::with(['paciente', 'paciente.psicologo'])->orderBy('data_formatada', 'asc')->get();
 
         return Inertia::render('Admin/Sessoes', [
             'sessoes' => $sessoes,
@@ -41,7 +41,7 @@ class AdminController extends Controller
     }
 
     public function pagamentos() {
-        $pagamentos = Pagamento::with(['paciente', 'paciente.psicologo'])->get();
+        $pagamentos = Pagamento::with(['paciente', 'paciente.psicologo'])->orderBy('data_cobranca', 'asc')->get();
 
         return Inertia::render('Admin/Pagamentos', [
             'pagamentos' => $pagamentos,
