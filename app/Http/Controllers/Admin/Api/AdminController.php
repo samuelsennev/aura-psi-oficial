@@ -147,11 +147,13 @@ class AdminController extends Controller
         }
 
         $pagamento->status = $request->input('status');
+        $pagamento->data_pagamento = now();
         $pagamento->save();
 
         return response()->json([
             'message' => 'Status do pagamento atualizado com sucesso!',
             'status' => 'success',
+            'pagamento' => $pagamento,
         ], 200);
     }
 }
