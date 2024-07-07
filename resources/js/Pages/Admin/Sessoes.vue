@@ -19,6 +19,12 @@ const formatarData = (i, data_completa, horario_inicio) => {
     return selectedDate + ' (' + data_completa.split('-')['2'] + '/' + data_completa.split('-')['1'] + ') - ' + horario_inicio;
 };
 
+const formatarNomePsi = (nome_completo) => {
+    // primeiro nome + ultimo nome
+    var nome_completo = nome_completo.split(' ')[0] + ' ' + nome_completo.split(' ')[nome_completo.split(' ').length - 1];
+    return nome_completo.split(' ')[0];
+};
+
 const form = useForm({
     id_sessao: '',
     status: '',
@@ -115,7 +121,7 @@ const changeStatusSessao = () => {
 
                     <div v-for="sessao in sessoes" :key="sessao" class="w-full grid grid-cols-5 items-center">
                         <div class="p-1">
-                            <p class="text-center">{{ sessao.paciente.psicologo.nome }}</p>
+                            <p class="text-center">{{ formatarNomePsi(sessao.paciente.psicologo.nome) }}</p>
                         </div>
                         <div class="p-1">
                             <p class="text-center">{{ sessao.paciente.nome }}</p>

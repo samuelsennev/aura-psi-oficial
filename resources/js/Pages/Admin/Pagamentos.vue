@@ -16,6 +16,12 @@ const formatarData = (data_completa) => {
     return data_completa.split('-')['2'] + '/' + data_completa.split('-')['1'] + '/' + data_completa.split('-')['0'];
 };
 
+const formatarNomePsi = (nome_completo) => {
+    // primeiro nome + ultimo nome
+    var nome_completo = nome_completo.split(' ')[0] + ' ' + nome_completo.split(' ')[nome_completo.split(' ').length - 1];
+    return nome_completo.split(' ')[0];
+};
+
 const form = useForm({
     id_pagamento: '',
     status: '',
@@ -115,7 +121,7 @@ const changeStatusPagamento = () => {
 
                     <div v-for="pagamento in pagamentos" :key="pagamento" class="w-full grid grid-cols-6 items-center">
                         <div class="p-1">
-                            <p class="text-center">{{ pagamento.paciente.psicologo.nome }}</p>
+                            <p class="text-center">{{ formatarNomePsi(pagamento.paciente.psicologo.nome) }}</p>
                         </div>
                         <div class="p-1">
                             <p class="text-center">{{ pagamento.paciente.nome }}</p>
