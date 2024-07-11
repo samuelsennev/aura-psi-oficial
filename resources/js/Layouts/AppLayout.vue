@@ -64,7 +64,7 @@ onMounted(() => {
                             </div>
 
                             <!-- Navigation Links -->
-                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos', 'web.admin.psicologos'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink v-if="$page.props.auth.user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                                     Admin
                                 </NavLink>
@@ -77,13 +77,16 @@ onMounted(() => {
                             </div>
                             <div v-else class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink :href="route('web.admin')" :active="route().current('web.admin')">
-                                    Admin
+                                    Painel
                                 </NavLink>
                                 <NavLink :href="route('web.admin.sessoes')" :active="route().current('web.admin.sessoes')">
                                     Sessões
                                 </NavLink>
                                 <NavLink :href="route('web.admin.pagamentos')" :active="route().current('web.admin.pagamentos')">
                                     Pagamentos
+                                </NavLink>
+                                <NavLink :href="route('web.admin.psicologos')" :active="route().current('web.admin.psicologos')">
+                                    Psicologos
                                 </NavLink>
                             </div>
                         </div>
@@ -167,7 +170,7 @@ onMounted(() => {
 
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
-                    <div class="pt-2 pb-3 space-y-1">
+                    <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos', 'web.admin.psicologos'])" class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink v-if="$page.props.auth.user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                             Admin
                         </ResponsiveNavLink>
@@ -176,6 +179,20 @@ onMounted(() => {
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.pacientes')" :active="route().current('web.pacientes')">
                             Meus Pacientes
+                        </ResponsiveNavLink>
+                    </div>
+                    <div v-else class="pt-2 pb-3 space-y-1">
+                        <ResponsiveNavLink :href="route('web.admin')" :active="route().current('web.admin')">
+                            Painel
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('web.admin.sessoes')" :active="route().current('web.admin.sessoes')">
+                            Sessões
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('web.admin.pagamentos')" :active="route().current('web.admin.pagamentos')">
+                            Pagamentos
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('web.admin.psicologos')" :active="route().current('web.admin.psicologos')">
+                            Psicologos
                         </ResponsiveNavLink>
                     </div>
 

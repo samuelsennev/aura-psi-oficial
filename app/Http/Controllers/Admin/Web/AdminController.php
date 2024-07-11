@@ -47,4 +47,12 @@ class AdminController extends Controller
             'pagamentos' => $pagamentos,
         ]);
     }
+
+    public function psicologos() {
+        $psis = User::with(['pacientes'])->get();
+
+        return Inertia::render('Admin/Psicologos', [
+            'psicologos' => $psis,
+        ]);
+    }
 }

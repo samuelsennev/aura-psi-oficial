@@ -20,6 +20,7 @@ Route::middleware(['admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('web.admin');
     Route::get('/admin/sessoes', [AdminController::class, 'sessoes'])->name('web.admin.sessoes');
     Route::get('/admin/pagamentos', [AdminController::class, 'pagamentos'])->name('web.admin.pagamentos');
+    Route::get('/admin/psicologos', [AdminController::class, 'psicologos'])->name('web.admin.psicologos');
 });
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {

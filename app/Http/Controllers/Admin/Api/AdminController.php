@@ -160,4 +160,37 @@ class AdminController extends Controller
             'pagamento' => $pagamento,
         ], 200);
     }
+
+    public function deleteUser($id_user){
+        $user = User::with(['pacientes'])->find($id_user);
+
+        if(!$user){
+            return response()->json([
+                'message' => 'Erro ao deletar usuário!',
+                'errors' => [
+                    'user' => 'Usuário não encontrado!',
+                ],
+            ], 200);
+        }
+
+        // Delete sessões dos pacientes de um usuario
+        $user->pacientes->each(function($paciente){
+            $paciente->sessoes()->delete();
+            $paciente->pagamentos()->delete();
+        });
+
+        // Delete pacientes_automatizados de um usuario
+        $user->pacientes_automatizados()->delete();
+
+        // Delete pacientes de um usuario
+        $user->pacientes()->delete();
+
+        // Deleta o usuário
+        $user->delete();
+
+        return response()->json([
+            'message' => 'Usuário deletado com sucesso!',
+            'status' => 'success',
+        ], 200);
+    }
 }

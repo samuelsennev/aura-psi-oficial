@@ -22,7 +22,7 @@ Route::middleware(['admin'])->group(function() {
         Route::post('/adicionar', [AdminController::class, 'storeAdmin'])->name('api.add.admin');
         Route::post('/buscar/psicologos', [AdminController::class, 'searchPsi'])->name('api.search.psi');
         // Route::put('/{id_admin}/atualizar', [AdminController::class, 'updateAdmin'])->name('api.update.admin');
-        // Route::delete('/{id_admin}/excluir', [AdminController::class, 'deleteAdmin'])->name('api.delete.admin');
+        Route::delete('/{id_user}/excluir', [AdminController::class, 'deleteUser'])->name('api.delete.user');
 
         Route::prefix('/sessoes')->group(function () {
             Route::put('/{id_sessao}/atualizar/status', [AdminController::class, 'updateStatusSessao'])->name('api.admin.update.sessao.status');
