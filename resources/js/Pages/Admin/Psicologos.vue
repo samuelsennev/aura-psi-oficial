@@ -66,10 +66,18 @@ function errorFormat(errors) {
 }
 
 function deletePsi(psiId) {
-    axios.delete(route('api.delete.user', psiId)).then(response => {
+    axios.delete(route('api.delete.user', {'user_id': psiId})).then(response => {
         if(response.data.status == 'success'){
             // Atualizar lista de psicologos
             psicologos = psicologos.filter(p => p.id != psiId)
+            showModalPsi.value = false
+        }
+    })
+}
+
+const suspenderPsi = (psiId) => {
+    axios.put(route('api.suspender.user', {'user_id': psiId})).then(response => {
+        if(response.data.status == 'success'){
             showModalPsi.value = false
         }
     })
@@ -98,6 +106,10 @@ function deletePsi(psiId) {
                                 <button type="button" class="rounded-2xl p-2 px-4 hover:bg-gray-200 transition duration-300" @click="showModalPsi = false">
                                     <p>Fechar</p>
                                 </button>
+
+                                <AuraRegularButton type="button" @click="suspenderPsi(dadosPsi.id)" class="ms-4">
+                                    <p>Suspender</p>
+                                </AuraRegularButton>
 
                                 <DangerButton @click="deletePsi(dadosPsi.id)">
                                     <p>Excluir Psicologo</p>

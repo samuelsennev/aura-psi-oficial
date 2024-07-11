@@ -20,9 +20,13 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['admin'])->group(function() {
     Route::prefix('/admin')->group(function () {
         Route::post('/adicionar', [AdminController::class, 'storeAdmin'])->name('api.add.admin');
-        Route::post('/buscar/psicologos', [AdminController::class, 'searchPsi'])->name('api.search.psi');
-        // Route::put('/{id_admin}/atualizar', [AdminController::class, 'updateAdmin'])->name('api.update.admin');
-        Route::delete('/{id_user}/excluir', [AdminController::class, 'deleteUser'])->name('api.delete.user');
+
+        Route::prefix('/psicologos')->group(function () {
+            Route::post('/buscar', [AdminController::class, 'searchPsi'])->name('api.search.psi');
+            Route::delete('/{user_id}/excluir', [AdminController::class, 'deleteUser'])->name('api.delete.user');
+            // Route::put('/{id_admin}/atualizar', [AdminController::class, 'updateAdmin'])->name('api.update.admin');
+            Route::put('/{user_id}/suspender', [AdminController::class, 'suspenderPsi'])->name('api.suspender.user');
+        });
 
         Route::prefix('/sessoes')->group(function () {
             Route::put('/{id_sessao}/atualizar/status', [AdminController::class, 'updateStatusSessao'])->name('api.admin.update.sessao.status');

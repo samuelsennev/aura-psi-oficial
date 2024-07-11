@@ -49,8 +49,6 @@ const changeStatusPagamento = () => {
             const pagamento = props.pagamentos.find(pagamento => pagamento.id == form.id_pagamento);
             pagamento.status = form.status;
             pagamento.data_pagamento = response.data.pagamento.data_pagamento;
-
-            console.log(pagamento.data_pagamento)
         }
     }).catch(error => {
         form.processing = false;

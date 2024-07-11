@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Models\Paciente;
 use App\Models\Pagamento;
 use App\Models\Sessao;
 use App\Models\User;
@@ -161,8 +162,8 @@ class AdminController extends Controller
         ], 200);
     }
 
-    public function deleteUser($id_user){
-        $user = User::with(['pacientes'])->find($id_user);
+    public function deleteUser($user_id){
+        $user = User::with(['pacientes'])->find($user_id);
 
         if(!$user){
             return response()->json([
@@ -190,6 +191,35 @@ class AdminController extends Controller
 
         return response()->json([
             'message' => 'Usuário deletado com sucesso!',
+            'status' => 'success',
+        ], 200);
+    }
+
+    public function suspenderPsi($user_id){
+        $user = User::find($user_id);
+
+        if(!$user){
+            return response()->json([
+                'message' => 'Erro ao suspender psicólogo!',
+                'errors' => [
+                    'user' => 'Usuário não encontrado!',
+                ],
+            ], 200);
+        }
+
+        // Remover todos os pacientes de $user da automação
+        $user->pacientes_automatizados()->delete();
+
+        // Mudar o status de 'automatizado', 'notificar_sessao' e 'notificar_pagamento' de todos os pacientes de $user. Mudar tudo pra 0
+        $user->pacientes->each(function($paciente){
+            $paciente->automatizado = 0;
+            $paciente->notificar_sessao = 0;
+            $paciente->notificar_pagamento = 0;
+            $paciente->save();
+        });
+
+        return response()->json([
+            'message' => 'Psicólogo suspenso com sucesso!',
             'status' => 'success',
         ], 200);
     }
