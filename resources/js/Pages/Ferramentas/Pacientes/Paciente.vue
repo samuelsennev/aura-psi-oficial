@@ -5,6 +5,7 @@ import AuraRegularButton from '@/Components/AuraRegularButton.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
+import DangerButton from '@/Components/DangerButton.vue';
 
 const pageProps = defineProps({ paciente: Object });
 var paciente = pageProps.paciente
@@ -80,6 +81,23 @@ function errorFormat(errors) {
     }
 
     return error
+}
+
+const deletePacienteAction = {
+    processing: false,
+    errors: [],
+}
+const deletePaciente = () => {
+    deletePacienteAction.processing = true
+
+    axios.delete(route('api.delete.paciente', paciente.id)).then(response => {
+        if (response.data.status == 'success') {
+            router.get(route('web.pacientes'))
+        } else {
+            deletePacienteAction.processing = false
+            deletePacienteAction.errors = response.data.errors
+        }
+    })
 }
 </script>
 
@@ -290,6 +308,24 @@ function errorFormat(errors) {
                                     :disabled="formUpdatePaciente.processing">
                                     Atualizar
                                 </AuraRegularButton>
+                            </div>
+                        </form>
+
+                        <hr>
+
+                        <!-- Delete Paciente -->
+                        <form @submit.prevent="deletePaciente" class="space-y-4">
+                            <!-- Aviso -->
+                            <p>
+                                <span class="text-red-500">Atenção:</span> Ao excluir o paciente, todas as informações
+                                relacionadas a ele serão apagadas. Esta ação não pode ser desfeita.
+                            </p>
+                            <div class="flex items-center justify-end mt-4">
+                                <DangerButton :type="'submit'" class="ms-4"
+                                    :class="{ 'opacity-25': deletePacienteAction.processing }"
+                                    :disabled="deletePacienteAction.processing">
+                                    Excluir Paciente
+                                </DangerButton>
                             </div>
                         </form>
                     </div>

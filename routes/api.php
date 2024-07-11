@@ -42,7 +42,7 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('/paciente')->group(function () {
         Route::post('/adicionar', [PacienteController::class, 'storePaciente'])->name('api.add.paciente');
         Route::put('/{id_paciente}/atualizar', [PacienteController::class, 'updatePaciente'])->name('api.update.paciente');
-        Route::post('/{id_paciente}/excluir', [PacienteController::class, 'deletePaciente'])->name('api.delete.paciente');
+        Route::delete('/{id_paciente}/excluir', [PacienteController::class, 'deletePaciente'])->name('api.delete.paciente');
     });
 
     Route::prefix('/painel')->group(function () {

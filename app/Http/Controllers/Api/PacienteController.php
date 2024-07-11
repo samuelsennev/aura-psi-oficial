@@ -363,20 +363,22 @@ class PacienteController extends Controller
         }
 
         // Delete everything related to this paciente
-        // 1 - Excluir todas as anotações das sessões e as sessões
-        $sessoes = $paciente->sessoes()->get();
-        foreach($sessoes as $sessao){
-            $sessao->anotacoes()->delete();
-            $sessao->delete();
+        // 1 - Excluir as sessões
+        $paciente->sessoes()->delete();
+
+        // 2 - Excluir os pagamentos
+        $paciente->pagamentos()->delete();
+
+        // 3 - Excluir as presenças
+        $paciente->frequencias()->delete();
+
+        // 4 - Excluir da automação
+        $automacao = Automacao::all()->where('paciente_id', '=', $paciente->id)->first();
+        if($automacao){
+            $automacao->delete();
         }
 
-        // 2 - Excluir todas as anotações gerais
-        $anotacoes = $paciente->anotacoes()->get();
-        foreach($anotacoes as $anotacao){
-            $anotacao->delete();
-        }
-
-        // 3 - Excluir o paciente
+        // 4 - Excluir o paciente
         $paciente->delete();
 
         return response()->json([
