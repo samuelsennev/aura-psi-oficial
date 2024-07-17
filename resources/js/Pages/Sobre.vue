@@ -286,7 +286,7 @@ onMounted(() => {
                         Anotar durante a sessão? <br>
                         Isso é <span class="text-aura">passado...</span>
                     </h1>
-                    <button @click="goTo('')" class="experimente-button bg-aura rounded-2xl shadow-md p-4 px-4 sm:px-8 hover:bg-indigo-400 hover:shadow-none transition duration-300">
+                    <button @click="goToWhatsapp()" class="experimente-button bg-aura rounded-2xl shadow-md p-4 px-4 sm:px-8 hover:bg-indigo-400 hover:shadow-none transition duration-300">
                         <p class="text-white text-base sm:text-xl font-semibold">Experimentar agora</p>
                     </button>
                 </div>
