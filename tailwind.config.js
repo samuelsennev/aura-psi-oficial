@@ -23,7 +23,35 @@ export default {
             },
             fontSize: {
                 '7xl': '4.5rem',
-            }
+            },
+            height: {
+                'quarter-screen': '25vh',
+                'third-screen': '33.333333vh',
+                'half-screen': '50vh',
+                'screen-150': '150vh',
+                'screen-200': '200vh',
+                '200': '50rem',
+                '100': '25rem',
+                '150': '37.5rem',
+                '50': '12.5rem',
+                '75': '18.75rem',
+                '85': '21.25rem',
+            },
+            space: {
+                '100': '25rem',
+            },
+            padding: {
+                '100': '25rem',
+            },
+            width: {
+                '9xl': '90rem',
+                '50': '12.5rem',
+                '75': '18.75rem',
+                '85': '21.25rem',
+                '100': '25rem',
+                '150': '37.5rem',
+                '200': '50rem',
+            },
         },
     },
 
