@@ -278,7 +278,7 @@ onMounted(() => {
                 <div class="w-full flex items-center justify-between">
                     <ApplicationLogo class="w-15 h-15 mx-auto" />
                     <div class="w-full flex items-center justify-end border-l text-center">
-                        <Link href="#" class="text-xl">Fale conosco</Link>
+                        <a href="https://wa.me/5541991969629?text=Olá,%20vim%20pelo%20site%20de%20vocês" target="_blank" class="text-xl">Fale Conosco</a>
                     </div>
                 </div>
                 <div class="w-full text-center space-y-40">
