@@ -109,6 +109,107 @@ onMounted(() => {
     })
     .setTween(only3ThingsText, { opacity: 0, duration: 5, overwrite: true })
     .addTo(controller);
+
+    // COISA 1
+    const thing1 = document.querySelector('.thing-1');
+    new ScrollMagic.Scene({
+        duration: 1000,
+        triggerElement: thing1,
+        triggerHook: 0
+    })
+    .setPin(thing1)
+    .addTo(controller);
+
+    // COISA 1 - Fade out on scroll down
+    const thing1Text = document.querySelector('.thing-1-text');
+    new ScrollMagic.Scene({
+        duration: 500,
+        triggerElement: thing1,
+        triggerHook: 0
+    })
+    .setTween(thing1Text, { opacity: 0, duration: 5, overwrite: true })
+    .addTo(controller);
+
+    // NB SCREEN 1
+    const nbScreen1 = document.querySelector('.nb-screen-1');
+    new ScrollMagic.Scene({
+        duration: 1000,
+        triggerElement: nbScreen1,
+        triggerHook: 0
+    })
+    .setPin(nbScreen1)
+    .addTo(controller);
+
+    // NB SCREEN 1 - Fade out on scroll down
+    const nbScreen1Img = document.querySelector('#nb_screen_1');
+    new ScrollMagic.Scene({
+        duration: 500,
+        triggerElement: nbScreen1,
+        triggerHook: 0
+    })
+    .setTween(nbScreen1Img, { opacity: 0, duration: 5, overwrite: true })
+    .addTo(controller);
+
+    // COISA 2 - Fade out on scroll down
+    const thing2 = document.querySelector('.thing-2');
+    new ScrollMagic.Scene({
+        duration: 1000,
+        triggerElement: thing2,
+        triggerHook: 0
+    })
+    .setPin(thing2)
+    .addTo(controller);
+
+    // COISA 2 - Fade out on scroll down
+    const thing2Text = document.querySelector('.thing-2-text');
+    new ScrollMagic.Scene({
+        duration: 500,
+        triggerElement: thing2,
+        triggerHook: 0
+    })
+    .setTween(thing2Text, { opacity: 1, duration: 5, overwrite: true })
+    .addTo(controller);
+
+    // NB SCREEN 2
+    const nbScreen2 = document.querySelector('.nb-screen-2');
+    new ScrollMagic.Scene({
+        duration: 1000,
+        triggerElement: nbScreen2,
+        triggerHook: 0
+    })
+    .setPin(nbScreen2)
+    .addTo(controller);
+
+    // NB SCREEN 2 - Fade in on scroll down
+    const nbScreen2Img = document.querySelector('#nb_screen_2');
+    new ScrollMagic.Scene({
+        duration: 500,
+        triggerElement: nbScreen2,
+        triggerHook: 0
+    })
+    .setTween(nbScreen2Img, { opacity: 1, duration: 5, overwrite: true })
+    .addTo(controller);
+
+    // COISA 3
+    const thing3 = document.querySelector('.thing-3');
+    new ScrollMagic.Scene({
+        duration: 1000,
+        triggerElement: thing3,
+        triggerHook: 0
+    })
+    .setPin(thing3)
+    .addTo(controller);
+
+    // COISA 3 - Fade out on scroll down but keep the span visible
+    const thing3Text = document.querySelector('.thing-3-text');
+    new ScrollMagic.Scene({
+        duration: 500,
+        triggerElement: thing3,
+        triggerHook: 0
+    })
+    .setTween(thing3Text, { opacity: 0, duration: 5, overwrite: true })
+    .addTo(controller);
+
 });
 </script>
 
@@ -183,7 +284,7 @@ onMounted(() => {
         <div class="thing-2 h-screen bg-white flex items-center justify-center static">
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
-                    <h1 class="thing-2-text text-2xl md:text-3xl text-gray-900">
+                    <h1 class="thing-2-text opacity-0 text-2xl md:text-3xl text-gray-900">
                         É sobre poder voltar em <span class="text-aura">qualquer</span> momento da sessão.
                     </h1>
                 </div>
@@ -202,7 +303,7 @@ onMounted(() => {
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <h1 class="thing-3-text text-2xl md:text-3xl text-gray-900">
-                        É sobre ter <span class="text-aura">segurança máxima</span> de informações.
+                        É sobre ter <span class="span-seg-max text-aura">segurança máxima</span> de informações.
                     </h1>
                 </div>
             </div>
