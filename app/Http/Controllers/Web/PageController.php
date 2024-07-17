@@ -36,4 +36,8 @@ class PageController extends Controller
             'paciente' => $paciente,
         ]);
     }
+
+    public function sobre(){
+        return Inertia::render('Sobre');
+    }
 }

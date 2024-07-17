@@ -16,6 +16,8 @@ use App\Http\Controllers\Web\PageController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/sobre', [PageController::class, 'sobre'])->name('web.sobre');
+
 Route::middleware(['admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('web.admin');
     Route::get('/admin/sessoes', [AdminController::class, 'sessoes'])->name('web.admin.sessoes');

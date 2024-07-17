@@ -7,6 +7,9 @@ import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
+import { usePage } from '@inertiajs/vue3';
+
+const auth_user = usePage().props.auth.user;
 
 defineProps({
     title: String,
@@ -65,7 +68,7 @@ onMounted(() => {
 
                             <!-- Navigation Links -->
                             <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos', 'web.admin.psicologos'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                <NavLink v-if="$page.props.auth.user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
+                                <NavLink v-if="auth_user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                                     Admin
                                 </NavLink>
                                 <NavLink :href="route('web.home')" :active="route().current('web.home')">
@@ -103,7 +106,7 @@ onMounted(() => {
 
                                         <span v-else class="inline-flex rounded-md">
                                             <button type="button" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150">
-                                                {{ $page.props.auth.user.nome.split(' ')[0] }}
+                                                {{ auth_user.nome.split(' ')[0] }}
 
                                                 <svg class="ms-2 -me-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -171,7 +174,7 @@ onMounted(() => {
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
                     <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos', 'web.admin.psicologos'])" class="pt-2 pb-3 space-y-1">
-                        <ResponsiveNavLink v-if="$page.props.auth.user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
+                        <ResponsiveNavLink v-if="auth_user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                             Admin
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.home')" :active="route().current('web.home')">
@@ -205,10 +208,10 @@ onMounted(() => {
 
                             <div>
                                 <div class="font-medium text-base text-gray-800">
-                                    {{ $page.props.auth.user.nome.split(' ')[0] }}
+                                    {{ auth_user.nome.split(' ')[0] }}
                                 </div>
                                 <div class="font-medium text-sm text-gray-500">
-                                    {{ $page.props.auth.user.email }}
+                                    {{ auth_user.email }}
                                 </div>
                             </div>
                         </div>

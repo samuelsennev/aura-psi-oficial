@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\Api\AdminController;
 use App\Http\Controllers\Api\AgendaController;
 use App\Http\Controllers\Api\PacienteController;
 use App\Http\Controllers\Api\FinanceiroController;
+use App\Http\Controllers\Api\PageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+
+Route::post('/lista-de-espera/entrar', [PageController::class, 'store'])->name('api.lista-de-espera.entrar');
 
 Route::middleware(['admin'])->group(function() {
     Route::prefix('/admin')->group(function () {

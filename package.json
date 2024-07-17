@@ -21,6 +21,10 @@
     "dependencies": {
         "@devindex/vue-mask": "^2.0.3",
         "@heroicons/vue": "^2.1.1",
-        "dayjs": "^1.11.10"
+        "dayjs": "^1.11.10",
+        "gsap": "^3.12.5",
+        "scrollmagic": "^2.0.8",
+        "scrollmagic-plugin-gsap": "^1.0.4",
+        "scrollmagic-plugins": "^1.0.8"
     }
 }

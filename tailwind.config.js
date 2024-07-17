@@ -20,6 +20,9 @@ export default {
             colors: {
                 'aura': '#4646E5',
                 'aura-light': '#6365F1'
+            },
+            fontSize: {
+                '7xl': '4.5rem',
             }
         },
     },
