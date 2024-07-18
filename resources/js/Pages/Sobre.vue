@@ -289,7 +289,7 @@ onMounted(() => {
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <p class="text-lg sm:text-3xl text-gray-500">
-                        Psi, você tem algum colega que lembra <span class="text-aura">TUDO</span> que o paciente disse, desde a primeira sessão?
+                        Psi, você tem algum colega que lembra <span class="text-aura">TUDO</span> que o paciente disse, desde a primeira sessão, para te ajudar nos casos?
                     </p>
                 </div>
             </div>
@@ -300,7 +300,18 @@ onMounted(() => {
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <p class="prazer-aura-text text-lg sm:text-3xl text-gray-500">
-                        Prazer, <span class="text-aura">Aura.</span>
+                        Bom, agora tem! Pode me chamar de <span class="text-aura">Aura.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- A PRIMEIRA IA -->
+        <div class="a-primeira-ia h-screen bg-white flex items-center justify-center static mx-3">
+            <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
+                <div class="w-full text-center">
+                    <p class="a-primeira-ia-text text-lg sm:text-3xl text-gray-500">
+                        A primeira IA de Psicologia que transcreve as sessões e contribui com o psi fornecendo informações assertivas sobre os casos.
                     </p>
                 </div>
             </div>
@@ -321,41 +332,44 @@ onMounted(() => {
             <!-- ANSIEDADE SEMANAL -->
             <div class="charts-ansiedade-semana h-screen flex items-center justify-center static">
                 <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
+                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Oscilação da ansiedade durante a semana</p>
                         <img src="../../../public/images/ansiedade_semanal.png" class="w-auto h-auto rounded-2xl">
                     </div>
+                    <p class="w-full text-center text-sm sm:text-lg">Acompanhe a variação da ansiedade de seus pacientes todas as semanas.</p>
                 </div>
             </div>
 
             <!-- FELICIDADE X TRISTEZA -->
             <div class="charts-felicidade-x-tristeza opacity-0 h-screen flex items-center justify-center static">
                 <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
+                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Felicidade x Tristeza</p>
                         <img src="../../../public/images/felicidade_x_tristeza.png" class="w-auto h-auto rounded-2xl">
-                        <p class="w-full text-center text-sm sm:text-lg">(Desde o ínicio da terapia)</p>
                     </div>
+                    <p class="w-full text-center text-sm sm:text-lg">Tenha em mãos a proporção das emoções de seus pacientes durante todo o processo de terapia.</p>
                 </div>
             </div>
 
             <!-- FELICIDADE SEMANAL -->
             <div class="charts-oscilacao-felicidade h-screen flex items-center justify-center static">
                 <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
+                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Oscilação da felicidade durante a semana</p>
                         <img src="../../../public/images/oscilacao_felicidade_semanal.png" class="w-auto h-auto rounded-2xl">
                     </div>
+                    <p class="w-full text-center text-sm sm:text-lg">Quão feliz estão seus pacientes durante as semanas?</p>
                 </div>
             </div>
 
             <!-- TRISTEZA MENSAL -->
             <div class="charts-oscilacao-tristeza h-screen flex items-center justify-center static">
                 <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
+                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Tristeza ao longo dos meses</p>
                         <img src="../../../public/images/oscilacao_tristeza_mensal.png" class="w-auto h-auto rounded-2xl">
                     </div>
+                    <p class="w-full text-center text-sm sm:text-lg">Agora, você saberá como esteve a tristeza dos seus pacientes durante os anos ;)</p>
                 </div>
             </div>
 
