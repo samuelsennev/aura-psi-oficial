@@ -311,7 +311,7 @@ onMounted(() => {
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <p class="a-primeira-ia-text text-lg sm:text-3xl text-gray-500">
-                        A primeira IA de Psicologia que transcreve as sessões e contribui com o psi fornecendo informações assertivas sobre os casos.
+                        A primeira IA de psicologia que transcreve sessões e contribui com informações assertivas.
                     </p>
                 </div>
             </div>
