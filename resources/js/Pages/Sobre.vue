@@ -364,32 +364,12 @@ onMounted(() => {
                 </div>
             </div>
 
-            <!-- TOPICOS RELACIONADOS COM TRAUMA -->
-            <div class="charts-oscilacao-felicidade h-screen flex items-center justify-center static">
-                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-50 h-50 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
-                        <p class="w-full text-center text-sm sm:text-lg mb-5">Tópicos relacionados com "trauma"</p>
-                        <img src="../../../public/images/palavras_relacionadas_com_trauma.png" class="w-75 h-75 rounded-2xl mx-auto">
-                    </div>
-                </div>
-            </div>
-
             <!-- TRISTEZA MENSAL -->
-            <div class="charts-oscilacao-felicidade h-screen flex items-center justify-center static">
+            <div class="charts-oscilacao-tristeza h-screen flex items-center justify-center static">
                 <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
-                        <p class="w-full text-center text-sm sm:text-lg">Tristeza ao longo dos meses</p>
-                        <img src="../../../public/images/oscilacao_tristeza_mensal.png" class="w-auto h-auto rounded-2xl">
-                    </div>
-                </div>
-            </div>
-
-            <!-- PIE CHART ESPERANCA -->
-            <div class="charts h-screen flex items-center justify-center static">
-                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
-                        <p class="w-full text-center text-sm sm:text-lg">Percentual de esperança</p>
-                        <img src="../../../public/images/rate_esperanca.png" class="w-85 h-85 rounded-2xl mx-auto">
+                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg mx-3">
+                        <p class="w-full text-center text-sm sm:text-lg p-3">Tristeza ao longo dos meses</p>
+                        <img src="../../../public/images/oscilacao_tristeza_mensal.png" class="w-full h-auto rounded-2xl">
                     </div>
                 </div>
             </div>
