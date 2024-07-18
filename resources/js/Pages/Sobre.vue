@@ -14,6 +14,10 @@ import axios from 'axios';
 // Registrar plugins
 ScrollMagicPluginGsap(ScrollMagic, gsap);
 
+const goToFiquePorDentro = () => {
+    document.querySelector('.fique-por-dentro').scrollIntoView({ behavior: 'smooth' });
+};
+
 const form = useForm({
     nome: '',
     phone: '',
@@ -223,7 +227,7 @@ onMounted(() => {
         triggerElement: nbScreen2Img,
         triggerHook: 0
     })
-    .setTween(nbScreen2Img, { y: '50%', duration: 0.5, overwrite: true })
+    .setTween(nbScreen2Img, { y: '50%', opacity: 0, duration: 0.5, overwrite: true })
     .addTo(controller);
 
     // COISA 2
@@ -244,26 +248,6 @@ onMounted(() => {
         triggerHook: 0
     })
     .setTween(thing2Text, { opacity: 1, duration: 0.5, overwrite: true })
-    .addTo(controller);
-
-    // COISA 3
-    const thing3 = document.querySelector('.thing-3');
-    new ScrollMagic.Scene({
-        duration: 1000,
-        triggerElement: thing3,
-        triggerHook: 0
-    })
-    .setPin(thing3)
-    .addTo(controller);
-
-    // COISA 3 - Scale up on scroll down
-    const thing3Text = document.querySelector('.thing-3-text');
-    new ScrollMagic.Scene({
-        duration: 1000,
-        triggerElement: thing3,
-        triggerHook: 0
-    })
-    .setTween(thing3Text, { scale: 1.5, duration: 0.5, overwrite: true })
     .addTo(controller);
 });
 </script>
@@ -286,7 +270,7 @@ onMounted(() => {
                         Anotar durante a sessão? <br>
                         Isso é <span class="text-aura">passado...</span>
                     </h1>
-                    <button @click="goToWhatsapp()" class="experimente-button bg-aura rounded-2xl shadow-md p-4 px-4 sm:px-8 hover:bg-indigo-400 hover:shadow-none transition duration-300">
+                    <button @click="goToFiquePorDentro()" class="experimente-button bg-aura rounded-2xl shadow-md p-4 px-4 sm:px-8 hover:bg-indigo-400 hover:shadow-none transition duration-300">
                         <p class="text-white text-base sm:text-xl font-semibold">Experimentar agora</p>
                     </button>
                 </div>
@@ -305,7 +289,7 @@ onMounted(() => {
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <p class="text-lg sm:text-3xl text-gray-500">
-                        Psi, você conhece alguém que lembra <span class="text-aura">TUDO</span> que o paciente disse, desde a primeira sessão?
+                        Psi, você tem algum colega que lembra <span class="text-aura">TUDO</span> que o paciente disse, desde a primeira sessão?
                     </p>
                 </div>
             </div>
@@ -350,6 +334,7 @@ onMounted(() => {
                     <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
                         <p class="w-full text-center text-sm sm:text-lg">Felicidade x Tristeza</p>
                         <img src="../../../public/images/felicidade_x_tristeza.png" class="w-auto h-auto rounded-2xl">
+                        <p class="w-full text-center text-sm sm:text-lg">(Desde o ínicio da terapia)</p>
                     </div>
                 </div>
             </div>
@@ -367,9 +352,9 @@ onMounted(() => {
             <!-- TRISTEZA MENSAL -->
             <div class="charts-oscilacao-tristeza h-screen flex items-center justify-center static">
                 <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg mx-3">
-                        <p class="w-full text-center text-sm sm:text-lg p-3">Tristeza ao longo dos meses</p>
-                        <img src="../../../public/images/oscilacao_tristeza_mensal.png" class="w-full h-auto rounded-2xl">
+                    <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3">
+                        <p class="w-full text-center text-sm sm:text-lg">Tristeza ao longo dos meses</p>
+                        <img src="../../../public/images/oscilacao_tristeza_mensal.png" class="w-auto h-auto rounded-2xl">
                     </div>
                 </div>
             </div>
@@ -391,7 +376,7 @@ onMounted(() => {
             <div class="w-full mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <h1 class="isso-tudo-e-sobre-text text-2xl md:text-5xl text-gray-500">
-                        Isso tudo é sobre:
+                        Isso tudo apenas com o relato do paciente.
                     </h1>
                 </div>
             </div>
@@ -402,7 +387,7 @@ onMounted(() => {
             <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <h1 class="thing-1-text text-2xl md:text-3xl text-gray-500">
-                        Poder voltar em <span class="text-aura">qualquer</span> momento da sessão...
+                        Agora, você pode voltar em <span class="text-aura">qualquer</span> momento da sessão...
                         <br>
                         de <span class="text-aura">qualquer</span> paciente.
                     </h1>
@@ -433,16 +418,16 @@ onMounted(() => {
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
                     <h1 class="thing-3-text text-2xl md:text-3xl text-gray-500">
-                        É sobre aceitar <span class="span-seg-max text-aura">a nova era.</span>
+                        É sobre aderir a <span class="span-seg-max text-aura">nova era.</span>
                     </h1>
                 </div>
             </div>
         </div>
 
         <!-- FAQ -->
-        <div class="faq h-screen bg-white flex items-center justify-center static">
+        <div class="faq h-screen bg-white flex items-center justify-center static mx-3">
             <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                <div class="w-full space-y-4 mx-3">
+                <div class="w-full space-y-4">
                     <h1 class="text-3xl text-center text-gray-900">FAQ</h1>
                     <div class="w-full border rounded-2xl p-3">
                         <p class="font-semibold">Quão seguros ficam os registros das sessões?</p>
@@ -473,7 +458,7 @@ onMounted(() => {
         </div>
 
         <!-- Fique por dentro -->
-        <div class="fique-por-dentro bg-white my-20">
+        <div class="h-screen fique-por-dentro bg-white flex items-center justify-center static mx-3">
             <div class="max-w-4xl bg-white rounded-2xl border mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="space-y-4 p-4 mx-3">
                     <h1 class="text-3xl text-center text-gray-900">Entre na lista de espera!</h1>
