@@ -93,24 +93,23 @@ onMounted(() => {
     .setPin(imaginaLembrarTudo)
     .addTo(controller);
 
-    // Prazer, Aura
-    const prazerAura = document.querySelector('.prazer-aura');
+    // PRIMEIRA IA
+    const aPrimeiraIA = document.querySelector('.a-primeira-ia');
     new ScrollMagic.Scene({
-        duration: 500,
-        triggerElement: prazerAura,
+        duration: 1000,
+        triggerElement: aPrimeiraIA,
         triggerHook: 0
     })
-    .setPin(prazerAura)
+    .setPin(aPrimeiraIA)
     .addTo(controller);
 
-    // Prazer, Aura - Fades out on scroll down
-    const prazerAuraText = document.querySelector('.prazer-aura-text');
+    // PRIMEIRA IA - Slide left on scroll down
     new ScrollMagic.Scene({
-        duration: 500,
-        triggerElement: prazerAura,
+        duration: 1000,
+        triggerElement: aPrimeiraIA,
         triggerHook: 0
     })
-    .setTween(prazerAuraText, { opacity: 0, duration: 0.5, overwrite: true })
+    .setTween(aPrimeiraIA, { x: '-50%', opacity: 0, duration: 0.5, overwrite: true })
     .addTo(controller);
 
     // ANALISES ASSERTIVAS
@@ -133,43 +132,43 @@ onMounted(() => {
     .setTween(textAnalisesAssertivas, { scale: 1.5, duration: 0.5, overwrite: true })
     .addTo(controller);
 
-    // CHARTS - ANSIEDADE SEMANAL
-    const chartsAnsiedadeSemana = document.querySelector('.charts-ansiedade-semana');
-    new ScrollMagic.Scene({
-        duration: 1000,
-        triggerElement: chartsAnsiedadeSemana,
-        triggerHook: 0
-    })
-    .setPin(chartsAnsiedadeSemana)
-    .addTo(controller);
+    // // CHARTS - ANSIEDADE SEMANAL
+    // const chartsAnsiedadeSemana = document.querySelector('.charts-ansiedade-semana');
+    // new ScrollMagic.Scene({
+    //     duration: 1000,
+    //     triggerElement: chartsAnsiedadeSemana,
+    //     triggerHook: 0
+    // })
+    // .setPin(chartsAnsiedadeSemana)
+    // .addTo(controller);
 
-    // CHARTS - ANSIEDADE SEMANAL - Fade in on scroll down
-    new ScrollMagic.Scene({
-        duration: 1000,
-        triggerElement: chartsAnsiedadeSemana,
-        triggerHook: 0
-    })
-    .setTween(chartsAnsiedadeSemana, { opacity: 0, duration: 0.5, overwrite: true })
-    .addTo(controller);
+    // // CHARTS - ANSIEDADE SEMANAL - Fade in on scroll down
+    // new ScrollMagic.Scene({
+    //     duration: 1000,
+    //     triggerElement: chartsAnsiedadeSemana,
+    //     triggerHook: 0
+    // })
+    // .setTween(chartsAnsiedadeSemana, { opacity: 0, duration: 0.5, overwrite: true })
+    // .addTo(controller);
 
-    // CHARTS - FELICIDADE X TRISTREZA
-    const chartsFelicidadeXTristeza = document.querySelector('.charts-felicidade-x-tristeza');
-    new ScrollMagic.Scene({
-        duration: 1000,
-        triggerElement: chartsFelicidadeXTristeza,
-        triggerHook: 0
-    })
-    .setPin(chartsFelicidadeXTristeza)
-    .addTo(controller);
+    // // CHARTS - FELICIDADE X TRISTREZA
+    // const chartsFelicidadeXTristeza = document.querySelector('.charts-felicidade-x-tristeza');
+    // new ScrollMagic.Scene({
+    //     duration: 1000,
+    //     triggerElement: chartsFelicidadeXTristeza,
+    //     triggerHook: 0
+    // })
+    // .setPin(chartsFelicidadeXTristeza)
+    // .addTo(controller);
 
-    // CHARTS - FELICIDADE X TRISTREZA - Fade off on scroll down
-    new ScrollMagic.Scene({
-        duration: 1000,
-        triggerElement: chartsFelicidadeXTristeza,
-        triggerHook: 0
-    })
-    .setTween(chartsFelicidadeXTristeza, { opacity: 1, duration: 0.5, overwrite: true })
-    .addTo(controller);
+    // // CHARTS - FELICIDADE X TRISTREZA - Fade off on scroll down
+    // new ScrollMagic.Scene({
+    //     duration: 1000,
+    //     triggerElement: chartsFelicidadeXTristeza,
+    //     triggerHook: 0
+    // })
+    // .setTween(chartsFelicidadeXTristeza, { opacity: 1, duration: 0.5, overwrite: true })
+    // .addTo(controller);
 
     // E MUITOS OUTROS
     const eMuitosOutros = document.querySelector('.e-muitos-outros');
@@ -199,6 +198,16 @@ onMounted(() => {
         triggerHook: 0
     })
     .setPin(issoTudoESobre)
+    .addTo(controller);
+
+    // ISSO TUDO É SOBRE - Scale Up on scroll down
+    const issoTudoESobreText = document.querySelector('.isso-tudo-e-sobre-text');
+    new ScrollMagic.Scene({
+        duration: 1000,
+        triggerElement: issoTudoESobre,
+        triggerHook: 0
+    })
+    .setTween(issoTudoESobreText, { scale: -0.0, duration: 0.5, overwrite: true })
     .addTo(controller);
 
     // COISA 1
@@ -258,37 +267,31 @@ onMounted(() => {
     <div class="bg-white overflow-x-hidden">
         <!-- Intro -->
         <div class="intro h-third-screen flex items-center justify-center static">
-            <div class="max-w-7xl mx-auto space-y-40 pt-100">
+            <div class="max-w-7xl mx-auto space-y-20 pt-100">
                 <div class="w-full flex items-center justify-between">
                     <ApplicationLogo class="w-15 h-15 mx-auto" />
                     <div class="w-full flex items-center justify-end border-l text-center">
                         <a href="https://wa.me/5541991969629?text=Olá,%20vim%20pelo%20site%20de%20vocês" target="_blank" class="text-xl">Fale Conosco</a>
                     </div>
                 </div>
-                <div class="w-full text-center space-y-40">
-                    <h1 class="intro-text text-2xl md:text-5xl md:text-6xl text-gray-900">
+                <div class="w-full text-center space-y-20">
+                    <h1 class="intro-text text-3xl md:text-5xl md:text-6xl text-gray-900">
                         Anotar durante a sessão? <br>
                         Isso é <span class="text-aura">passado...</span>
                     </h1>
                     <button @click="goToFiquePorDentro()" class="experimente-button bg-aura rounded-2xl shadow-md p-4 px-4 sm:px-8 hover:bg-indigo-400 hover:shadow-none transition duration-300">
                         <p class="text-white text-base sm:text-xl font-semibold">Experimentar agora</p>
                     </button>
+                    <p class="text-center text-base sm:text-xl">(Desca a tela)</p>
                 </div>
             </div>
         </div>
 
-        <!-- INTRO IMAGE -->
-        <div class="h-screen intro-image">
-            <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                <img src="../../../public/images/notebook_screen_2.png" class="intro-img w-full h-auto">
-            </div>
-        </div>
-
         <!-- IMAGINA LEMBRAR TUDO -->
-        <div class="imagina-lembrar-tudo h-screen bg-white flex items-center justify-center static mx-3">
+        <div class="imagina-lembrar-tudo h-half-screen sm:h-screen bg-white flex items-center justify-center static mx-3">
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
-                    <p class="text-lg sm:text-3xl text-gray-500">
+                    <p class="text-xl sm:text-3xl text-gray-500">
                         Psi, você tem algum colega que lembra <span class="text-aura">TUDO</span> que o paciente disse, desde a primeira sessão, para te ajudar nos casos?
                     </p>
                 </div>
@@ -296,11 +299,11 @@ onMounted(() => {
         </div>
 
         <!-- PRAZER, AURA -->
-        <div class="prazer-aura h-screen bg-white flex items-center justify-center static mx-3">
+        <div class="prazer-aura h-half-screen bg-white flex items-center justify-center static mx-3">
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
-                    <p class="prazer-aura-text text-lg sm:text-3xl text-gray-500">
-                        Bom, agora tem! Pode me chamar de <span class="text-aura">Aura.</span>
+                    <p class="prazer-aura-text text-xl sm:text-3xl text-gray-500">
+                        Agora tem! Pode me chamar de <span class="text-aura">Aura.</span>
                     </p>
                 </div>
             </div>
@@ -310,66 +313,81 @@ onMounted(() => {
         <div class="a-primeira-ia h-screen bg-white flex items-center justify-center static mx-3">
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
-                    <p class="a-primeira-ia-text text-lg sm:text-3xl text-gray-500">
-                        A primeira IA de psicologia que transcreve sessões e contribui com informações assertivas.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ANALISES ASSERTIVAS -->
-        <div class="analises-assertivas h-screen bg-white flex items-center justify-center static mx-3">
-            <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
-                <div class="w-full text-center">
-                    <p class="analises-assertivas-text text-gray-500 text-lg sm:text-3xl">
-                        Somos aquilo que faltava para <span class="text-aura">análises ainda mais assertivas.</span>
+                    <p class="a-primeira-ia-text text-2xl sm:text-3xl text-gray-500">
+                        Sou a primeira IA de Psicologia que <span class="text-aura">transcreve</span> sessões e contribui com <span class="text-aura">informações assertivas.</span>
                     </p>
                 </div>
             </div>
         </div>
 
         <div class="bg-gray-100">
+
+            <div class="h-screen flex items-center justify-center static">
+                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-10">
+                    <div class="bg-white rounded-2xl shadow-lg p-4 mx-7 sm:w-100 sm:mx-auto space-y-4">
+                        <p class="w-full text-center text-sm sm:text-lg">Como funcionamos?</p>
+                        <p class="w-full text-base">1. Registre suas sessões em áudio.</p>
+                        <p class="w-full text-base">2. Envie para a nossa plataforma.</p>
+                        <p class="w-full text-base">3. IA irá converter tudo em texto.</p>
+                        <p class="w-full text-base">4. Compilamos a sessão em assuntos.</p>
+                        <p class="w-full text-base">5. Identificamos pontos que poderiam passar despercebido.</p>
+                        <p class="w-full text-base">6. Cruzamos informações com os relatos das sessões anteriores.</p>
+                    </div>
+                    <p class="text-center text-lg mx-3">
+                        Após esse cruzamento, você terá em mãos diversas métricas do caso. Por exemplo:
+                    </p>
+                </div>
+            </div>
+
             <!-- ANSIEDADE SEMANAL -->
-            <div class="charts-ansiedade-semana h-screen flex items-center justify-center static">
-                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
+            <div class="charts-ansiedade-semana h-half-screen flex items-center justify-center static">
+                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-12">
                     <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Oscilação da ansiedade durante a semana</p>
                         <img src="../../../public/images/ansiedade_semanal.png" class="w-auto h-auto rounded-2xl">
                     </div>
-                    <p class="w-full text-center text-sm sm:text-lg">Acompanhe a variação da ansiedade de seus pacientes todas as semanas.</p>
+                    <p class="text-center text-lg mx-3">
+                        Acompanhe a variação da ansiedade de seus pacientes todas as semanas.
+                    </p>
                 </div>
             </div>
 
             <!-- FELICIDADE X TRISTEZA -->
-            <div class="charts-felicidade-x-tristeza opacity-0 h-screen flex items-center justify-center static">
-                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
+            <div class="charts-felicidade-x-tristeza h-screen flex items-center justify-center static">
+                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-12">
                     <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Felicidade x Tristeza</p>
                         <img src="../../../public/images/felicidade_x_tristeza.png" class="w-auto h-auto rounded-2xl">
                     </div>
-                    <p class="w-full text-center text-sm sm:text-lg">Tenha em mãos a proporção das emoções de seus pacientes durante todo o processo de terapia.</p>
+                    <p class="text-center text-lg mx-3">
+                        Tenha em mãos a proporção das emoções de seus pacientes durante todo o processo de terapia.
+                    </p>
                 </div>
             </div>
 
             <!-- FELICIDADE SEMANAL -->
-            <div class="charts-oscilacao-felicidade h-screen flex items-center justify-center static">
-                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
+            <div class="charts-oscilacao-felicidade h-half-screen flex items-center justify-center static">
+                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-12">
                     <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Oscilação da felicidade durante a semana</p>
                         <img src="../../../public/images/oscilacao_felicidade_semanal.png" class="w-auto h-auto rounded-2xl">
                     </div>
-                    <p class="w-full text-center text-sm sm:text-lg">Quão feliz estão seus pacientes durante as semanas?</p>
+                    <p class="text-center text-lg mx-3">
+                        Quão feliz estão seus pacientes durante as semanas?
+                    </p>
                 </div>
             </div>
 
             <!-- TRISTEZA MENSAL -->
             <div class="charts-oscilacao-tristeza h-screen flex items-center justify-center static">
-                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-20">
+                <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-12">
                     <div class="bg-white rounded-2xl w-75 h-75 sm:w-100 sm:h-100 shadow-lg p-3 mx-3 mx-auto">
                         <p class="w-full text-center text-sm sm:text-lg">Tristeza ao longo dos meses</p>
                         <img src="../../../public/images/oscilacao_tristeza_mensal.png" class="w-auto h-auto rounded-2xl">
                     </div>
-                    <p class="w-full text-center text-sm sm:text-lg">Agora, você saberá como esteve a tristeza dos seus pacientes durante os anos ;)</p>
+                    <p class="text-center text-lg sm:text-lg mx-3">
+                        Quão tristes estão seus pacientes ao longo dos meses?
+                    </p>
                 </div>
             </div>
 
@@ -389,7 +407,7 @@ onMounted(() => {
         <div class="isso-tudo-e-sobre h-screen bg-white flex items-center justify-center static mx-3">
             <div class="w-full mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
-                    <h1 class="isso-tudo-e-sobre-text text-2xl md:text-5xl text-gray-500">
+                    <h1 class="isso-tudo-e-sobre-text text-xl md:text-5xl text-gray-500">
                         Isso tudo apenas com o relato do paciente.
                     </h1>
                 </div>
@@ -400,10 +418,8 @@ onMounted(() => {
         <div class="thing-1 h-screen bg-white flex items-center justify-center static mx-3">
             <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-20">
                 <div class="w-full text-center">
-                    <h1 class="thing-1-text text-2xl md:text-3xl text-gray-500">
-                        Agora, você pode voltar em <span class="text-aura">qualquer</span> momento da sessão...
-                        <br>
-                        de <span class="text-aura">qualquer</span> paciente.
+                    <h1 class="thing-1-text text-xl md:text-3xl text-gray-500">
+                        Volte em <span class="text-aura">qualquer</span> momento da sessão... de <span class="text-aura">qualquer</span> paciente.
                     </h1>
                 </div>
             </div>
@@ -412,7 +428,7 @@ onMounted(() => {
         <!-- NB SCREEN 2 -->
         <div class="nb-screen-2 h-screen bg-white flex items-center justify-center static mx-3">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <img src="../../../public/images/notebook_screen.png" class="w-200 h-auto nb-screen-2-img">
+                <img src="../../../public/images/notebook_screen_2.png" class="w-200 h-auto nb-screen-2-img">
             </div>
         </div>
 
@@ -486,7 +502,6 @@ onMounted(() => {
                                 type="text"
                                 class="mt-1 block w-full"
                                 required
-                                autofocus
                                 autocomplete="nome"
                             />
                             <InputError class="mt-2" :message="form.errors.nome" />

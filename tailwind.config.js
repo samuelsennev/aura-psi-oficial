@@ -42,6 +42,8 @@ export default {
             },
             padding: {
                 '100': '25rem',
+                '150': '37.5rem',
+                '200': '50rem',
             },
             width: {
                 '9xl': '90rem',
