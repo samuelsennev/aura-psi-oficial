@@ -71,23 +71,14 @@ class User extends Authenticatable
         'is_admin'
     ];
 
-    /**
-     * Get the pacientes this user is responsible of.
-     */
-    public function pacientes(): HasMany
-    {
-        return $this->hasMany(Paciente::class, 'user_id', 'id');
-    }
-
-    public function pacientes_automatizados(): HasManyThrough
-    {
-        // Relacionamento com a tabela de pacientes, depois, entre a tabela pacientes e a tabela pacientes_automatizados
-        return $this->hasManyThrough(Automacao::class, Paciente::class, 'user_id', 'paciente_id', 'id', 'id');
-    }
-
     public function getIsAdminAttribute(): bool
     {
         $admin = Admin::where('user_id', Auth::id())->first();
         return $admin !== null;
+    }
+
+    public function audio_uploads(): HasMany
+    {
+        return $this->hasMany(TranscriptionRequest::class);
     }
 }

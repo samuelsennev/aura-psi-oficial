@@ -67,29 +67,23 @@ onMounted(() => {
                             </div>
 
                             <!-- Navigation Links -->
-                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos', 'web.admin.psicologos'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.transcricoes'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink v-if="auth_user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                                     Admin
                                 </NavLink>
                                 <NavLink :href="route('web.home')" :active="route().current('web.home')">
-                                    Home
+                                    Upload de áudio
                                 </NavLink>
-                                <NavLink :href="route('web.pacientes')" :active="route().current('web.pacientes')">
-                                    Meus Pacientes
+                                <NavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
+                                    Meus Resumos
                                 </NavLink>
                             </div>
                             <div v-else class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink :href="route('web.admin')" :active="route().current('web.admin')">
                                     Painel
                                 </NavLink>
-                                <NavLink :href="route('web.admin.sessoes')" :active="route().current('web.admin.sessoes')">
-                                    Sessões
-                                </NavLink>
-                                <NavLink :href="route('web.admin.pagamentos')" :active="route().current('web.admin.pagamentos')">
-                                    Pagamentos
-                                </NavLink>
-                                <NavLink :href="route('web.admin.psicologos')" :active="route().current('web.admin.psicologos')">
-                                    Psicologos
+                                <NavLink :href="route('web.admin.transcricoes')" :active="route().current('web.admin.transcricoes')">
+                                    Transcrições
                                 </NavLink>
                             </div>
                         </div>
@@ -123,10 +117,6 @@ onMounted(() => {
 
                                         <DropdownLink :href="route('profile.show')">
                                             Meu Perfil
-                                        </DropdownLink>
-
-                                        <DropdownLink v-if="$page.props.jetstream.hasApiFeatures" :href="route('api-tokens.index')">
-                                            API Tokens
                                         </DropdownLink>
 
                                         <div class="border-t border-gray-200" />
@@ -178,24 +168,18 @@ onMounted(() => {
                             Admin
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.home')" :active="route().current('web.home')">
-                            Home
+                            Upload de áudio
                         </ResponsiveNavLink>
-                        <ResponsiveNavLink :href="route('web.pacientes')" :active="route().current('web.pacientes')">
-                            Meus Pacientes
+                        <ResponsiveNavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
+                            Meus Resumos
                         </ResponsiveNavLink>
                     </div>
                     <div v-else class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink :href="route('web.admin')" :active="route().current('web.admin')">
                             Painel
                         </ResponsiveNavLink>
-                        <ResponsiveNavLink :href="route('web.admin.sessoes')" :active="route().current('web.admin.sessoes')">
-                            Sessões
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink :href="route('web.admin.pagamentos')" :active="route().current('web.admin.pagamentos')">
-                            Pagamentos
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink :href="route('web.admin.psicologos')" :active="route().current('web.admin.psicologos')">
-                            Psicologos
+                        <ResponsiveNavLink :href="route('web.admin.transcricoes')" :active="route().current('web.admin.transcricoes')">
+                            Transcrições
                         </ResponsiveNavLink>
                     </div>
 
@@ -219,10 +203,6 @@ onMounted(() => {
                         <div class="mt-3 space-y-1">
                             <ResponsiveNavLink :href="route('profile.show')" :active="route().current('profile.show')">
                                 Meu Perfil
-                            </ResponsiveNavLink>
-
-                            <ResponsiveNavLink v-if="$page.props.jetstream.hasApiFeatures" :href="route('api-tokens.index')" :active="route().current('api-tokens.index')">
-                                API Tokens
                             </ResponsiveNavLink>
 
                             <!-- Authentication -->

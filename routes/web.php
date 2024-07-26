@@ -19,18 +19,16 @@ use App\Http\Controllers\Web\PageController;
 Route::get('/sobre', [PageController::class, 'sobre'])->name('web.sobre');
 
 Route::middleware(['admin'])->group(function () {
-    Route::get('/admin', [AdminController::class, 'index'])->name('web.admin');
-    Route::get('/admin/sessoes', [AdminController::class, 'sessoes'])->name('web.admin.sessoes');
-    Route::get('/admin/pagamentos', [AdminController::class, 'pagamentos'])->name('web.admin.pagamentos');
-    Route::get('/admin/psicologos', [AdminController::class, 'psicologos'])->name('web.admin.psicologos');
+    Route::prefix('/admin')->group(function() {
+        Route::get('/', [AdminController::class, 'index'])->name('web.admin');
+        Route::get('/transcricoes', [AdminController::class, 'transcricoes'])->name('web.admin.transcricoes');
+    });
 });
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
     Route::prefix('/')->group(function() {
         Route::get('/', [PageController::class, 'home'])->name('web.home');
-        Route::get('/meus-pacientes', [PageController::class, 'pacientes'])->name('web.pacientes');
-        Route::get('/{id}', [PageController::class, 'paciente'])->name('web.paciente');
-        Route::get('/{id_paciente}/sessao/{id_sessao}', [PageController::class, 'sessao'])->name('web.pacientes.sessao');
+        Route::get('/meus-resumos-de-caso', [PageController::class, 'resumos'])->name('web.resumos');
     });
 });
 

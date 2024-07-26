@@ -7,8 +7,10 @@ use App\Models\Nota;
 use App\Models\Paciente;
 use App\Models\Pagamento;
 use App\Models\Sessao;
+use App\Models\TranscriptionRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class AdminController extends Controller
@@ -32,27 +34,11 @@ class AdminController extends Controller
         ]);
     }
 
-    public function sessoes() {
-        $sessoes = Sessao::with(['paciente', 'paciente.psicologo'])->orderBy('data_formatada', 'asc')->get();
+    public function transcricoes(){
+        $transcricoes = TranscriptionRequest::with(['user'])->get();
 
-        return Inertia::render('Admin/Sessoes', [
-            'sessoes' => $sessoes,
-        ]);
-    }
-
-    public function pagamentos() {
-        $pagamentos = Pagamento::with(['paciente', 'paciente.psicologo'])->orderBy('data_cobranca', 'asc')->get();
-
-        return Inertia::render('Admin/Pagamentos', [
-            'pagamentos' => $pagamentos,
-        ]);
-    }
-
-    public function psicologos() {
-        $psis = User::with(['pacientes'])->get();
-
-        return Inertia::render('Admin/Psicologos', [
-            'psicologos' => $psis,
+        return Inertia::render('Admin/Transcricoes', [
+            'transcricoes' => $transcricoes
         ]);
     }
 }
