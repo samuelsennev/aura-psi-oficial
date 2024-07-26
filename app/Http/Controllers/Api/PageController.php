@@ -32,7 +32,7 @@ class PageController extends Controller
 
     public function uploadAudio(Request $request){
         $errors = Validator::make($request->all(), [
-            'file' => ['required', 'file', 'mimes:mp3,wav,ogg,flac,webm'],
+            'file' => ['required', 'file', 'mimes:mp3,wav,ogg,flac,webm,m4a'],
             'local_recebimento' => ['required', 'string'],
             'nome_arquivo' => ['required', 'string'],
         ])->errors();

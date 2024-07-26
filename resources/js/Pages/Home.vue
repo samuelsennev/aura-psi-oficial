@@ -32,10 +32,14 @@ function submit() {
             'Content-Type': 'multipart/form-data',
         },
     }).then(response => {
-        form.reset();
+        if(response.data.status == 'success'){
+            form.reset();
 
-        // Remove the file from the input
-        document.getElementById('file').value = null;
+            // Remove the file from the input
+            document.getElementById('file').value = null;
+        } else {
+            form.errors = response.data.errors;
+        }
     }).catch(error => {
         if (error.response.status === 422) {
             form.errors = error.response.data.errors;
