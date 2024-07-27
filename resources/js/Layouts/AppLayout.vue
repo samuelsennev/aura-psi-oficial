@@ -67,16 +67,13 @@ onMounted(() => {
                             </div>
 
                             <!-- Navigation Links -->
-                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.transcricoes'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.transcricoes', 'web.admin.users'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink v-if="auth_user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                                     Admin
                                 </NavLink>
                                 <NavLink :href="route('web.home')" :active="route().current('web.home')">
                                     Upload de áudio
                                 </NavLink>
-                                <!-- <NavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
-                                    Meus Resumos
-                                </NavLink> -->
                             </div>
                             <div v-else class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink :href="route('web.admin')" :active="route().current('web.admin')">
@@ -166,16 +163,13 @@ onMounted(() => {
 
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
-                    <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.sessoes', 'web.admin.pagamentos', 'web.admin.psicologos'])" class="pt-2 pb-3 space-y-1">
+                    <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.transcricoes', 'web.admin.users'])" class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink v-if="auth_user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                             Admin
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.home')" :active="route().current('web.home')">
                             Upload de áudio
                         </ResponsiveNavLink>
-                        <!-- <ResponsiveNavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
-                            Meus Resumos
-                        </ResponsiveNavLink> -->
                     </div>
                     <div v-else class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink :href="route('web.admin')" :active="route().current('web.admin')">
