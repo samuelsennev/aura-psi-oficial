@@ -12,6 +12,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        \App\Models\Admin::factory(1)->create([
+            'user_id' => 1,
+            'role' => 1
+        ]);
+
+
         // \App\Models\Psychologist::factory(20)->create();
 
         // \App\Models\Psychologist::factory(10)->create([
