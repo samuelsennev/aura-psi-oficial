@@ -45,9 +45,9 @@ const getReceivedAt = (location) => {
 
         <div class="sm:py-8 py-4 mx-3">
             <div class="max-w-2xl mx-auto sm:px-6 lg:px-8 space-y-2">
-                <p class="text-gray-600">Seus resumos:</p>
-                <div class="w-full bg-white rounded-2xl shadow-md p-4">
-                    <div v-for="transcricao in transcricoes" :key="transcricao.id" class="space-y-4">
+                <div v-if="transcricoes.length > 0">
+                    <p class="text-gray-600">Seus resumos:</p>
+                    <div v-for="transcricao in transcricoes" :key="transcricao.id" class="w-full bg-white rounded-2xl shadow-md p-4 space-y-4">
                         <div class="w-full flex items-center justify-between">
                             <div class="flex items-center justify-start space-x-4">
                                 <img src="../../../public/icons/default_no_gender.jpg" alt="user" class="w-12 h-12 rounded-lg">
@@ -69,6 +69,11 @@ const getReceivedAt = (location) => {
                             <p class="text-gray-600">Você receberá o resumo por {{ getReceivedAt(transcricao.receive_at) }}</p>
                         </div>
                     </div>
+                </div>
+
+                <div v-else>
+                    <p class="text-xl font-semibold text-gray-600 w-full text-center">Você ainda não possui resumos de caso...</p>
+                    <p class="text-gray-600 w-full text-center">Experimente fazer um teste! Envie um arquivo de áudio para a Aura :)</p>
                 </div>
             </div>
         </div>
