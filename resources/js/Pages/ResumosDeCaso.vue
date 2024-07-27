@@ -47,26 +47,29 @@ const getReceivedAt = (location) => {
             <div class="max-w-2xl mx-auto sm:px-6 lg:px-8 space-y-2">
                 <div v-if="transcricoes.length > 0">
                     <p class="text-gray-600">Seus resumos:</p>
-                    <div v-for="transcricao in transcricoes" :key="transcricao.id" class="w-full bg-white rounded-2xl shadow-md p-4 space-y-4">
-                        <div class="w-full flex items-center justify-between">
-                            <div class="flex items-center justify-start space-x-4">
-                                <img src="../../../public/icons/default_no_gender.jpg" alt="user" class="w-12 h-12 rounded-lg">
-                                <div class="">
-                                    <p>{{ $page.props.auth.user.nome }}</p>
-                                    <p class="text-gray-500 text-sm">{{ dateFormat(transcricao.created_at) }}</p>
+
+                    <div class="w-full space-y-4">
+                        <div v-for="transcricao in transcricoes" :key="transcricao.id" class="w-full bg-white rounded-2xl shadow-md p-4 space-y-4">
+                            <div class="w-full flex items-center justify-between">
+                                <div class="flex items-center justify-start space-x-4">
+                                    <img src="../../../public/icons/default_no_gender.jpg" alt="user" class="w-12 h-12 rounded-lg">
+                                    <div class="">
+                                        <p>{{ $page.props.auth.user.nome }}</p>
+                                        <p class="text-gray-500 text-sm">{{ dateFormat(transcricao.created_at) }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-end space-x-4">
+                                    <div :class="statusColor[transcricao.status] + ' rounded-lg shadow-md px-2 py-1'">
+                                        <p>{{ status[transcricao.status] }}</p>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="flex items-center justify-end space-x-4">
-                                <div :class="statusColor[transcricao.status] + ' rounded-lg shadow-md px-2 py-1'">
-                                    <p>{{ status[transcricao.status] }}</p>
-                                </div>
+                            <!-- Você receberá no... -->
+                            <div class="w-full flex items-center justify-start space-x-2">
+                                <p class="text-gray-600">Você receberá o resumo por {{ getReceivedAt(transcricao.receive_at) }}</p>
                             </div>
-                        </div>
-
-                        <!-- Você receberá no... -->
-                        <div class="w-full flex items-center justify-start space-x-2">
-                            <p class="text-gray-600">Você receberá o resumo por {{ getReceivedAt(transcricao.receive_at) }}</p>
                         </div>
                     </div>
                 </div>
