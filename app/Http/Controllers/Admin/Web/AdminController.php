@@ -34,6 +34,15 @@ class AdminController extends Controller
         ]);
     }
 
+    public function usuarios()
+    {
+        $users = User::with(['audio_uploads'])->get();
+
+        return Inertia::render('Admin/Users', [
+            'users' => $users
+        ]);
+    }
+
     public function transcricoes(){
         $transcricoes = TranscriptionRequest::with(['user'])->get();
 

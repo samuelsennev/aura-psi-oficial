@@ -22,6 +22,7 @@ Route::middleware(['admin'])->group(function () {
     Route::prefix('/admin')->group(function() {
         Route::get('/', [AdminController::class, 'index'])->name('web.admin');
         Route::get('/transcricoes', [AdminController::class, 'transcricoes'])->name('web.admin.transcricoes');
+        Route::get('/usuarios', [AdminController::class, 'usuarios'])->name('web.admin.users');
     });
 });
 

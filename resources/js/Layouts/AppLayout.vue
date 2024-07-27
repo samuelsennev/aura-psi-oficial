@@ -82,6 +82,9 @@ onMounted(() => {
                                 <NavLink :href="route('web.admin')" :active="route().current('web.admin')">
                                     Painel
                                 </NavLink>
+                                <NavLink :href="route('web.admin.users')" :active="route().current('web.admin.users')">
+                                    Usuários
+                                </NavLink>
                                 <NavLink :href="route('web.admin.transcricoes')" :active="route().current('web.admin.transcricoes')">
                                     Transcrições
                                 </NavLink>
@@ -177,6 +180,9 @@ onMounted(() => {
                     <div v-else class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink :href="route('web.admin')" :active="route().current('web.admin')">
                             Painel
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('web.admin.users')" :active="route().current('web.admin.users')">
+                            Usuários
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.admin.transcricoes')" :active="route().current('web.admin.transcricoes')">
                             Transcrições
