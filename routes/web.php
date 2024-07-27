@@ -28,7 +28,7 @@ Route::middleware(['admin'])->group(function () {
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
     Route::prefix('/')->group(function() {
         Route::get('/', [PageController::class, 'home'])->name('web.home');
-        Route::get('/meus-resumos-de-caso', [PageController::class, 'resumos'])->name('web.resumos');
+        // Route::get('/meus-resumos-de-caso', [PageController::class, 'resumos'])->name('web.resumos');
     });
 });
 

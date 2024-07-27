@@ -74,9 +74,9 @@ onMounted(() => {
                                 <NavLink :href="route('web.home')" :active="route().current('web.home')">
                                     Upload de áudio
                                 </NavLink>
-                                <NavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
+                                <!-- <NavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
                                     Meus Resumos
-                                </NavLink>
+                                </NavLink> -->
                             </div>
                             <div v-else class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink :href="route('web.admin')" :active="route().current('web.admin')">
@@ -170,9 +170,9 @@ onMounted(() => {
                         <ResponsiveNavLink :href="route('web.home')" :active="route().current('web.home')">
                             Upload de áudio
                         </ResponsiveNavLink>
-                        <ResponsiveNavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
+                        <!-- <ResponsiveNavLink :href="route('web.resumos')" :active="route().current('web.resumos')">
                             Meus Resumos
-                        </ResponsiveNavLink>
+                        </ResponsiveNavLink> -->
                     </div>
                     <div v-else class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink :href="route('web.admin')" :active="route().current('web.admin')">
