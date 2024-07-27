@@ -20,15 +20,6 @@ const statusColor = {
     '2': 'bg-green-200',
 };
 
-const form = useForm({
-    audio: null,
-});
-
-function downloadAudio(id) {
-    const url = route('api.admin.download.audio', id);
-    window.location.href = url;
-}
-
 const dateFormat = (date) => {
     // Format date to 'dd/mm/yyyy hh:mm'
     const d = new Date(date);
@@ -44,6 +35,10 @@ const getReceivedAt = (location) => {
     }
 
     return 'whatsapp';
+};
+
+const getCorrectPath = (path) => {
+    const new_path = path.replace('/public', '');
 };
 </script>
 
@@ -94,9 +89,10 @@ const getReceivedAt = (location) => {
 
                     <!-- Download button -->
                     <div class="w-full flex items-center justify-end">
-                        <AuraRegularButton @click="downloadAudio(transcricao.id)">
-                            Download audio
-                        </AuraRegularButton>
+                        <a class="p-2 px-4 bg-aura text-white rounded-2xl shadow-md hover:bg-indigo-400 hover:shadow-none transition duration-300"
+                        :href="'/storage' + transcricao.audio_path.replace('/public', '')" target="_blank">
+                            Download áudio
+                        </a>
                     </div>
                 </div>
             </div>

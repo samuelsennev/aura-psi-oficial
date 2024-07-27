@@ -87,16 +87,5 @@ class AdminController extends Controller
         }
 
         return response()->download(storage_path('app/public/' . $right_file_path));
-
-        // if(!file_exists($file_path)){
-        //     return response()->json([
-        //         'message' => 'Erro ao baixar áudio!',
-        //         'errors' => [
-        //             'audio_path' => 'Áudio não encontrado!',
-        //         ],
-        //     ], 200);
-        // }
-
-        // return Storage::download($transcription->audio_path, $file_name);
     }
 }
