@@ -22,6 +22,11 @@ function submit() {
     const file = form.file;
     form.processing = true;
 
+    var submit_button = document.getElementsByClassName('submit-button')[0];
+
+    // Trocar o texto "enviar" por um spinner
+    submit_button.innerHTML = '<svg class="animate-spin h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V2.5"></path></svg> Enviando...';
+
     const formData = new FormData();
     formData.append('file', file);
     formData.append('local_recebimento', form.local_recebimento);
@@ -47,6 +52,9 @@ function submit() {
     });
 
     form.processing = false;
+
+    // Trocar o spinner por "enviar"
+    submit_button.innerHTML = 'Enviar';
 }
 
 function errorFormat(errors) {
@@ -97,7 +105,9 @@ function errorFormat(errors) {
                         </div>
 
                         <div class="mt-4 flex items-center justify-end">
-                            <AuraRegularButton type="submit">Enviar</AuraRegularButton>
+                            <AuraRegularButton type="submit" class="submit-button" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                                Enviar
+                            </AuraRegularButton>
                         </div>
                     </form>
                 </div>
