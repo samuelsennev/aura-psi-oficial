@@ -20,9 +20,9 @@ const props = defineProps({
         <div class="sm:py-8 py-4 mx-3">
             <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-4">
                 <p class="text-gray-600">Interessados</p>
-                <div class="relative overflow-x-auto">
+                <div class="relative overflow-x-auto rounded-2xl shadow-md">
                     <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                        <thead class="text-xs text-gray-700 uppercase bg-white dark:bg-gray-700 dark:text-gray-400">
                             <tr >
                                 <th scope="col" class="px-6 py-3">
                                     Nome
@@ -30,7 +30,6 @@ const props = defineProps({
                                 <th scope="col" class="px-6 py-3">
                                     Telefone
                                 </th>
-                     
                             </tr>
                         </thead>
                         <tbody>
@@ -42,7 +41,6 @@ const props = defineProps({
                                 <td class="px-6 py-4">
                                     {{ interessado.phone}}
                                 </td>
-                    
                             </tr>
                         </tbody>
                     </table>
@@ -50,6 +48,5 @@ const props = defineProps({
             </div>
         </div>
 
- 
     </AppLayout>
 </template>

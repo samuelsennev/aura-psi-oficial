@@ -38,6 +38,11 @@ const in_array = (needle, haystack) => {
     return false;
 };
 
+const isAdminRoute = (route) => {
+    // Se tiver um /admin no caminho, é uma rota de admin
+    return route.includes('admin');
+};
+
 onMounted(() => {
     // Google Tag Manager
     const gtmScript = document.createElement('script');
@@ -67,7 +72,7 @@ onMounted(() => {
                             </div>
 
                             <!-- Navigation Links -->
-                            <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.transcricoes', 'web.admin.users'])" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <div v-if="!isAdminRoute(route().current())" class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink v-if="auth_user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                                     Admin
                                 </NavLink>
@@ -166,7 +171,7 @@ onMounted(() => {
 
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
-                    <div v-if="!in_array(route().current(), ['web.admin', 'web.admin.transcricoes', 'web.admin.users'])" class="pt-2 pb-3 space-y-1">
+                    <div v-if="!isAdminRoute(route().current())" class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink v-if="auth_user.is_admin == true" :href="route('web.admin')" :active="route().current('web.admin')">
                             Admin
                         </ResponsiveNavLink>
