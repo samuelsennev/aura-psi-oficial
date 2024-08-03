@@ -11,6 +11,6 @@ class Interessado extends Model
 
     protected $fillable = [
         'nome',
-        'phone'
+        'phone',
     ];
 }

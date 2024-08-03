@@ -5,8 +5,8 @@ namespace App\Http\Middleware;
 use App\Models\Admin;
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class AdminAccess
 {
@@ -17,10 +17,10 @@ class AdminAccess
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(Auth::check()){
+        if (Auth::check()) {
             $admin = Admin::where('user_id', Auth::id())->first();
 
-            if(!$admin){
+            if (!$admin) {
                 return redirect(route('web.home'));
             }
 

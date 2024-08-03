@@ -1,11 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\Web\AdminController;
+use App\Http\Controllers\Api\PageController as ApiPageController;
+use App\Http\Controllers\Web\PageController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use App\Http\Controllers\Web\PageController;
-use App\Http\Controllers\Api\PageController as ApiPageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,7 +19,7 @@ use App\Http\Controllers\Api\PageController as ApiPageController;
 Route::get('/sobre', [PageController::class, 'sobre'])->name('web.sobre');
 
 Route::middleware(['admin'])->group(function () {
-    Route::prefix('/admin')->group(function() {
+    Route::prefix('/admin')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('web.admin');
         Route::get('/transcricoes', [AdminController::class, 'transcricoes'])->name('web.admin.transcricoes');
         Route::get('/usuarios', [AdminController::class, 'usuarios'])->name('web.admin.users');
@@ -28,10 +27,9 @@ Route::middleware(['admin'])->group(function () {
 });
 
 Route::middleware(['auth', 'auth.basic', 'auth.session'])->group(function () {
-    Route::prefix('/')->group(function() {
+    Route::prefix('/')->group(function () {
         Route::get('/', [PageController::class, 'home'])->name('web.home');
         Route::post('/audios', [ApiPageController::class, 'uploadAudio'])->name('audios.store');
         // Route::get('/meus-resumos-de-caso', [PageController::class, 'resumos'])->name('web.resumos');
     });
 });
-

@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Admin extends Model
 {
-    use HasFactory,
-        HasFactory;
+    use HasFactory;
+    use HasFactory;
 
     protected $fillable = [
         'user_id',

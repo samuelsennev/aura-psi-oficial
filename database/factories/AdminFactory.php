@@ -18,7 +18,7 @@ class AdminFactory extends Factory
     {
         return [
             'user_id' => 1,
-            'role' => 1
+            'role'    => 1,
         ];
     }
 }

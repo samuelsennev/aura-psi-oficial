@@ -17,13 +17,13 @@ class PsychologistFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->name(),
+            'name'                => $this->faker->name(),
             'service_description' => 'Teste teste teste teste teste teste teste',
-            'crp' => '00/'.rand(11111, 99999),
-            'approach' => ['Comportamental', 'Psicanálise', 'Cognitivo'][random_int(0, 2)],
-            'address' => 'Rua Teste, 123. 12345678. Londrina - Paraná, Brasil',
-            'phone' => '4312345678',
-            'profile_photo_path' => null,
+            'crp'                 => '00/' . rand(11111, 99999),
+            'approach'            => ['Comportamental', 'Psicanálise', 'Cognitivo'][random_int(0, 2)],
+            'address'             => 'Rua Teste, 123. 12345678. Londrina - Paraná, Brasil',
+            'phone'               => '4312345678',
+            'profile_photo_path'  => null,
         ];
     }
 }
