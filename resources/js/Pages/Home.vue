@@ -6,6 +6,11 @@ import TextInput from '@/Components/TextInput.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import AuraRegularButton from '@/Components/AuraRegularButton.vue';
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
+
+const toast = useToast();
+
 
 const props = defineProps({
     pacientes: Object,
@@ -15,56 +20,33 @@ const form = useForm({
     file: null,
     local_recebimento: 1,
     nome_arquivo: '',
-    errors: {},
 });
 
 function submit() {
-    const file = form.file;
-    form.processing = true;
+    form.post(route('audios.store'), {
+        onSuccess: () => {
 
-    var submit_button = document.getElementsByClassName('submit-button')[0];
-
-    // Trocar o texto "enviar" por um spinner
-    submit_button.innerHTML = '<svg class="animate-spin h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V2.5"></path></svg> Enviando...';
-
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('local_recebimento', form.local_recebimento);
-    formData.append('nome_arquivo', form.nome_arquivo);
-
-    axios.post(route('api.upload.audio'), formData, {
-        headers: {
-            'Content-Type': 'multipart/form-data',
-        },
-    }).then(response => {
-        if(response.data.status == 'success'){
             form.reset();
-
-            // Remove the file from the input
-            document.getElementById('file').value = null;
-        } else {
-            form.errors = response.data.errors;
+            toast.open({
+                message: 'Tudo certo! o audio foi enviado com sucesso!',
+                type: 'success',
+                position: 'top-right',
+                duration: 4000
+            });
+        },
+        onError: () => {
+          
+            toast.open({
+                message: 'Oops! houve um erro ao enviar, tente novamente por favor.',
+                type: 'error',
+                position: 'top-right',
+                duration: 4000
+            });
         }
-    }).catch(error => {
-        if (error.response.status === 422) {
-            form.errors = error.response.data.errors;
-        }
-    });
-
-    form.processing = false;
-
-    // Trocar o spinner por "enviar"
-    submit_button.innerHTML = 'Enviar';
+    })
 }
 
-function errorFormat(errors) {
-    let error = ""
-    for (const message in errors) {
-        error += errors[message];
-    }
 
-    return error
-}
 </script>
 
 <template>
@@ -76,20 +58,27 @@ function errorFormat(errors) {
         </template>
 
         <div class="sm:py-8 py-4 mx-3">
-            <div class="max-w-2xl mx-auto sm:px-6 lg:px-8 space-y-2">
+            <div class="max-w-2xl mx-auto  lg:px-8 space-y-2">
                 <div class="w-full bg-white rounded-2xl shadow-md p-4">
+
                     <form @submit.prevent="submit" class="space-y-4">
+
                         <p class="text-lg">Fazer upload de arquivo</p>
                         <div class="space-y-2">
                             <InputLabel for="file" value="Arquivo" />
-                            <input id="file" type="file" @input="form.file = $event.target.files[0]" class="w-full" required/>
-                            <InputError :message="errorFormat(form.errors.file)" />
+                            <input id="file" :disabled="form.processing" type="file"
+                                @input="form.file = $event.target.files[0]" class="w-full" />
+                                
+                            <progress v-if="form.progress" :value="form.progress.percentage" max="100">
+                                {{ form.progress.percentage }}%
+                            </progress>
+                            <InputError v-show="form.errors.file" class="mt-2" :message="form.errors.file" />
                         </div>
 
                         <div class="space-y-2">
                             <InputLabel for="ocasiao_pagamento" value="Local de recebimento" />
                             <!-- Onde você gostaria de receber o resumo do caso -->
-                            <select v-model="form.local_recebimento"
+                            <select v-model="form.local_recebimento" :disabled="form.processing"
                                 class="w-full mt-1 rounded-xl bg-gray-200 border-none" required>
                                 <option value="1">E-mail</option>
                                 <option value="2">Whatsapp</option>
@@ -99,14 +88,27 @@ function errorFormat(errors) {
 
                         <div class="space-y-2">
                             <InputLabel for="nome" value="Dê um nome para o arquivo (não usar caracteres especiais)" />
-                            <TextInput id="nome" v-model="form.nome_arquivo" type="text" class="mt-1 block w-full"
-                                placeholder="Ex.: Sessão fulano 26/07" required />
-                            <InputError class="mt-2" :message="errorFormat(form.errors.nome)" />
+                            <TextInput id="nome" :disabled="form.processing" v-model="form.nome_arquivo" type="text"
+                                class="mt-1 block w-full" placeholder="Ex.: Sessão fulano 26/07" />
+                    
+                            <InputError v-show="form.errors.nome_arquivo" class="mt-2" :message="form.errors.nome_arquivo" />
                         </div>
 
                         <div class="mt-4 flex items-center justify-end">
-                            <AuraRegularButton type="submit" class="submit-button" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                                Enviar
+                            <AuraRegularButton type="submit" class="submit-button"
+                                :class="{ 'opacity-50': form.processing }" :disabled="form.processing">
+                                <div v-if="form.processing" class="flex items-center ga-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em"
+                                        viewBox="0 0 24 24">
+                                        <path fill="white"
+                                            d="M10.14,1.16a11,11,0,0,0-9,8.92A1.59,1.59,0,0,0,2.46,12,1.52,1.52,0,0,0,4.11,10.7a8,8,0,0,1,6.66-6.61A1.42,1.42,0,0,0,12,2.69h0A1.57,1.57,0,0,0,10.14,1.16Z">
+                                            <animateTransform attributeName="transform" dur="0.75s"
+                                                repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12" />
+                                        </path>
+                                    </svg>
+                                    Enviando, aguarde...
+                                </div>
+                                <span v-else>Enviar</span>
                             </AuraRegularButton>
                         </div>
                     </form>
