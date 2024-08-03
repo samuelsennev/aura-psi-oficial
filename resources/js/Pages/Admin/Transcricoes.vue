@@ -124,7 +124,7 @@ function destroy(id) {
 
                     <!-- Download button -->
                     <div class="w-full flex items-center justify-end gap-3">
-                        <a class="flex  items-center gap-1 p-2 px-4 bg-aura text-white rounded-2xl shadow-md hover:bg-indigo-400 hover:shadow-none transition duration-300"
+                        <a class="flex text-sm items-center gap-1 p-2 px-4 bg-aura text-white rounded-2xl shadow-md hover:bg-indigo-400 hover:shadow-none transition duration-300"
                             :href="'/storage' + transcricao.audio_path.replace('/public', '')" target="_blank">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="size-5">
@@ -135,7 +135,7 @@ function destroy(id) {
                             <span>Download</span>
                         </a>
                         <a @click="destroy(transcricao.id)"
-                            class="flex items-center cursor-pointer gap-1 p-2 px-4 bg-red-600 text-white rounded-2xl shadow-md hover:bg-red-400 hover:shadow-none transition duration-300">
+                            class="flex text-sm items-center cursor-pointer gap-1 p-2 px-4 bg-red-600 text-white rounded-2xl shadow-md hover:bg-red-400 hover:shadow-none transition duration-300">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="size-5">
                                 <path stroke-linecap="round" stroke-linejoin="round"
