@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\Web\AdminController;
+use App\Http\Controllers\Admin\Web\{AdminController, TranscriptionController};
 use App\Http\Controllers\Api\PageController as ApiPageController;
 use App\Http\Controllers\Web\PageController;
 use Illuminate\Foundation\Application;
@@ -22,7 +22,9 @@ Route::middleware(['admin'])->group(function () {
     Route::prefix('/admin')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('web.admin');
         Route::get('/transcricoes', [AdminController::class, 'transcricoes'])->name('web.admin.transcricoes');
+        Route::delete('/transcricoes/{transcription}', [TranscriptionController::class, 'destroy'])->name('transcriptions.destroy');
         Route::get('/usuarios', [AdminController::class, 'usuarios'])->name('web.admin.users');
+        Route::get('/interessados', [AdminController::class, 'interessados'])->name('web.admin.interessados');
     });
 });
 

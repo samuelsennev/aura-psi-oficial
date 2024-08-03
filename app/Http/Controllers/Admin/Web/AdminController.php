@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin\Web;
 
 use App\Http\Controllers\Controller;
-use App\Models\{TranscriptionRequest, User};
+use App\Models\{Interessado, TranscriptionRequest, User};
 use Inertia\Inertia;
 
 class AdminController extends Controller
@@ -42,6 +42,15 @@ class AdminController extends Controller
 
         return Inertia::render('Admin/Transcricoes', [
             'transcricoes' => $transcricoes,
+        ]);
+    }
+
+    public function interessados()
+    {
+        $interessados = Interessado::all();
+
+        return Inertia::render('Admin/Interessados', [
+            'interessados' => $interessados,
         ]);
     }
 }

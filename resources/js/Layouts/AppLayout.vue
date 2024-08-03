@@ -85,6 +85,9 @@ onMounted(() => {
                                 <NavLink :href="route('web.admin.transcricoes')" :active="route().current('web.admin.transcricoes')">
                                     Transcrições
                                 </NavLink>
+                                <NavLink :href="route('web.admin.interessados')" :active="route().current('web.admin.interessados')">
+                                    Interessados
+                                </NavLink>
                             </div>
                         </div>
 
@@ -180,6 +183,9 @@ onMounted(() => {
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('web.admin.transcricoes')" :active="route().current('web.admin.transcricoes')">
                             Transcrições
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('web.admin.interessados')" :active="route().current('web.admin.interessados')">
+                            Interessados
                         </ResponsiveNavLink>
                     </div>
 
