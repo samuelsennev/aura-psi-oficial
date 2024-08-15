@@ -32,7 +32,6 @@ onMounted(() => {
     gtmScript.async = true;
     gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=G-YC00FWE5S9';
     document.head.appendChild(gtmScript);
-
 });
 </script>
 
